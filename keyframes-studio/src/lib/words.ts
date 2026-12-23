@@ -17,7 +17,10 @@ export const FPS = 60;
 
 export const toFrame = (seconds: number) => Math.round(seconds * FPS);
 
-const clean = (s: string) => s.toLowerCase().replace(/[^a-z0-9']/g, "");
+// Keeps letters and digits of any script; drops punctuation, Arabic diacritics
+// and tatweel, so "بتوقّت" matches "بتوقت".
+export const clean = (s: string) =>
+  s.toLowerCase().normalize("NFC").replace(/\u0640/g, "").replace(/[^\p{L}\p{N}']/gu, "");
 
 // Finds the n-th spoken occurrence of `needle` (case/punctuation-insensitive),
 // searching from word index `after`. Throws so a typo in a plan never

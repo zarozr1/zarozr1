@@ -19,7 +19,8 @@ and say which rule you broke.
 3. **Plan** – Fill `plan.md`: hook, viewer promise, and the scene table
    (scene id → anchor word → visual → beat words). One idea per scene, a new
    scene every 2–4 seconds. Follow `keyframes/01-hook.md`.
-4. **Script** – Write `script.txt`: spoken English, 30–60 s (about 80–160
+4. **Script** – Write `script.txt`: the user's spoken language (Arabic and
+   English are supported), 30–60 s (about 80–160
    words), short sentences, no intro, no "in this video". Show the hook and
    script to the user and wait for an OK before spending voice credits,
    unless they said to go straight through.
@@ -44,6 +45,15 @@ and say which rule you broke.
 8. **Deliver** – Report the path `out/<slug>.mp4`, runtime, and a suggested
    caption plus 3–5 hashtags.
 
+## Looks
+
+- **dark** (default): steps above, example `src/videos/touchscreen/`.
+- **paper**: aged-paper collage with one cut-out prop per scene, a huge accent
+  word and blurred whips. Scaffold with `npm run new <slug> -- --paper`, follow
+  `keyframes/05-paper-style.md` (it overrides rule 3), copy
+  `src/videos/paper-demo/`. `/reel <topic>` runs the whole thing with a team of
+  agents (`.claude/agents/`), one per scene.
+
 ## Taking notes from the user
 
 The user speaks like a director ("the hook talks too much", "scene 3 is
@@ -62,6 +72,8 @@ general lesson (true for every future video), add it to the right file in
 - `src/videos/<slug>/` – one folder per video; `registry.ts` lists them all.
 - `public/<slug>/voice.mp3` – narration. Put images/clips for a video in `public/<slug>/`
   and load with `staticFile("<slug>/file.png")`.
+- `src/components/Paper.tsx`, `PaperProps.tsx` – the paper look: scenes, words, cut-outs, props, `Sfx`.
+- `public/sfx/` – synthesized sounds (`npm run sfx` rebuilds them).
 - `scripts/` – `voice.mjs`, `new-video.mjs`, `render.sh`, `review.sh`.
 
 ## Commands
@@ -71,6 +83,7 @@ general lesson (true for every future video), add it to the right file in
 | `npm run studio` | Live preview in the browser (scrub the timeline) |
 | `npm run new <slug>` | Scaffold and register a new video |
 | `npm run voice <slug>` | Narration + word timings (`-- --say` / `-- --estimate`) |
+| `npm run cutout <photo> <slug>/<name>.png` | Remove a photo's background for use in `<Cutout>` |
 | `npm run typecheck` | TypeScript check |
 | `npm run render <slug>` | Render `out/<slug>.mp4` |
 | `npm run review <slug>` | Render + contact sheets + freeze detection |

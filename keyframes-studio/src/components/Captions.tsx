@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { theme } from "../lib/theme";
-import { toFrame, type VoiceTrack, type Word } from "../lib/words";
+import { clean, toFrame, type VoiceTrack, type Word } from "../lib/words";
 
 type Phrase = { words: (Word & { i: number })[]; start: number; end: number };
 
@@ -14,7 +14,7 @@ function toPhrases(words: Word[], maxWords: number): Phrase[] {
     cur.push({ ...w, i });
     const next = words[i + 1];
     const pause = next ? next.start - w.end > 0.28 : true;
-    const punct = /[.,!?;:]$/.test(w.word);
+    const punct = /[.,!?;:،؛؟]$/.test(w.word);
     if (cur.length >= maxWords || pause || punct) {
       phrases.push({ words: cur, start: cur[0].start, end: w.end });
       cur = [];
@@ -25,7 +25,7 @@ function toPhrases(words: Word[], maxWords: number): Phrase[] {
 
 // Words to box-highlight (product names, numbers, the key noun of a line).
 const isKeyword = (w: string, keywords: Set<string>) =>
-  /\d/.test(w) || keywords.has(w.toLowerCase().replace(/[^a-z0-9']/g, ""));
+  /\d/.test(w) || keywords.has(clean(w));
 
 export const Captions: React.FC<{
   track: VoiceTrack;
@@ -36,7 +36,7 @@ export const Captions: React.FC<{
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const phrases = useMemo(() => toPhrases(track.words, maxWords), [track, maxWords]);
-  const keys = useMemo(() => new Set(keywords.map((k) => k.toLowerCase())), [keywords]);
+  const keys = useMemo(() => new Set(keywords.map(clean)), [keywords]);
   const t = frame / fps;
 
   // Hold the previous phrase through short gaps so the caption never blinks out.

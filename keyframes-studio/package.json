@@ -9,6 +9,8 @@
     "voice": "node scripts/voice.mjs",
     "render": "bash scripts/render.sh",
     "review": "bash scripts/review.sh",
+    "sfx": "bash scripts/make-sfx.sh",
+    "cutout": "bash scripts/cutout.sh",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

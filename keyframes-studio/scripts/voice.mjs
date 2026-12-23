@@ -101,8 +101,8 @@ async function elevenlabs(text, outDir) {
 // punctuation. Good enough to lay out scenes; ElevenLabs gives exact times.
 function estimate(text, duration) {
   const tokens = text.split(" ");
-  const weight = (w) => 1.2 + w.replace(/[^\w]/g, "").length * 0.55;
-  const pause = (w) => (/[.!?]$/.test(w) ? 5 : /[,;:]$/.test(w) ? 2.2 : 0);
+  const weight = (w) => 1.2 + w.replace(/[^\p{L}\p{N}]/gu, "").length * 0.55;
+  const pause = (w) => (/[.!?؟]$/.test(w) ? 5 : /[,;:،؛]$/.test(w) ? 2.2 : 0);
   const total = tokens.reduce((s, w) => s + weight(w) + pause(w), 0);
   const unit = (duration - 0.1) / total;
   let t = 0.05;
@@ -139,7 +139,7 @@ function report(t) {
     const gap = (w[i + 1]?.start ?? x.end) - x.end;
     if (gap > 0.7) warn.push(`Dead air ${gap.toFixed(2)}s after "${x.word}" (${x.end}s).`);
   });
-  const firstSentence = t.text.split(/(?<=[.!?])\s/)[0].split(" ").length;
+  const firstSentence = t.text.split(/(?<=[.!?؟])\s/)[0].split(" ").length;
   if (firstSentence > 22) warn.push(`Hook sentence is ${firstSentence} words; keep it under 22.`);
   if (t.duration > 75) warn.push(`Runtime ${t.duration.toFixed(0)}s; aim for 30-60s.`);
   console.log(warn.length ? warn.map((s) => "  WARN " + s).join("\n") : "  Timing checks passed.");

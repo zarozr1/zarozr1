@@ -42,6 +42,21 @@ over time.
 
 Preview while it works: `npm run studio` opens a live timeline in your browser.
 
+## Paper-collage reels (`/reel`)
+
+The look from the "12 Claude agents cut this Doomsday edit" reel: aged paper,
+one black-and-white cut-out per scene, one huge green word, fast blurred whips.
+
+```
+> /reel ليش بطارية التلفون بتخلص بسرعة
+```
+Claude writes the script, waits for your OK, then starts one agent per scene
+in parallel, renders, and has a separate agent review the frames. Works in
+Arabic and English. Watch the example with `npm run render paper-demo`.
+
+To use your own photos: `npm run cutout photo.jpg my-reel/me.png` (needs
+[uv](https://docs.astral.sh/uv); the first run downloads a ~170 MB model).
+
 ## Doing it by hand
 
 ```bash
