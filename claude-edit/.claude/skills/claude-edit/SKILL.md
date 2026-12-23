@@ -15,7 +15,7 @@ unless the user said to go straight through.
 
 ## 1. Rough cut
 1. `new raw/<file> --name <name>`, then `transcribe <name>` (`--lang ar` or `--lang en` if you know it;
-   `--model medium` when many words are wrong, especially in Arabic).
+   for Arabic dialects use `--model medium`: `small` mishears many words).
 2. Correct misheard words in `words.json`: change only `word`, never the timings or the number of entries.
 3. `roughcut <name>`. Read all segments in `cuts.json` yourself: the script only finds pauses, fillers and
    takes that begin with the same words. Set `"keep": false` with a `reason` on false starts and reworded

@@ -1,10 +1,10 @@
 <!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>Claude Edit</title>
 <style>
-body{margin:0;background:#14161f;color:#e9ebf5;font:16px system-ui;display:grid;grid-template-rows:auto 1fr auto;height:100vh}
+body{margin:0;background:#14161f;color:#e9ebf5;font:16px system-ui;display:grid;grid-template:auto minmax(0,1fr) auto / minmax(0,1fr);height:100vh}
 header,footer{padding:10px 16px;background:#1c1f2c}header{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 button{background:#2b3044;color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}button:disabled{opacity:.4}button.on{background:#5b8cff}
 main{display:grid;grid-template-columns:minmax(260px,38%) 1fr;min-height:0}video{width:100%;height:100%;object-fit:contain;background:#000;min-height:0}
-#side{overflow:auto;padding:16px;line-height:2}.seg{cursor:pointer;padding:3px 6px;border-radius:6px}.seg:hover{background:#2b3044}.seg.off{color:#ff8d7c;text-decoration:line-through;opacity:.7}.seg.check{outline:2px solid #ffd166}.seg.now{background:#28406f}
+#side{overflow:auto;padding:16px;line-height:1.6}.seg{display:block;margin-bottom:6px;cursor:pointer;padding:3px 6px;border-radius:6px}.seg:hover{background:#2b3044}.seg.off{color:#ff8d7c;text-decoration:line-through;opacity:.7}.seg.check{outline:2px solid #ffd166}.seg.now{background:#28406f}
 #wrap{overflow-x:auto;direction:ltr}canvas{display:block;height:130px;cursor:pointer}small{color:#9aa1bd}input{background:#2b3044;color:#fff;border:0;border-radius:8px;padding:9px;font:inherit;width:60%}
 .note{display:flex;gap:8px;align-items:center}
 </style>
