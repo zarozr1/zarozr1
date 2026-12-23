@@ -1,0 +1,6 @@
+{
+  "name": "claude-edit",
+  "private": true,
+  "engines": { "node": ">=22.19.0" },
+  "dependencies": { "gsap": "3.15.1", "hyperframes": "0.10.66" }
+}

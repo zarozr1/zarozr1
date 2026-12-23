@@ -1,0 +1,22 @@
+/* The look of every beat. Copy this folder to styles/<name>/ to make another. */
+@font-face { font-family: "Lat"; src: url("inter-latin-800-normal.woff2"); font-weight: 800; }
+@font-face { font-family: "Ar"; src: url("cairo-arabic-700-normal.woff2"); font-weight: 700; }
+:root {
+  --bg: #101a3d; --card: #f4f5ff; --ink: #14183a; --accent: #ffd166; --accent2: #7ef0c9; --hot: #e4573d;
+  --font: "Lat", "Ar", sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); font-family: var(--font); font-weight: 800; color: var(--ink); }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+#panel { position: absolute; left: 0; top: 0; width: 1080px; height: 960px; overflow: hidden; background: radial-gradient(circle at 50% 40%, #22327a, var(--bg) 75%); }
+#speaker { position: absolute; left: 0; top: 960px; width: 1080px; height: 960px; object-fit: cover; object-position: 50% 30%; }
+.full #panel { height: 1920px; }
+.speaker #speaker { top: 0; height: 1920px; }
+.speaker #panel { height: 1920px; background: none; z-index: 2; }
+/* Captions sit on the seam between graphics and speaker, clear of the app buttons. */
+.cap { position: absolute; left: 0; width: 1080px; top: 912px; text-align: center; z-index: 5; }
+.full .cap, .speaker .cap { top: 1380px; }
+.cap span { display: inline-block; background: var(--card); color: var(--ink); font-size: 60px; line-height: 1.25; padding: 8px 28px; }
+.title { position: absolute; top: 150px; left: 0; width: 1080px; text-align: center; }
+.title b { display: inline-block; background: var(--card); color: var(--hot); font-size: 64px; padding: 14px 40px; border-radius: 14px; }
+.card { background: var(--card); border-radius: 22px; padding: 28px 40px; font-size: 48px; }

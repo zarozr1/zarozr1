@@ -1,0 +1,44 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>Claude Edit</title>
+<style>
+body{margin:0;background:#14161f;color:#e9ebf5;font:16px system-ui;display:grid;grid-template-rows:auto 1fr auto;height:100vh}
+header,footer{padding:10px 16px;background:#1c1f2c}header{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button{background:#2b3044;color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}button:disabled{opacity:.4}button.on{background:#5b8cff}
+main{display:grid;grid-template-columns:minmax(260px,38%) 1fr;min-height:0}video{width:100%;height:100%;object-fit:contain;background:#000;min-height:0}
+#side{overflow:auto;padding:16px;line-height:2}.seg{cursor:pointer;padding:3px 6px;border-radius:6px}.seg:hover{background:#2b3044}.seg.off{color:#ff8d7c;text-decoration:line-through;opacity:.7}.seg.check{outline:2px solid #ffd166}.seg.now{background:#28406f}
+#wrap{overflow-x:auto;direction:ltr}canvas{display:block;height:130px;cursor:pointer}small{color:#9aa1bd}input{background:#2b3044;color:#fff;border:0;border-radius:8px;padding:9px;font:inherit;width:60%}
+.note{display:flex;gap:8px;align-items:center}
+</style>
+<header><b id="name"></b><button id="tCut" class="on">القص</button><button id="tFinal">النسخة النهائية</button>
+<span id="tools"><button id="play">تشغيل (Space)</button> <button id="split">قسّم (S)</button> <button id="undo">تراجع (Z)</button></span><small id="info"></small></header>
+<main><video id="v" playsinline></video><div id="side"></div></main>
+<footer><div id="wrap"><canvas id="c" height="130"></canvas></div><small id="help">اضغط على جملة لحذفها أو إرجاعها. اسحب حافة المقطع لتعديل القص. الأصفر يحتاج قرارك.</small></footer>
+<script>
+const $=i=>document.getElementById(i),v=$("v"),c=$("c"),g=c.getContext("2d");let D,S,undo=[],mode="cut",drag=null,PX=60;
+const post=(u,b)=>fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(r=>{$("info").style.color=r.ok?"":"#ff8d7c";if(!r.ok)$("info").textContent="لم يُحفظ!"}).catch(()=>{$("info").style.color="#ff8d7c";$("info").textContent="لم يُحفظ! المشغّل متوقف"});
+const snap=()=>{undo.push(JSON.stringify(S));if(undo.length>200)undo.shift()};
+const saveCuts=()=>{draw();list();post("/cuts",{segments:S})};
+const words=s=>D.words.filter(w=>{const m=(w.start+w.end)/2;return m>=s.start&&m<s.end}).map(w=>w.word).join(" ");
+function list(){const el=$("side");el.textContent="";
+ if(mode=="cut"){S.forEach(s=>{const e=document.createElement("span");e.dir="auto";e.className="seg"+(s.keep?"":" off")+(s.reason.startsWith("CHECK")?" check":"");e.textContent=s.text||"…";e.title=s.reason;e.dataset.id=s.id;
+   e.onclick=()=>{snap();s.keep=!s.keep;s.reason=s.keep?"":"user";v.currentTime=s.start;saveCuts()};el.append(e," ")});
+  const k=S.filter(s=>s.keep).reduce((a,s)=>a+s.end-s.start,0);$("info").style.color="";$("info").textContent=`بعد القص: ${k.toFixed(1)} ثانية`}
+ else{const i=document.createElement("input"),b=document.createElement("button");i.placeholder="اكتب ملاحظة على هذه اللحظة";b.textContent="أضف";
+  const add=()=>{if(!i.value.trim())return;D.notes.push({t:+v.currentTime.toFixed(2),text:i.value.trim()});D.notes.sort((a,b)=>a.t-b.t);post("/notes",D.notes);list()};b.onclick=add;i.onfocus=()=>v.pause();i.onkeydown=e=>{e.stopPropagation();if(e.key=="Enter")add()};el.append(i," ",b);
+  D.notes.forEach((n,j)=>{const r=document.createElement("div"),t=document.createElement("button"),x=document.createElement("button"),s=document.createElement("span");r.className="note";t.textContent=n.t.toFixed(1)+"s";t.onclick=()=>v.currentTime=n.t;x.textContent="حذف";x.onclick=()=>{D.notes.splice(j,1);post("/notes",D.notes);list()};s.textContent=n.text;s.dir="auto";r.append(t,s,x);el.append(r)})}}
+function draw(){if(mode!="cut")return;const H=130;g.clearRect(0,0,c.width,H);S.forEach(s=>{g.fillStyle=s.keep?"#1d5f59":"#5a2a2a";g.fillRect(s.start*PX,0,(s.end-s.start)*PX,H);g.fillStyle="#ffd166";g.fillRect(s.start*PX,0,2,H);g.fillRect(s.end*PX-2,0,2,H)});
+ g.fillStyle="#8fe9dc";const w=PX/D.rate;D.peaks.forEach((p,i)=>g.fillRect(i*w,H/2-p*55,Math.max(.6,w),p*110+1));g.fillStyle="#fff";g.fillRect(v.currentTime*PX-1,0,3,H)}
+function tick(){if(D){if(mode=="cut"){if(!v.paused&&!drag){const t=v.currentTime,inside=S.find(s=>s.keep&&t>=s.start-.02&&t<s.end-.02);if(!inside){const n=S.find(s=>s.keep&&s.start>t-.02);if(n)v.currentTime=n.start;else v.pause()}
+  const x=v.currentTime*PX,W=$("wrap");if(x<W.scrollLeft||x>W.scrollLeft+W.clientWidth-80)W.scrollLeft=x-80}draw();
+  document.querySelectorAll(".seg").forEach(e=>{const s=S.find(s=>s.id==e.dataset.id);e.classList.toggle("now",!!s&&v.currentTime>=s.start&&v.currentTime<s.end)})}}requestAnimationFrame(tick)}
+const pos=e=>(e.clientX-c.getBoundingClientRect().left)/PX;
+c.onpointerdown=e=>{const t=pos(e);let best=null;S.forEach((s,i)=>["start","end"].forEach(k=>{const d=Math.abs(s[k]-t)*PX;if(d<8&&(!best||d<best.d))best={d,i,k}}));if(best){snap();drag=best;c.setPointerCapture(e.pointerId)}else v.currentTime=t};
+c.onpointermove=e=>{if(!drag)return;const s=S[drag.i],lo=drag.k=="start"?(S[drag.i-1]?.end??0):s.start+.05,hi=drag.k=="end"?(S[drag.i+1]?.start??D.peaks.length/D.rate):s.end-.05;s[drag.k]=+Math.min(hi,Math.max(lo,pos(e))).toFixed(3);v.currentTime=s[drag.k];draw()};
+c.onpointerup=()=>{if(drag){const s=S[drag.i];s.text=words(s);drag=null;saveCuts()}};
+const split=()=>{const t=v.currentTime,i=S.findIndex(s=>t>s.start+.05&&t<s.end-.05);if(i<0)return;snap();const s=S[i],n={...s,id:Math.max(...S.map(s=>s.id))+1,start:+t.toFixed(3)};s.end=n.start;s.text=words(s);n.text=words(n);S.splice(i+1,0,n);saveCuts()};
+const back=()=>{if(undo.length){S=JSON.parse(undo.pop());saveCuts()}};
+const toggle=()=>v.paused?v.play():v.pause();
+function setMode(m){mode=m;$("tCut").classList.toggle("on",m=="cut");$("tFinal").classList.toggle("on",m!="cut");$("tools").hidden=$("wrap").hidden=$("help").hidden=m!="cut";$("info").textContent="";v.controls=m!="cut";v.src=m=="cut"?"/source":"/final?"+Date.now();list()}
+$("play").onclick=toggle;$("split").onclick=split;$("undo").onclick=back;$("tCut").onclick=()=>setMode("cut");$("tFinal").onclick=()=>setMode("final");
+onkeydown=e=>{if(e.target.tagName=="INPUT")return;if(e.code=="Space"){e.preventDefault();toggle()}if(mode!="cut")return;if(e.code=="KeyS")split();if(e.code=="KeyZ")back()};
+fetch("/data").then(r=>r.json()).then(d=>{D=d;S=d.segments;$("name").textContent=d.name;PX=Math.min(60,30000/(d.peaks.length/d.rate));c.width=d.peaks.length/d.rate*PX;$("tFinal").disabled=!d.final;setMode("cut");tick()});
+</script></html>

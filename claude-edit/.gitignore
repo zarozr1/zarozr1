@@ -1,0 +1,9 @@
+node_modules/
+.venv/
+raw/*
+references/*
+b-roll/*
+projects/*
+!*/.gitkeep
+.DS_Store
+__pycache__/
