@@ -161,3 +161,128 @@ export const Laptop: React.FC<{ children?: React.ReactNode }> = ({ children }) =
     </Svg>
   );
 };
+
+// Upright battery. `level` 0..1; turns dark when nearly empty.
+export const Battery: React.FC<{ level: number }> = ({ level }) => {
+  const id = useGid();
+  const h = Math.max(0, Math.min(1, level)) * 500;
+  return (
+    <Svg box="0 0 340 640" id={id}>
+      <rect x={110} y={0} width={120} height={60} rx={14} fill={`url(#${id}m)`} />
+      <rect x={0} y={45} width={340} height={595} rx={52} fill={`url(#${id}m)`} />
+      <rect x={24} y={70} width={292} height={545} rx={36} fill="#1d1e15" />
+      <rect x={46} y={592 - h} width={248} height={h} rx={Math.min(18, h / 2)} fill={level < 0.15 ? p.mid : `url(#${id}a)`} />
+      <rect x={60} y={95} width={26} height={490} rx={13} fill="#fff" fillOpacity={0.16} />
+    </Svg>
+  );
+};
+
+// `wave` is a running phase; rings grow out of the antenna.
+export const Tower: React.FC<{ wave: number }> = ({ wave }) => {
+  const id = useGid();
+  return (
+    <Svg box="0 0 600 760" id={id}>
+      {[0, 1, 2].map((i) => {
+        const k = (wave + i / 3) % 1;
+        const r = 50 + k * 230;
+        return (
+          <g key={i} fill="none" stroke={p.accent} strokeWidth={20} strokeLinecap="round" opacity={1 - k}>
+            <path d={`M${300 + r * 0.75} ${150 - r * 0.66} A${r} ${r} 0 0 1 ${300 + r * 0.75} ${150 + r * 0.66}`} />
+            <path d={`M${300 - r * 0.75} ${150 - r * 0.66} A${r} ${r} 0 0 0 ${300 - r * 0.75} ${150 + r * 0.66}`} />
+          </g>
+        );
+      })}
+      <path d="M300 170 L150 750 M300 170 L450 750" stroke={`url(#${id}m)`} strokeWidth={26} strokeLinecap="round" />
+      <path d="M262 320 H338 M233 440 H367 M202 560 H398 M172 670 H428 M262 320 L367 440 M338 320 L233 440 M233 440 L398 560 M367 440 L202 560 M202 560 L428 670 M398 560 L172 670" stroke={p.ink} strokeWidth={13} strokeLinecap="round" />
+      <circle cx={300} cy={150} r={34} fill={`url(#${id}a)`} stroke={p.ink} strokeWidth={8} />
+    </Svg>
+  );
+};
+
+// `bars` 0..4: how many signal bars are lit.
+export const SignalBars: React.FC<{ bars: number }> = ({ bars }) => {
+  const id = useGid();
+  return (
+    <Svg box="0 0 560 440" id={id}>
+      {[0, 1, 2, 3].map((i) => {
+        const h = 110 + i * 110;
+        const k = Math.max(0, Math.min(1, bars - i));
+        return (
+          <g key={i}>
+            <rect x={i * 145} y={440 - h} width={115} height={h} rx={18} fill={p.ink} />
+            <rect x={i * 145 + 12} y={440 - h * k + 12 * k} width={91} height={Math.max(0, h * k - 24 * k)} rx={10} fill={`url(#${id}a)`} />
+          </g>
+        );
+      })}
+    </Svg>
+  );
+};
+
+export const Thermometer: React.FC<{ level: number }> = ({ level }) => {
+  const id = useGid();
+  const h = 60 + level * 380;
+  return (
+    <Svg box="0 0 260 720" id={id}>
+      <rect x={60} y={0} width={140} height={600} rx={70} fill={`url(#${id}m)`} />
+      <circle cx={130} cy={590} r={125} fill={`url(#${id}m)`} />
+      <rect x={84} y={24} width={92} height={560} rx={46} fill="#f4eec9" />
+      <circle cx={130} cy={590} r={98} fill={`url(#${id}a)`} />
+      <rect x={104} y={560 - h} width={52} height={h + 20} rx={26} fill={`url(#${id}a)`} />
+      {[0, 1, 2, 3, 4, 5, 6].map((i) => <rect key={i} x={150} y={80 + i * 60} width={i % 2 ? 18 : 28} height={6} rx={3} fill={p.ink} />)}
+      <ellipse cx={95} cy={555} rx={16} ry={28} fill="#fff" fillOpacity={0.5} />
+    </Svg>
+  );
+};
+
+// `rays` 0..1 ray length, `spin` in degrees.
+export const Sun: React.FC<{ rays?: number; spin?: number }> = ({ rays = 1, spin = 0 }) => {
+  const id = useGid();
+  return (
+    <Svg box="0 0 600 600" id={id}>
+      <g transform={`rotate(${spin} 300 300)`}>
+        {Array.from({ length: 12 }, (_, i) => (
+          <path key={i} d={`M272 ${130 - 0} L300 ${130 - 120 * rays} L328 130Z`} fill={i % 2 ? p.ink : p.mid} transform={`rotate(${i * 30} 300 300)`} />
+        ))}
+      </g>
+      <circle cx={300} cy={300} r={155} fill={`url(#${id}a)`} stroke={p.ink} strokeWidth={8} />
+    </Svg>
+  );
+};
+
+export const PaperPlane: React.FC = () => {
+  const id = useGid();
+  return (
+    <Svg box="0 0 640 480" id={id}>
+      <path d="M0 230 L640 0 L420 470 L270 320Z" fill="#f8f4dd" stroke={p.ink} strokeWidth={5} strokeLinejoin="round" />
+      <path d="M640 0 L270 320 L250 460 L345 392Z" fill={`url(#${id}a)`} stroke={p.ink} strokeWidth={5} strokeLinejoin="round" />
+      <path d="M640 0 L0 230 L190 270Z" fill="#cfc8a4" />
+    </Svg>
+  );
+};
+
+// Brightness slider; `value` 0..1.
+export const Slider: React.FC<{ value: number }> = ({ value }) => {
+  const id = useGid();
+  const y = 660 - value * 560;
+  return (
+    <Svg box="0 0 300 760" id={id}>
+      <rect width={300} height={760} rx={110} fill={`url(#${id}m)`} />
+      <rect x={22} y={22} width={256} height={716} rx={92} fill="#1d1e15" />
+      <clipPath id={`${id}s`}><rect x={22} y={22} width={256} height={716} rx={92} /></clipPath>
+      <rect x={22} y={y} width={256} height={760 - y} fill={`url(#${id}a)`} clipPath={`url(#${id}s)`} />
+      <g transform="translate(150 640)" stroke="#f8f4dd" strokeWidth={12} strokeLinecap="round">
+        <circle r={24} fill="#f8f4dd" stroke="none" />
+        {Array.from({ length: 8 }, (_, i) => <path key={i} d="M0 -40 V-56" transform={`rotate(${i * 45})`} />)}
+      </g>
+    </Svg>
+  );
+};
+
+export const Bookmark: React.FC = () => {
+  const id = useGid();
+  return (
+    <Svg box="0 0 320 460" id={id}>
+      <path d="M20 0 H300 Q320 0 320 20 V460 L160 330 L0 460 V20 Q0 0 20 0Z" fill={`url(#${id}a)`} stroke={p.ink} strokeWidth={10} strokeLinejoin="round" />
+    </Svg>
+  );
+};

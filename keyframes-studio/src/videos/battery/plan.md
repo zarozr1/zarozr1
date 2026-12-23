@@ -1,7 +1,7 @@
 # battery
 
 Topic: ليش بطارية التلفون بتخلص بسرعة
-Status: script waiting for approval
+Status: approved; voice "Laloosh" (ElevenLabs), 1.15x
 
 | # | Id | Anchor | Hero | Prop and reaction | Enter / exit |
 |---|----|--------|------|-------------------|--------------|

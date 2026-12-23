@@ -126,9 +126,11 @@ export const PaperLine: React.FC<{
   track: VoiceTrack;
   sceneStart: number;
   hero: string; // one or more consecutive words, as spoken
+  heroText?: string; // drawn instead of the spoken words, e.g. "45%"
   top?: number;
   heroSize?: number;
-}> = ({ track, sceneStart, hero, top = 260, heroSize = 210 }) => {
+  heroDrop?: number; // extra gap; Aref Ruqaa stacks words like "الشمس" into the line above
+}> = ({ track, sceneStart, hero, heroText, top = 260, heroSize = 210, heroDrop = 0 }) => {
   const frame = useCurrentFrame();
   const { durationInFrames, fps } = useVideoConfig();
   const words = track.words
@@ -149,7 +151,7 @@ export const PaperLine: React.FC<{
     </div>
   );
   return (
-    <div dir={rtl ? "rtl" : "ltr"} style={{ position: "absolute", top, left: 70, right: 70, textAlign: "center" }}>
+    <div dir={rtl ? "rtl" : "ltr"} style={{ position: "absolute", top, left: 40, right: 40, textAlign: "center" }}>
       {small(words.slice(0, h))}
       <div
         style={{
@@ -157,12 +159,13 @@ export const PaperLine: React.FC<{
           fontStyle: rtl ? "normal" : "italic",
           fontWeight: 700,
           fontSize: heroSize,
+          marginTop: heroDrop,
           lineHeight: rtl ? 1.35 : 1.1,
           color: paper.accent,
           whiteSpace: "nowrap",
         }}
       >
-        {words.slice(h, h + target.length).map((w, i) => {
+        {(heroText ? [{ ...words[h], text: heroText }] : words.slice(h, h + target.length)).map((w, i) => {
           const f = frame - w.at;
           const wipe = interpolate(f, [-2, 14], [0, 130], { ...clamp, easing: Easing.out(Easing.quad) });
           const s = spring({ frame: f + 2, fps, config: { damping: 13, mass: 0.6 } });
