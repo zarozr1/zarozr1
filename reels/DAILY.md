@@ -30,6 +30,10 @@ Send 8 numbered ideas, then wait. No choice means no video that day.
 5. **Scenes**: copy `ghost-editor/` (page.tmpl, spec.json, fonts, gsap, .gitignore, hyperframes.json) and draw new scenes for
    this topic: a new scene every 1-3 s, first frame already readable, every move timed to a spoken word, one accent colour
    (#4b3dff) on cream, ink and accent backgrounds. Text at least 70 px, inside x 60-1020 and y 280-1480.
+   Real photos when the person asks (example `daman-savings/`): only CC0 or CC BY, never news sites or other people's pages.
+   Sources that worked: PD12M metadata on Hugging Face (CC0, search captions; images on `pd12m` S3) and Wikimedia Commons
+   thumbnails at standard widths (330, 960, 1920, 3840), one at a time, waiting as long as `retry-after` says. Put the credit
+   for CC BY on the last scene and in the caption. Avoid recognisable faces.
 6. **Render**: `./make.sh <folder>`; two at a time at most. Look at `out/sheet.jpg`: no blank scene, no cut or overlapping
    text, no freeze, about -14 LUFS. Fix and render again until clean.
 7. **Source note**: `<folder>/README.md` with the source links and the date read.
@@ -43,3 +47,4 @@ Add the topics to the log, commit and push to `claude/loving-brahmagupta-yq3r3b`
 | date | reels |
 |---|---|
 | 2026-12-23 | HyperFrames (`claude-hyperframes`), Ghost Editor (`ghost-editor`) |
+| 2026-12-23 | Gold's two prices (`jordan-gold`), Amazon and Instinct (`amazon-instinct`), Social Security savings (`daman-savings`) |
