@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ar" data-resolution="portrait"><head><meta charset="utf-8"><meta name="viewport" content="width=1080, height=1920">
+<script src="gsap.min.js"></script>
+<style>
+@font-face{font-family:P;font-weight:500;src:url(ibm-plex-sans-arabic-latin-500-normal.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(ibm-plex-sans-arabic-latin-700-normal.woff2)}
+@font-face{font-family:A;font-weight:500;src:url(ibm-plex-sans-arabic-arabic-500-normal.woff2)}
+@font-face{font-family:A;font-weight:700;src:url(ibm-plex-sans-arabic-arabic-700-normal.woff2)}
+:root{--bg:#f3f1ea;--ink:#15171c;--mid:#8d8b84;--line:#d9d5ca;--card:#fff;--acc:#4b3dff;--soft:#dcd9ff}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:P,A,sans-serif;font-weight:700;color:var(--ink)}
+.s{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+.dark{background:var(--ink);color:#fff}.blue{background:var(--acc);color:#fff}
+.in{position:absolute;inset:0}.t{position:absolute;left:60px;width:960px;text-align:center;direction:rtl;line-height:1.32}
+.t span,.w{display:inline-block}.a{color:var(--acc)}.m{color:var(--mid)}.abs{position:absolute}
+.card{position:absolute;background:var(--card);border-radius:36px;box-shadow:0 30px 70px rgba(21,23,28,.16)}
+.ltr{direction:ltr;text-align:left}
+.h{position:absolute;width:26px;height:26px;background:#fff;border:6px solid var(--acc)}
+.ln{height:44px;border-radius:10px;position:absolute}
+.code div{white-space:pre;font-size:38px;line-height:66px;font-weight:500}
+.wv{position:absolute;display:flex;align-items:center;gap:8px}.wv i{width:12px;border-radius:6px;background:currentColor}
+.ph{position:absolute;border-radius:60px;background:#000;padding:16px;box-shadow:0 40px 90px rgba(21,23,28,.3)}.ph>div{position:relative;width:100%;height:100%;border-radius:46px;overflow:hidden}
+.g{position:absolute}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{{END}}" data-width="1080" data-height="1920">
+<audio id="au" src="mix.m4a" data-start="0" data-duration="{{END}}" data-volume="1"></audio>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="rb" viewBox="0 0 100 130"><path d="M50 6v14" stroke="#15171c" stroke-width="5"/><circle cx="50" cy="7" r="6" fill="#4b3dff" stroke="#15171c" stroke-width="3"/><rect x="14" y="20" width="72" height="54" rx="18" fill="#fff" stroke="#15171c" stroke-width="4"/><circle cx="36" cy="45" r="7" fill="#15171c"/><circle cx="64" cy="45" r="7" fill="#15171c"/><path d="M40 60q10 7 20 0" stroke="#15171c" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="24" y="80" width="52" height="42" rx="14" fill="#a49dff" stroke="#15171c" stroke-width="4"/><path d="M24 90 10 104M76 90l14 14" stroke="#15171c" stroke-width="5" stroke-linecap="round"/></symbol>
+<symbol id="bx" viewBox="0 0 60 56"><path d="M4 14h52v38H4z" fill="#dcd9ff" stroke="#15171c" stroke-width="3" stroke-linejoin="round"/><path d="M4 14 12 4h36l8 10M25 14v14h10V14" fill="#a49dff" stroke="#15171c" stroke-width="3" stroke-linejoin="round"/></symbol></defs></svg>
+<div class="s clip" id="s1"><div class="in">
+ <div class="t" style="top:320px;font-size:112px"><span>أمازون سكّرت الباب</span></div>
+ <div class="t" style="top:490px;font-size:86px"><span class="a" id="a2">بوجه الذكاء الاصطناعي</span></div>
+ <div class="abs" style="left:560px;top:690px;width:420px;height:720px;border-radius:30px 30px 0 0;background:var(--ink)"><div class="abs" id="dr" style="inset:24px 24px 0 24px;background:var(--acc);border-radius:14px 14px 0 0"><div class="abs" style="left:36px;top:330px;width:36px;height:90px;border-radius:18px;background:#fff"></div><div class="t" style="left:0;width:372px;top:120px;font-size:88px;color:#fff"><span>مسكّر</span></div></div></div>
+ <svg id="r1" class="abs" style="left:110px;top:950px" width="350" height="455"><use href="#rb"/></svg>
+</div></div>
+<div class="s blue clip" id="s2"><div class="in">
+ <div class="t" style="top:340px;font-size:170px"><span id="b1">وهلأ فتحته</span></div>
+ <div class="abs" style="left:330px;top:680px;width:420px;height:620px;border-radius:30px 30px 0 0;background:#fff;perspective:1200px"><div class="abs" id="d2" style="inset:0;background:var(--ink);border-radius:30px 30px 0 0;transform-origin:0 50%"><div class="abs" style="right:36px;top:290px;width:36px;height:90px;border-radius:18px;background:#fff"></div></div></div>
+ <svg id="r2" class="abs" style="left:400px;top:920px" width="280" height="364"><use href="#rb"/></svg>
+ <div class="t" style="top:1330px;font-size:110px"><span id="b2" style="background:#fff;color:var(--acc);border-radius:30px;padding:0 50px">لأول مرة</span></div>
+</div></div>
+<div class="s dark clip" id="s3"><div class="in">
+ <div class="t" style="top:360px;font-size:110px"><span id="c1">مساعد اسمه</span></div>
+ <div class="abs" id="hl" style="left:270px;top:540px;width:540px;height:540px;border-radius:270px;background:#4b3dff"></div>
+ <svg id="r3" class="abs" style="left:395px;top:620px" width="290" height="377"><use href="#rb"/></svg>
+ <div class="t" id="nm" style="top:1100px;font-size:210px;direction:ltr;letter-spacing:-6px"><span>I</span><span>n</span><span>s</span><span>t</span><span>i</span><span>n</span><span>c</span><span>t</span></div>
+</div></div>
+<div class="s clip" id="s4"><div class="in">
+ <div class="t" style="top:330px;font-size:120px"><span id="e1">بتكتبله شو بدك</span></div>
+ <div class="abs" id="bb" style="left:130px;top:680px;width:820px;height:230px;border-radius:60px 60px 14px 60px;background:var(--acc);color:#fff;font-size:92px;line-height:222px;text-align:center;direction:rtl"><span id="ty"></span></div>
+ <svg id="r4" class="abs" style="left:130px;top:1010px" width="300" height="390"><use href="#rb"/></svg>
+ <div class="card" id="dt" style="left:470px;top:1090px;width:300px;height:150px;border-radius:60px 60px 60px 14px"><i class="dd" style="left:62px"></i><i class="dd" style="left:132px"></i><i class="dd" style="left:202px"></i></div>
+</div></div>
+<div class="s blue clip" id="s5"><div class="in">
+ <div class="t" style="top:340px;font-size:112px"><span id="f1">بيرجعلك باقتراحات</span></div><div id="pr"></div>
+ <div class="t" style="top:1330px;font-size:104px"><span id="f2" style="background:#fff;color:var(--acc);border-radius:30px;padding:0 50px">من أمازون</span></div>
+</div></div>
+<div class="s dark clip" id="s6"><div class="in"><svg id="wr" class="abs" style="left:290px;top:480px" width="500" height="450" viewBox="0 0 50 45"><path d="M25 4 47 41H3z" fill="#4b3dff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M25 17v11M25 34v.500" stroke="#fff" stroke-width="4.500" stroke-linecap="round"/></svg><div class="t" style="top:1000px;font-size:230px"><span id="g1">بس انتبه</span></div></div></div>
+<div class="s clip" id="s7"><div class="in">
+ <div class="abs" id="u1" style="left:0;top:0;width:1080px;height:940px;background:var(--soft)"><svg class="abs" style="left:110px;top:400px" width="340" height="442"><use href="#rb"/></svg><div class="t" style="left:440px;width:600px;top:520px;font-size:150px"><span>بيقترح</span></div></div>
+ <div class="abs" id="u2" style="left:0;top:940px;width:1080px;height:980px;background:var(--ink);color:#fff"><div class="t" style="left:50px;width:540px;top:180px;font-size:104px;line-height:1.25"><span id="pay">وإنت بتدفع</span></div><div class="abs" id="cc" style="left:630px;top:120px;width:370px;height:260px;border-radius:34px;background:var(--acc)"><div class="abs" style="left:0;top:50px;width:370px;height:54px;background:#fff"></div><div class="abs" style="left:36px;top:170px;width:170px;height:32px;border-radius:16px;background:#a49dff"></div></div><div class="t" id="u3" style="top:430px;font-size:84px;color:#a49dff"><span>من أمازون نفسها</span></div></div>
+</div></div>
+<div class="s blue clip" id="s8"><div class="in">
+ <div class="t" style="top:350px;font-size:112px"><span id="h1">وممكن تلاقي بينهم</span></div>
+ <div class="card" id="k1" style="left:90px;top:680px;width:420px;height:500px"><svg class="abs" style="left:70px;top:90px" width="280" height="262"><use href="#bx"/></svg></div>
+ <div class="card" id="k2" style="left:570px;top:680px;width:420px;height:500px"><svg class="abs" style="left:70px;top:90px" width="280" height="262"><use href="#bx"/></svg></div>
+ <div class="t" style="top:1240px;font-size:170px"><span id="h2" style="background:var(--ink);border-radius:36px;padding:0 60px">إعلانات</span></div>
+</div></div>
+<div class="s clip" id="s9"><div class="in">
+ <div class="t" style="top:380px;font-size:130px"><span id="i1">لسا</span></div>
+ <svg id="pn" class="abs" style="left:380px;top:590px" width="320" height="420" viewBox="0 0 32 42"><path d="M16 2C8 2 2 8 2 16c0 10 14 24 14 24s14-14 14-24C30 8 24 2 16 2z" fill="#4b3dff" stroke="#15171c" stroke-width="2"/><circle cx="16" cy="16" r="6" fill="#fff"/></svg>
+ <div class="t" style="top:1070px;font-size:180px"><span id="i2">بأمريكا بس</span></div>
+</div></div>
+<div class="s dark clip" id="s10"><div class="in">
+ <div class="t" style="top:370px;font-size:140px"><span id="j1">بتبيع أونلاين؟</span></div>
+ <svg class="abs bxs" style="left:120px;top:900px" width="400" height="373"><use href="#bx"/></svg><svg class="abs bxs" style="left:560px;top:900px" width="400" height="373"><use href="#bx"/></svg><svg class="abs bxs" style="left:340px;top:620px" width="400" height="373"><use href="#bx"/></svg>
+ <div class="t" style="top:1310px;font-size:124px;color:#a49dff"><span id="j2">جهّز حالك</span></div>
+</div></div>
+<div class="s clip" id="s11"><div class="in">
+ <div class="t" style="top:340px;font-size:130px"><span id="l1">زبونك الجاي</span></div>
+ <div class="abs" id="ct" style="left:150px;top:640px;width:800px;height:600px"><svg class="abs" style="left:0;top:40px" width="400" height="520"><use href="#rb"/></svg><svg class="abs" style="left:360px;top:180px" width="420" height="380" viewBox="0 0 42 38"><path d="M2 4h6l5 20h20l5-14H10" fill="#dcd9ff" stroke="#15171c" stroke-width="2.400" stroke-linejoin="round" stroke-linecap="round"/><circle cx="16" cy="32" r="3.500" fill="#4b3dff"/><circle cx="30" cy="32" r="3.500" fill="#4b3dff"/></svg></div>
+ <div class="t" style="top:1270px;font-size:130px"><span id="l2" style="background:var(--acc);color:#fff;border-radius:36px;padding:0 60px">ممكن روبوت</span></div>
+</div></div>
+<div class="s blue clip" id="s12"><div class="in">
+ <svg id="bm" class="abs" style="left:330px;top:430px" width="420" height="520" viewBox="0 0 21 26"><path d="M2 1h17v24l-8.500-6.500L2 25z" fill="#fff"/></svg><svg id="r9" class="abs" style="left:440px;top:500px" width="200" height="260"><use href="#rb"/></svg>
+ <div class="t" style="top:1020px;font-size:180px"><span id="z1">احفظه</span></div><div class="t" style="top:1270px;font-size:78px"><span id="z2">قبل ما يوصل لعنا</span></div>
+</div></div>
+</div>
+<script>
+const W=/*WORDS*/,norm=s=>s.replace(/[.،؟!]/g,""),starts=/*STARTS*/;
+const at=(w,n=1)=>{const m=W.filter(x=>norm(x.w)===w)[n-1];if(!m)throw new Error("no word "+w);return m.s};
+const $=s=>document.querySelector(s),tl=gsap.timeline({paused:true});
+for(let i=1;i<starts.length;i++)tl.fromTo("#s"+i+" .in",{scale:1},{scale:1.055,duration:starts[i]-starts[i-1],ease:"none"},starts[i-1]);
+const circ=(i,x,y)=>tl.fromTo("#s"+i,{clipPath:`circle(0px at ${x}px ${y}px)`},{clipPath:`circle(2300px at ${x}px ${y}px)`,duration:.5,ease:"power2.in"},starts[i-1]);
+const up=i=>tl.fromTo("#s"+i,{y:1920},{y:0,duration:.34,ease:"power4.out"},starts[i-1]);
+const side=(i,d=1)=>tl.fromTo("#s"+i,{x:1080*d},{x:0,duration:.34,ease:"power4.out"},starts[i-1]);
+const pop=(s,t,o={})=>tl.from(s,{scale:.4,opacity:0,duration:.38,ease:"back.out(2.2)",...o},t);
+const rise=(s,t,o={})=>tl.from(s,{y:90,opacity:0,duration:.34,ease:"power3.out",...o},t);
+const type=(el,txt,t,d)=>{const o={n:0};tl.to(o,{n:txt.length,duration:d,ease:"none",onUpdate:()=>{$(el).textContent=txt.slice(0,Math.round(o.n))}},t)};
+const count=(el,to,t,d,f)=>{const o={n:0};$(el).textContent=f(0);tl.to(o,{n:to,duration:d,ease:"power2.out",onUpdate:()=>{$(el).textContent=f(o.n)}},t)};
+const wave=(n,seed,h)=>Array.from({length:n},(_,i)=>`<i style="height:${Math.round(h*(.25+.75*Math.abs(Math.sin(i*1.7+seed)*Math.cos(i*.6+seed*2))))}px"></i>`).join("");
+const bob=(s,t,n=3,y=-26)=>tl.to(s,{y,duration:.35,yoyo:true,repeat:n,ease:"sine.inOut"},t);
+// 1
+tl.fromTo("#r1",{x:-60},{x:92,duration:.36,yoyo:true,repeat:7,ease:"power2.in"},0);tl.fromTo("#dr",{x:0},{x:9,duration:.06,yoyo:true,repeat:1},.36);tl.fromTo("#dr",{x:0},{x:9,duration:.06,yoyo:true,repeat:1,immediateRender:false},1.08);tl.fromTo("#dr",{x:0},{x:9,duration:.06,yoyo:true,repeat:1,immediateRender:false},1.8);tl.fromTo("#a2",{scale:1},{scale:1.1,duration:.18,yoyo:true,repeat:1},at("الذكاء"));
+// 2
+circ(2,770,1050);rise("#b1",at("وهلأ"));tl.to("#d2",{rotationY:-105,duration:.6,ease:"power2.inOut"},at("فتحته")-.1);tl.fromTo("#r2",{scale:.6},{scale:1.25,transformOrigin:"50% 100%",duration:.6,ease:"back.out(1.6)"},at("فتحته")+.25);pop("#b2",at("لأول"),{rotation:-8});
+// 3
+side(3);rise("#c1",at("لمساعد"));pop("#hl",at("لمساعد")-.05);tl.from("#r3",{y:900,duration:.5,ease:"back.out(1.3)"},at("لمساعد"));tl.from("#nm span",{y:200,opacity:0,duration:.35,stagger:.03,ease:"back.out(1.7)"},at("Instinct")-.05);tl.to("#r3",{rotation:8,transformOrigin:"50% 100%",duration:.25,yoyo:true,repeat:3,ease:"sine.inOut"},at("Instinct"));
+// 4
+up(4);rise("#e1",at("بتكتبله"));tl.from("#bb",{x:700,duration:.32,ease:"power4.out"},at("بتكتبله")+.05);type("#ty","بدي سماعة",at("بتكتبله")+.1,.4);tl.from("#r4",{x:-500,duration:.4,ease:"power3.out"},at("شو"));pop("#dt",at("بدك"));$("#dt").querySelectorAll(".dd").forEach((d,i)=>{d.style.cssText+=";position:absolute;top:58px;width:36px;height:36px;border-radius:18px;background:#8d8b84";tl.to(d,{y:-18,duration:.16,yoyo:true,repeat:3},at("بدك")+.15+i*.08)});
+// 5
+side(5,-1);rise("#f1",at("وبيرجعلك"));$("#pr").innerHTML=[0,1,2].map(i=>`<div class="card pc" style="left:${70+i*325}px;top:640px;width:290px;height:560px;color:#15171c;text-align:center"><svg class="abs" style="left:45px;top:70px" width="200" height="187"><use href="#bx"/></svg><div class="abs" style="left:40px;top:310px;width:210px;height:34px;border-radius:17px;background:#d9d5ca"></div><div class="abs" style="left:40px;top:370px;width:150px;height:34px;border-radius:17px;background:#d9d5ca"></div><div class="abs" style="left:40px;top:450px;width:210px;height:70px;border-radius:35px;background:#4b3dff"></div></div>`).join("");tl.from(".pc",{y:900,rotation:12,duration:.45,stagger:.09,ease:"back.out(1.3)"},at("باقتراحات")-.15);pop("#f2",at("أمازون",2));tl.to(".pc",{y:-22,duration:.3,stagger:.08,yoyo:true,repeat:1,ease:"sine.inOut"},at("أمازون",2)+.1);
+// 6
+circ(6,540,800);pop("#wr",at("بس",1),{transformOrigin:"50% 50%"});pop("#g1",at("انتبه:"));tl.fromTo("#wr",{rotation:-6},{rotation:6,transformOrigin:"50% 50%",duration:.09,yoyo:true,repeat:5,immediateRender:false},at("انتبه:"));
+// 7
+up(7);tl.from("#u2",{y:1000,duration:.34,ease:"power4.out"},at("هو"));rise("#pay",at("وإنت"));bob("#u1 svg",at("بيقترح"));tl.fromTo("#cc",{x:500,rotation:20},{x:0,rotation:-6,duration:.4,ease:"back.out(1.5)"},at("بتدفع"));rise("#u3",at("أمازون",3));
+// 8
+side(8);rise("#h1",at("وممكن"));pop("#k1",at("تلاقي"));pop("#k2",at("بينهم"));pop("#h2",at("إعلانات"),{rotation:-10});tl.to("#k2",{backgroundColor:"#15171c",rotation:5,scale:1.06,duration:.25,ease:"back.out(2)"},at("إعلانات"));
+// 9
+up(9);rise("#i1",at("لسا"));tl.from("#pn",{y:-1100,duration:.4,ease:"bounce.out"},at("لسا"));pop("#i2",at("بأمريكا"));bob("#pn",at("بأمريكا")+.3,2);
+// 10
+side(10,-1);rise("#j1",at("وإذا"));tl.from(".bxs",{y:-1400,duration:.45,stagger:.12,ease:"bounce.out"},at("بتبيع")-.1);pop("#j2",at("جهّز"));tl.to(".bxs",{scale:1.06,transformOrigin:"50% 100%",duration:.18,stagger:.06,yoyo:true,repeat:1},at("جهّز")+.35);
+// 11
+circ(11,540,900);rise("#l1",at("الزبون"));tl.fromTo("#ct",{x:-1100},{x:0,duration:.8,ease:"power2.out"},at("الزبون"));bob("#ct",at("الجاي")+.35,4,-20);pop("#l2",at("ممكن",1),{rotation:-8});
+// 12
+up(12);tl.from("#bm",{y:-1000,duration:.45,ease:"bounce.out"},at("واحفظه"));pop("#r9",at("واحفظه")+.4,{transformOrigin:"50% 50%"});tl.to("#r9",{y:-22,duration:.35,yoyo:true,repeat:3,ease:"sine.inOut"},at("واحفظه")+.8);pop("#z1",at("واحفظه")+.15);rise("#z2",at("قبل"));
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;
+</script></body></html>
