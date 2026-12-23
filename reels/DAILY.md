@@ -4,6 +4,7 @@ What the daily run does. The person speaks Levantine Arabic; write to them brief
 
 ## Rules from the person
 - Three finished reels a day, in the look of `claude-hyperframes/` and `ghost-editor/`.
+- **End on the save line, then the follow scene** (step 5).
 - **No "comment a word and I'll send it" scene**, in the voice, on screen or in the caption. End on the save line
   (`واحفظه، ...`). Since nothing is sent by DM, show the tool's name clearly and put its link or name in the caption.
 - Voice: ElevenLabs "Laloosh" `zAHOVUiYXuxggpSljiCQ`, model `eleven_v4`, flow `Ebb7Kc2ihnn0RxVtNTFN`, sped up 1.1x.
@@ -34,6 +35,9 @@ Send 8 numbered ideas, then wait. No choice means no video that day.
    Sources that worked: PD12M metadata on Hugging Face (CC0, search captions; images on `pd12m` S3) and Wikimedia Commons
    thumbnails at standard widths (330, 960, 1920, 3840), one at a time, waiting as long as `retry-after` says. Put the credit
    for CC BY on the last scene and in the caption. Avoid recognisable faces.
+   End every reel with the follow scene (the person asked for it on 24 Dec 2026): after "احفظه", `python3 add_follow.py <folder>`
+   adds the ready spoken line "وتابعني! كل يوم، معلومة بتفيدك", then a last scene like `s11` in `iphone-inside/page.tmpl`
+   ("Follow for more"). It costs no voice credits. Still no "comment and I'll send it".
 6. **Render**: `./make.sh <folder>`; two at a time at most. Look at `out/sheet.jpg`: no blank scene, no cut or overlapping
    text, no freeze, about -14 LUFS. Fix and render again until clean.
 7. **Source note**: `<folder>/README.md` with the source links and the date read.
@@ -48,3 +52,4 @@ Add the topics to the log, commit and push to `claude/loving-brahmagupta-yq3r3b`
 |---|---|
 | 2026-12-23 | HyperFrames (`claude-hyperframes`), Ghost Editor (`ghost-editor`) |
 | 2026-12-23 | Gold's two prices (`jordan-gold`), Amazon and Instinct (`amazon-instinct`), Social Security savings (`daman-savings`) |
+| 2026-12-24 | Inside the iPhone and how it is secured (`iphone-inside`). Script ready, no voice yet: Claude on iPhone and Mac |
