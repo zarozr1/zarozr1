@@ -19,8 +19,8 @@
 .ln{height:44px;border-radius:10px;position:absolute}
 .code div{white-space:pre;font-size:38px;line-height:66px;font-weight:500}
 </style></head><body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="29.4" data-width="1080" data-height="1920">
-<audio id="au" src="mix.m4a" data-start="0" data-duration="29.4" data-volume="1"></audio>
+<div id="root" data-composition-id="main" data-start="0" data-duration="26.1" data-width="1080" data-height="1920">
+<audio id="au" src="mix.m4a" data-start="0" data-duration="26.1" data-volume="1"></audio>
 
 <div class="s clip" id="s1"><div class="in">
  <div class="t" style="top:520px;font-size:122px"><span>هاد الفيديو</span></div>
@@ -102,14 +102,7 @@
  <div class="abs ltr" id="term" style="left:50px;top:760px;width:980px;height:330px;border-radius:32px;background:#22252d;padding:100px 44px 0;font-size:43px;font-weight:500;white-space:nowrap"><i class="abs" style="left:44px;top:36px;width:24px;height:24px;border-radius:12px;background:#4b3dff;box-shadow:42px 0 #5b5e68,84px 0 #5b5e68"></i><b style="color:#a49dff">$ </b><span id="cmd"></span><div id="ok" style="margin-top:22px;width:200px;color:#a49dff">✓ Done</div></div>
 </div></div>
 
-<div class="s clip" id="s15"><div class="in">
- <div class="t" style="top:400px;font-size:104px"><span id="j1">بدك الخطوات؟</span></div>
- <div class="t" style="top:600px;font-size:86px"><span id="j2">علّق كلمة</span> <span id="j3" style="background:var(--acc);color:#fff;border-radius:26px;padding:0 40px">فيديو</span></div>
- <div class="card" id="cm" style="left:80px;top:840px;width:920px;height:170px;border-radius:85px;direction:rtl;padding:0 60px;font-size:66px;line-height:165px"><span id="ct"></span><span id="cph" class="m abs" style="right:60px;font-weight:500">أضف تعليق...</span></div>
- <div id="dm" class="abs" style="left:80px;top:1080px;width:760px;height:260px;border-radius:44px 44px 44px 8px;background:var(--acc);color:#fff;direction:rtl;padding:42px 50px;font-size:58px;line-height:1.5">وصلوك الخطوات<br><span style="font-weight:500;font-size:46px;opacity:.85">رسالة جديدة بالخاص</span></div>
-</div></div>
-
-<div class="s blue clip" id="s16"><div class="in">
+<div class="s blue clip" id="s15"><div class="in">
  <svg id="bm" class="abs" style="left:330px;top:440px" width="420" height="520" viewBox="0 0 21 26"><path d="M2 1h17v24l-8.500-6.500L2 25z" fill="#fff"/></svg>
  <div class="t" style="top:1020px;font-size:180px"><span id="z1">احفظه</span></div><div class="t" style="top:1270px;font-size:74px"><span id="z2">قبل ما يضيع منك</span></div>
 </div></div>
@@ -117,9 +110,9 @@
 <script>
 const W=/*WORDS*/,norm=s=>s.replace(/[.،؟!]/g,"");
 const at=(w,n=1)=>{const m=W.filter(x=>norm(x.w)===w)[n-1];if(!m)throw new Error("no word "+w);return m.s};
-const $=s=>document.querySelector(s),tl=gsap.timeline({paused:true}),END=29.4;
+const $=s=>document.querySelector(s),tl=gsap.timeline({paused:true}),END=26.1;
 const starts=/*STARTS*/;
-for(let i=1;i<=16;i++){const a=starts[i-1],b=starts[i];
+for(let i=1;i<starts.length;i++){const a=starts[i-1],b=starts[i];
  tl.fromTo("#s"+i+" .in",{scale:1},{scale:1.055,duration:b-a,ease:"none"},a);}
 // scene entrances: circle wipe, slide or rise, so cuts never repeat back to back
 const circ=(i,x,y)=>tl.fromTo("#s"+i,{clipPath:`circle(0px at ${x}px ${y}px)`},{clipPath:`circle(2300px at ${x}px ${y}px)`,duration:.5,ease:"power2.in"},starts[i-1]);
@@ -176,9 +169,6 @@ tl.fromTo("#ply",{x:-240},{x:330,duration:1.1,ease:"none"},starts[12]);tl.set(["
 // 14
 side(14);rise("#i1",at("وتركيبها"));pop("#i2",at("سطر"));tl.from("#term",{y:220,opacity:0,duration:.4,ease:"back.out(1.4)"},at("وتركيبها")+.1);type("#cmd","npx skills add heygen-com/hyperframes",at("وتركيبها")+.45,1.1);pop("#ok",at("واحد")+.3);
 // 15
-circ(15,540,900);rise("#j1",at("بدك"));rise("#j2",at("علّق"));pop("#j3",at("فيديو",2));tl.from("#cm",{y:160,opacity:0,duration:.35,ease:"back.out(1.5)"},at("الخطوات")+.2);tl.set("#cph",{opacity:0},at("علّق")+.2);type("#ct","فيديو",at("علّق")+.2,.75);
-tl.from("#dm",{x:-500,scale:.6,opacity:0,duration:.42,ease:"back.out(1.7)",transformOrigin:"0% 100%"},at("وبوصلوك"));tl.to("#dm",{y:-14,duration:.5,ease:"sine.inOut"},at("وبوصلوك")+.45);
-// 16
-up(16);tl.from("#bm",{y:-1000,duration:.45,ease:"bounce.out"},at("واحفظه"));pop("#z1",at("واحفظه")+.15);rise("#z2",at("قبل"));tl.to("#bm",{y:-26,duration:.6,yoyo:true,repeat:1,ease:"sine.inOut"},at("ما",2)+.1);
+up(15);tl.from("#bm",{y:-1000,duration:.45,ease:"bounce.out"},at("واحفظه"));pop("#z1",at("واحفظه")+.15);rise("#z2",at("قبل"));tl.to("#bm",{y:-26,duration:.6,yoyo:true,repeat:1,ease:"sine.inOut"},at("ما",2)+.1);
 window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;
 </script></body></html>

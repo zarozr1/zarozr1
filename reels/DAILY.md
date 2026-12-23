@@ -1,0 +1,45 @@
+# ثلاث ريلز كل يوم
+
+What the daily run does. The person speaks Levantine Arabic; write to them briefly in that dialect.
+
+## Rules from the person
+- Three finished reels a day, in the look of `claude-hyperframes/` and `ghost-editor/`.
+- **No "comment a word and I'll send it" scene**, in the voice, on screen or in the caption. End on the save line
+  (`واحفظه، ...`). Since nothing is sent by DM, show the tool's name clearly and put its link or name in the caption.
+- Voice: ElevenLabs "Laloosh" `zAHOVUiYXuxggpSljiCQ`, model `eleven_v4`, flow `Ebb7Kc2ihnn0RxVtNTFN`, sped up 1.1x.
+- The person chooses the topics from the morning ideas. After that go straight through, no script approval. They post.
+
+## Morning ideas (10:13 Amman)
+Send 8 numbered ideas, then wait. No choice means no video that day.
+- Mix: trade and business, technology, AI, money, and news that matters to people in Jordan (prices, government decisions,
+  Social Security, deadlines). At least three about Jordan. News from the last 48 hours first; mark anything older with its date.
+- Each idea: a ready hook, one line on what happened and why it is useful, and a source link that was opened and says it.
+  Prefer the official page or a known outlet. Leave out what only weak sites say. No repeats from the log or the last week's ideas.
+- Recommend three and say why in a few words. Ask for three numbers.
+- News is told as reported, with its date on screen. No party politics, no rumours, no advice to buy or sell; prices carry
+  the day and hour. For deadlines and entitlements, check the official text before making the reel.
+
+## Each reel
+1. **Topic**: the number the person chose.
+2. **Facts**: read the source again today. For a tool: its own page, price, licence, needs. Say on screen what it needs (paid plan, Mac).
+   No claim without a source, no "nobody knows this" about a famous tool, no other people's clips, logos or voices.
+3. **Script**: 45-60 spoken words, 20-28 s, Levantine. A hook in the first 2 seconds that names the viewer's problem or a
+   result, short sentences, one idea each, last line `واحفظه، ...`. Give the three reels three different hook shapes.
+4. **Voice**: one take per reel (about 300 credits). Never repeat a generation call just because it is still running: poll it.
+   Then `python3 get_voice.py <generation_id> <folder> 1.1` writes `voice.mp3` and `words.json`.
+5. **Scenes**: copy `ghost-editor/` (page.tmpl, spec.json, fonts, gsap, .gitignore, hyperframes.json) and draw new scenes for
+   this topic: a new scene every 1-3 s, first frame already readable, every move timed to a spoken word, one accent colour
+   (#4b3dff) on cream, ink and accent backgrounds. Text at least 70 px, inside x 60-1020 and y 280-1480.
+6. **Render**: `./make.sh <folder>`; two at a time at most. Look at `out/sheet.jpg`: no blank scene, no cut or overlapping
+   text, no freeze, about -14 LUFS. Fix and render again until clean.
+7. **Source note**: `<folder>/README.md` with the source links and the date read.
+
+## Deliver
+Send each MP4 with SendUserFile, then one message: per reel the caption with 3-5 hashtags, what could not be checked, and
+posting times (the first at 20:00, the best one at 21:00, the third next day at 14:00 unless their Insights say otherwise).
+Add the topics to the log, commit and push to `claude/loving-brahmagupta-yq3r3b`. Say plainly if fewer than three are done.
+
+## Log
+| date | reels |
+|---|---|
+| 2026-12-23 | HyperFrames (`claude-hyperframes`), Ghost Editor (`ghost-editor`) |
