@@ -38,6 +38,7 @@ Send 8 numbered ideas, then wait. No choice means no video that day.
    End every reel with the follow scene (the person asked for it on 24 Dec 2026): after "احفظه", `python3 add_follow.py <folder>`
    adds the ready spoken line "وتابعني! كل يوم، معلومة بتفيدك", then a last scene like `s11` in `iphone-inside/page.tmpl`
    ("Follow for more"). It costs no voice credits. Still no "comment and I'll send it".
+   Sounds: pick from the palette in `SOUNDS.md` (the person's reference, 24 Dec 2026).
 6. **Render**: `./make.sh <folder>`; two at a time at most. Look at `out/sheet.jpg`: no blank scene, no cut or overlapping
    text, no freeze, about -14 LUFS. Fix and render again until clean.
 7. **Source note**: `<folder>/README.md` with the source links and the date read.

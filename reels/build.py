@@ -5,7 +5,7 @@ spec.json: {"end": s, "scenes": [["word", n], ...], "cues": [["sound", "word", n
 Every scene after the first starts at the n-th time its word is spoken."""
 import json, subprocess, sys
 from pathlib import Path
-R = Path(sys.argv[1]).resolve(); SFX = Path(__file__).resolve().parent.parent / "keyframes-studio/public/sfx"
+R = Path(sys.argv[1]).resolve(); HERE = Path(__file__).resolve().parent; SFX = HERE.parent / "keyframes-studio/public/sfx"
 load = lambda n: json.loads((R / n).read_text("utf8"))
 W, S = load("words.json"), load("spec.json"); END = S["end"]
 def at(w, n=1):
@@ -15,7 +15,7 @@ def at(w, n=1):
 cmd = ["ffmpeg", "-v", "error", "-y", "-i", R / "voice.mp3", "-stream_loop", "-1", "-i", SFX / "beat.wav"]
 f = ["[0:a]loudnorm=I=-15:TP=-1.5,aresample=48000[v]", "[1:a]aresample=48000,volume=0.13[m]"]; mix = "[v][m]"
 for i, (name, w, n, off, vol) in enumerate(S["cues"]):
-    cmd += ["-i", SFX / f"{name}.wav"]
+    own = HERE / "sfx" / f"{name}.wav"; cmd += ["-i", own if own.exists() else SFX / f"{name}.wav"]
     f.append(f"[{i+2}:a]aresample=48000,volume={vol},adelay={max(0, int((at(w, n) + off) * 1000))}:all=1[s{i}]"); mix += f"[s{i}]"
 f.append(f"{mix}amix=inputs={len(S['cues'])+2}:normalize=0:duration=longest,atrim=0:{END},afade=t=out:st={END-0.5}:d=0.5,alimiter=limit=0.89:level=0[o]")
 subprocess.run([str(c) for c in cmd + ["-filter_complex", ";".join(f), "-map", "[o]", "-c:a", "aac", "-b:a", "192k", R / "mix.m4a"]], check=True)
