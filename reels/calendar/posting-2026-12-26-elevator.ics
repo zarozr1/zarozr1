@@ -1,0 +1,31 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//reels//posting//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:reel-20261226T170000Z@reels
+DTSTAMP:20261224T152350Z
+DTSTART:20261226T170000Z
+DTEND:20261226T171500Z
+SUMMARY:🛗 انشر ريل: انقطع حبل المصعد
+DESCRIPTION:انقطع حبل المصعد! شو بيصير؟ 🛗\nغا
+ لباً في من 4 لـ 8 حبال، ولو انقطع واحد الب
+ اقي بيحملوا.\nولو سرّع زيادة، المكابح بت
+ مسك بالسكة وبيوقف.\nعلقت جوا؟ اكبس الجرس
+  واستنى، ولا تفتح الباب بإيدك.\nابعته لح
+ دا بيخاف من المصعد. Follow for more 💜\n#معلومات
+  #كيف_بيشتغل #هندسة #الأردن
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛗 انشر ريل: انقطع حبل المصعد
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛗 انشر ريل: انقطع حبل المصعد
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+END:VCALENDAR

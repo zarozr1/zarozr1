@@ -80,4 +80,4 @@ and make a new artifact. Say what could not be opened. Never promise views.
 | 2026-12-23 | Gold's two prices (`jordan-gold`), Amazon and Instinct (`amazon-instinct`), Social Security savings (`daman-savings`) |
 | 2026-12-24 | Inside the iPhone and how it is secured (`iphone-inside`). Claude on iPhone and Mac (`claude-apple`) |
 | 2026-12-24 | Chosen: 6, 7, 8. WhatsApp scheduled messages (`whatsapp-schedule`), Antigravity on the phone (`antigravity-phone`), South Korea AI for All (`korea-ai`) |
-| 2026-12-24 | Asked for a few ready reels: the cloned voice call (`mom-voice`, plan idea 9), WhatsApp linked devices (`whatsapp-check`, plan idea 23). Plan ideas 9, 23 and 43 are taken: offer another idea on 5, 12 and 22 January |
+| 2026-12-24 | Asked for a few ready reels: the cloned voice call (`mom-voice`, plan idea 9), WhatsApp linked devices (`whatsapp-check`, plan idea 23), the elevator rope (`elevator-rope`, plan idea 43). Plan ideas 9, 23 and 43 are taken: offer another idea on 5, 12 and 22 January |
