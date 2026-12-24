@@ -47,7 +47,13 @@ Send 8 numbered ideas, then wait. No choice means no video that day.
 7. **Source note**: `<folder>/README.md` with the source links and the date read.
 
 ## Picture posts
-Method and tools in `posts/README.md` (learned from the person's link, 24 Dec 2026). Not part of the daily three unless they ask.
+Method and tools in `posts/README.md` (learned from the person's link, 24 Dec 2026). **One every Thursday, on top of the three reels** (the person agreed on 24 Dec 2026;
+`shop-prompts` was the first, next is 31 Dec 2026). In the Thursday morning run, pick a useful topic yourself, make it even if no reel
+numbers were chosen, look at every picture, and send the pictures with a caption. No repeats from the table.
+| date | post |
+|---|---|
+| 2026-12-24 | 5 Claude prompts for shop owners (`shop-prompts`) |
+
 Reels about prompts use its box, coloured changeable word, and a recap before the save line.
 
 ## Deliver
