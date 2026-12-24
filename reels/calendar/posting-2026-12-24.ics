@@ -1,0 +1,105 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//reels//posting//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:reel-20261224T170000Z@reels
+DTSTAMP:20261224T134820Z
+DTSTART:20261224T170000Z
+DTEND:20261224T171500Z
+SUMMARY:📲 انشر ريل: واتساب بيبعث عنك
+DESCRIPTION:بتنسى تعايد الناس؟ اكتب رسالتك، ا
+ كبس كبسة طويلة على زر الإرسال، واختار ا
+ ليوم والساعة. بتنبعث حتى لو تلفونك مطفي
+ ، من 10 دقايق لحد 14 يوم. إذا ما طلعت عندك، 
+ حدّث واتساب، لأنها بتوصل بالتدريج.\nFollow 
+ for more\n#واتساب #تكنولوجيا #معلومات #الأرد
+ ن #2027
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📲 انشر ريل: واتساب بيبعث عنك
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📲 انشر ريل: واتساب بيبعث عنك
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:reel-20261224T180000Z@reels
+DTSTAMP:20261224T134820Z
+DTSTART:20261224T180000Z
+DTEND:20261224T181500Z
+SUMMARY:📱 انشر ريل: تطبيق من تلفونك
+DESCRIPTION:بدك تعمل تطبيق وما عندك كمبيوتر؟ 
+ 👀\nGoogle نزّلت Antigravity عالتلفون: بتكتب شو ب
+ دك، وهو بيبرمج عنك.\nشغّال بالأردن وفيه 
+ خطة مجانية بحد أسبوعي.\nاحفظه وجرّبه، وت
+ ابعني لمعلومة كل يوم 💜\n#ذكاء_اصطناعي #ب
+ رمجة #تكنولوجيا #الأردن
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📱 انشر ريل: تطبيق من تلفونك
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📱 انشر ريل: تطبيق من تلفونك
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:reel-20261225T110000Z@reels
+DTSTAMP:20261224T134820Z
+DTSTART:20261225T110000Z
+DTEND:20261225T111500Z
+SUMMARY:🇰🇷 انشر ريل: كوريا والذكاء الاصطن
+ اعي
+DESCRIPTION:دولة أعطت شعبها ذكاء اصطناعي ببلا
+ ش! 🇰🇷\nبيحجز القطار، وبيطلّع أوراق رسم
+ ية، وبيتصل عنك.\nشو أول إشي بتطلبه منه؟ 
+ 👇\nFollow for more 💜\n#ذكاء_اصطناعي #كوريا #تكن
+ ولوجيا #أخبار_التقنية
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🇰🇷 انشر ريل: كوريا والذكاء الاص
+ طناعي
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🇰🇷 انشر ريل: كوريا والذكاء الاص
+ طناعي
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:reel-20261225T180000Z@reels
+DTSTAMP:20261224T134820Z
+DTSTART:20261225T180000Z
+DTEND:20261225T181500Z
+SUMMARY:💻 انشر ريل: Claude عالآيفون والماك
+DESCRIPTION:عندك آيفون أو ماك؟ Claude بيعمل أكثر 
+ من الدردشة 👀\n🎙️ اسأله من سيري\n📸 صوّ
+ ر أي إشي من شاشة القفل وبيشرحلك إياه\n📅 
+ بيرتّب مواعيدك ومهامك\n💻 عالماك: اكبس Op
+ tion مرتين\nاحفظه وجرّبه، و Follow for more 💜\n#Cla
+ ude #ذكاء_اصطناعي #آيفون #ماك #تكنولوجيا
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:💻 انشر ريل: Claude عالآيفون والماك
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:💻 انشر ريل: Claude عالآيفون والماك
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+END:VCALENDAR

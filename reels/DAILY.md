@@ -46,6 +46,7 @@ Send 8 numbered ideas, then wait. No choice means no video that day.
 ## Deliver
 Send each MP4 with SendUserFile, then one message: per reel the caption with 3-5 hashtags, what could not be checked, and
 posting times (the first at 20:00, the best one at 21:00, the third next day at 14:00 unless their Insights say otherwise).
+Also send a calendar file with the posting times (asked 24 Dec 2026): `calendar/<date>.json`, then `python3 make_ics.py`.
 Add the topics to the log, commit and push to `claude/loving-brahmagupta-yq3r3b`. Say plainly if fewer than three are done.
 
 ## Log
