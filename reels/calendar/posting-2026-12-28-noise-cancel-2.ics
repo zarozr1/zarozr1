@@ -1,0 +1,32 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//reels//posting//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:reel-20261228T180000Z@reels
+DTSTAMP:20261224T191744Z
+DTSTART:20261228T180000Z
+DTEND:20261228T181500Z
+SUMMARY:🎧 انشر ريل: السماعة اللي بتسكّت الد
+ نيا (صوت لوش)
+DESCRIPTION:سماعتك بتسكّت الدنيا بصوت معاكس! 
+ 🎧\nشفت كيف؟ موجة بتلغي موجة.\nابعته لصاح
+ بك اللي ما بيسمعك. Follow for more 💜\n#سماعات_ع
+ ازلة #عزل_الضجيج #تكنولوجيا #معلومة_بدقي
+ قة #الأردن
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🎧 انشر ريل: السماعة اللي بتسكّت ا
+ لدنيا (صوت لوش)
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🎧 انشر ريل: السماعة اللي بتسكّت ا
+ لدنيا (صوت لوش)
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+END:VCALENDAR

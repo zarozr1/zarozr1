@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ar" data-resolution="portrait"><head><meta charset="utf-8"><meta name="viewport" content="width=1080, height=1920">
+<script src="gsap.min.js"></script>
+<style>
+@font-face{font-family:P;font-weight:500;src:url(ibm-plex-sans-arabic-latin-500-normal.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(ibm-plex-sans-arabic-latin-700-normal.woff2)}
+@font-face{font-family:A;font-weight:500;src:url(ibm-plex-sans-arabic-arabic-500-normal.woff2)}
+@font-face{font-family:A;font-weight:700;src:url(ibm-plex-sans-arabic-arabic-700-normal.woff2)}
+:root{--bg:#f3f1ea;--ink:#15171c;--mid:#8d8b84;--line:#d9d5ca;--card:#fff;--acc:#4b3dff;--soft:#dcd9ff}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:P,A,sans-serif;font-weight:700;color:var(--ink)}
+.s{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+.dark{background:var(--ink);color:#fff}.blue{background:var(--acc);color:#fff}
+.in{position:absolute;inset:0}.t{position:absolute;left:60px;width:960px;text-align:center;direction:rtl;line-height:1.32}
+.t span,.w{display:inline-block}.a{color:var(--acc)}.m{color:var(--mid)}.abs{position:absolute}
+.card{position:absolute;background:var(--card);border-radius:36px;box-shadow:0 30px 70px rgba(21,23,28,.16)}
+.ltr{direction:ltr;text-align:left}
+.h{position:absolute;width:26px;height:26px;background:#fff;border:6px solid var(--acc)}
+.ln{height:44px;border-radius:10px;position:absolute}
+.code div{white-space:pre;font-size:38px;line-height:66px;font-weight:500}
+.wv{position:absolute;display:flex;align-items:center;gap:8px}.wv i{width:12px;border-radius:6px;background:currentColor}
+.ph{position:absolute;border-radius:60px;background:#000;padding:16px;box-shadow:0 40px 90px rgba(21,23,28,.3)}.ph>div{position:relative;width:100%;height:100%;border-radius:46px;overflow:hidden}
+.g{position:absolute}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{{END}}" data-width="1080" data-height="1920">
+<audio id="au" src="mix.m4a" data-start="0" data-duration="{{END}}" data-volume="1"></audio>
+
+<div class="s dark clip" id="s1"><div class="in">
+<div class="t " style="top:300px;font-size:128px;white-space:nowrap"><span id="a1" style="">بتسكّت الضجة</span></div>
+<svg class="abs zz" style="left:60px;top:560px;transform:rotate(20deg)" width="190" height="110" viewBox="0 0 19 11"><path d="M1 5.500l3-4 4 8 4-8 3 4h3" fill="none" stroke="#ff6b5e" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="abs zz" style="left:40px;top:800px;transform:rotate(0deg)" width="190" height="110" viewBox="0 0 19 11"><path d="M1 5.500l3-4 4 8 4-8 3 4h3" fill="none" stroke="#ffb020" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="abs zz" style="left:70px;top:1040px;transform:rotate(-20deg)" width="190" height="110" viewBox="0 0 19 11"><path d="M1 5.500l3-4 4 8 4-8 3 4h3" fill="none" stroke="#ff6b5e" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="abs zz" style="left:830px;top:560px;transform:rotate(-20deg)" width="190" height="110" viewBox="0 0 19 11"><path d="M1 5.500l3-4 4 8 4-8 3 4h3" fill="none" stroke="#ffb020" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="abs zz" style="left:850px;top:800px;transform:rotate(0deg)" width="190" height="110" viewBox="0 0 19 11"><path d="M1 5.500l3-4 4 8 4-8 3 4h3" fill="none" stroke="#ff6b5e" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="abs zz" style="left:820px;top:1040px;transform:rotate(20deg)" width="190" height="110" viewBox="0 0 19 11"><path d="M1 5.500l3-4 4 8 4-8 3 4h3" fill="none" stroke="#ffb020" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="abs " id="a3" style="left:320px;top:640px;width:440px;height:440px"><svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="50" r="46" fill="#dcd9ff"/><path class="ey" d="M32 46q5-6 10 0M58 46q5-6 10 0" fill="none" stroke="#15171c" stroke-width="4" stroke-linecap="round"/><path d="M36 64q14 13 28 0" fill="none" stroke="#15171c" stroke-width="4" stroke-linecap="round"/></svg></div>
+<div class="abs " id="a4" style="left:230px;top:540px;width:620px;height:620px"><svg viewBox="0 0 100 100" width="100%" height="100%" style="overflow:visible"><path d="M14 62V48a36 36 0 0 1 72 0v14" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/><rect x="5" y="52" width="20" height="36" rx="9" fill="#4b3dff"/><rect x="75" y="52" width="20" height="36" rx="9" fill="#4b3dff"/><rect x="22" y="56" width="8" height="28" rx="4" fill="#a49dff"/><rect x="70" y="56" width="8" height="28" rx="4" fill="#a49dff"/></svg></div>
+<div class="t " style="top:1250px;font-size:170px;white-space:nowrap"><span id="a2" style="background:#ff6b5e;color:var(--ink);border-radius:40px;padding:0 56px 22px">بضجة!</span></div>
+</div></div>
+<div class="s blue clip" id="s2"><div class="in">
+<div class="t " style="top:310px;font-size:140px;white-space:nowrap"><span id="b1" style="">مايكات صغيرة</span></div>
+<svg class="abs" style="left:0;top:0" width="1080" height="1920"><path id="w2" fill="none" stroke="#ff6b5e" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="abs " id="b2" style="left:480px;top:560px;width:520px;height:640px"><div class="abs" style="left:0;top:0;width:520px;height:640px;border-radius:220px;background:#15171c"></div><div class="abs" style="left:60px;top:60px;width:400px;height:520px;border-radius:170px;background:#2b2e37"></div><div class="abs" id="b3" style="left:165px;top:100px;width:190px;height:190px;border-radius:95px;background:#ffb020;padding:38px"><svg viewBox="0 0 20 20" width="100%" height="100%"><rect x="7" y="1.500" width="6" height="10.500" rx="3" fill="#15171c"/><path d="M4 9.500a6 6 0 0 0 12 0M10 15.500V18.500M7 18.500h6" fill="none" stroke="#15171c" stroke-width="1.700" stroke-linecap="round"/></svg></div><div class="abs" id="b5" style="left:165px;top:350px;width:190px;height:190px;border-radius:95px;background:#ffb020;padding:38px"><svg viewBox="0 0 20 20" width="100%" height="100%"><rect x="7" y="1.500" width="6" height="10.500" rx="3" fill="#15171c"/><path d="M4 9.500a6 6 0 0 0 12 0M10 15.500V18.500M7 18.500h6" fill="none" stroke="#15171c" stroke-width="1.700" stroke-linecap="round"/></svg></div></div>
+<div class="t " style="top:1270px;font-size:104px;white-space:nowrap"><span id="b4" style="background:#ff6b5e;color:var(--ink);border-radius:40px;padding:0 56px 22px">بتسمع اللي برّا</span></div>
+</div></div>
+<div class="s  clip" id="s3"><div class="in">
+<div class="t " style="top:310px;font-size:150px;white-space:nowrap"><span id="c1" style="">صوت معاكس</span></div>
+<svg class="abs" style="left:0;top:0" width="1080" height="1920"><path id="w3a" fill="none" stroke="#ff6b5e" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="abs" style="left:0;top:0" width="1080" height="1920"><path id="w3b" fill="none" stroke="#4b3dff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="abs " id="c2" style="left:380px;top:760px;width:320px;height:320px"><svg viewBox="0 0 100 100" width="100%" height="100%"><rect x="18" y="2" width="7" height="13" rx="2" fill="#15171c"/><rect x="18" y="85" width="7" height="13" rx="2" fill="#15171c"/><rect x="34" y="2" width="7" height="13" rx="2" fill="#15171c"/><rect x="34" y="85" width="7" height="13" rx="2" fill="#15171c"/><rect x="50" y="2" width="7" height="13" rx="2" fill="#15171c"/><rect x="50" y="85" width="7" height="13" rx="2" fill="#15171c"/><rect x="66" y="2" width="7" height="13" rx="2" fill="#15171c"/><rect x="66" y="85" width="7" height="13" rx="2" fill="#15171c"/><rect x="82" y="2" width="7" height="13" rx="2" fill="#15171c"/><rect x="82" y="85" width="7" height="13" rx="2" fill="#15171c"/><rect x="8" y="12" width="84" height="76" rx="12" fill="#15171c"/><path d="M30 38h40l-10-10M70 62H30l10 10" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="t " style="top:520px;font-size:80px;white-space:nowrap"><span id="c3" style="color:#d8392b">صوت برّا</span></div>
+<div class="t " style="top:1290px;font-size:80px;white-space:nowrap"><span id="c4" style="color:var(--acc)">الصوت المعاكس</span></div>
+</div></div>
+<div class="s dark clip" id="s4"><div class="in">
+<div class="t " style="top:310px;font-size:120px;white-space:nowrap"><span id="d1" style="color:#ff6b5e">وحدة بتطلع</span></div>
+<svg class="abs" style="left:0;top:0" width="1080" height="1920"><path id="w4a" fill="none" stroke="#ff6b5e" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="abs " id="d3" style="left:508px;top:528px;width:64px;height:64px;border-radius:32px;background:#ff6b5e;border:10px solid #fff"></div>
+<svg class="abs" style="left:0;top:0" width="1080" height="1920"><path id="w4b" fill="none" stroke="#a49dff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="abs " id="d4" style="left:508px;top:1188px;width:64px;height:64px;border-radius:32px;background:#4b3dff;border:10px solid #fff"></div>
+<div class="t " style="top:1300px;font-size:120px;white-space:nowrap"><span id="d2" style="color:#a49dff">والتانية بتنزل</span></div>
+</div></div>
+<div class="s blue clip" id="s5"><div class="in">
+<div class="t " style="top:310px;font-size:140px;white-space:nowrap"><span id="e1" style="">عند أذنك</span></div>
+<svg class="abs" style="left:0;top:0" width="1080" height="1920"><path id="w5a" fill="none" stroke="#ff6b5e" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="abs" style="left:0;top:0" width="1080" height="1920"><path id="w5b" fill="none" stroke="#ffffff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="abs" style="left:0;top:0" width="1080" height="1920"><path id="w5c" fill="none" stroke="#ffb020" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="abs " id="e3" style="left:415px;top:730px;width:250px;height:334px"><svg viewBox="0 0 60 80" width="100%" height="100%"><path d="M12 34C8 14 24 4 38 8c16 4 20 22 13 36-5 10-8 12-10 20-3 12-18 12-20 2-1-6 3-8 1-14" fill="#ffd9b8" stroke="#15171c" stroke-width="4" stroke-linecap="round"/><path d="M22 32c0-12 18-14 19-1 0 8-9 8-8 17" fill="none" stroke="#15171c" stroke-width="4" stroke-linecap="round"/></svg></div>
+<div class="t " style="top:1240px;font-size:130px;white-space:nowrap"><span id="e2" style="background:var(--ink);color:#fff;border-radius:40px;padding:0 56px 22px">بيطفّوا بعض</span></div>
+</div></div>
+<div class="s  clip" id="s6"><div class="in">
+<div class="t " style="top:310px;font-size:130px;white-space:nowrap"><span id="f1" style="">الأصوات الثابتة</span></div>
+<div class="abs " id="f2" style="left:210px;top:530px;width:660px;height:297px"><svg viewBox="0 0 200 90" width="100%" height="100%" style="overflow:visible"><path d="M30 40L10 8h20l26 28z" fill="#a49dff"/><path d="M22 36h120c26 0 44 10 48 20 2 6-10 12-34 12H52C34 68 20 52 22 36z" fill="#4b3dff"/><path d="M84 54h38L82 90H62z" fill="#15171c"/><circle cx="66" cy="47" r="4.500" fill="#dcd9ff"/><circle cx="83" cy="47" r="4.500" fill="#dcd9ff"/><circle cx="100" cy="47" r="4.500" fill="#dcd9ff"/><circle cx="117" cy="47" r="4.500" fill="#dcd9ff"/><circle cx="134" cy="47" r="4.500" fill="#dcd9ff"/><path d="M156 44h16c5 2 8 5 10 8h-26z" fill="#dcd9ff"/></svg></div>
+<div class="abs " id="f4" style="left:290px;top:900px;width:500px;height:275px"><svg viewBox="0 0 200 110" width="100%" height="100%" style="overflow:visible"><rect x="6" y="4" width="188" height="62" rx="14" fill="#fff" stroke="#15171c" stroke-width="5"/><rect x="24" y="46" width="152" height="9" rx="4" fill="#15171c"/><circle cx="172" cy="24" r="5" fill="#1fa35c"/><path class="air" d="M44 78q8 8 0 16t0 16" fill="none" stroke="#4b3dff" stroke-width="6" stroke-linecap="round"/><path class="air" d="M81 78q8 8 0 16t0 16" fill="none" stroke="#4b3dff" stroke-width="6" stroke-linecap="round"/><path class="air" d="M118 78q8 8 0 16t0 16" fill="none" stroke="#4b3dff" stroke-width="6" stroke-linecap="round"/><path class="air" d="M155 78q8 8 0 16t0 16" fill="none" stroke="#4b3dff" stroke-width="6" stroke-linecap="round"/></svg></div>
+<div class="t " style="top:1270px;font-size:104px;white-space:nowrap"><span id="f3" style="background:var(--ink);color:#fff;border-radius:40px;padding:0 56px 22px">هون بتبدع</span></div>
+</div></div>
+<div class="s dark clip" id="s7"><div class="in">
+<div class="t " style="top:310px;font-size:150px;white-space:nowrap"><span id="g1" style="">احفظه</span></div>
+<div class="abs " id="g2" style="left:90px;top:680px;width:360px;height:360px"><svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="50" r="46" fill="#dcd9ff"/><path class="ey" d="M32 46q5-6 10 0M58 46q5-6 10 0" fill="none" stroke="#15171c" stroke-width="4" stroke-linecap="round"/><path d="M36 64q14 13 28 0" fill="none" stroke="#15171c" stroke-width="4" stroke-linecap="round"/></svg></div>
+<div class="abs " id="g3" style="left:15px;top:595px;width:510px;height:510px"><svg viewBox="0 0 100 100" width="100%" height="100%" style="overflow:visible"><path d="M14 62V48a36 36 0 0 1 72 0v14" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/><rect x="5" y="52" width="20" height="36" rx="9" fill="#4b3dff"/><rect x="75" y="52" width="20" height="36" rx="9" fill="#4b3dff"/><rect x="22" y="56" width="8" height="28" rx="4" fill="#a49dff"/><rect x="70" y="56" width="8" height="28" rx="4" fill="#a49dff"/></svg></div>
+<div class="t " style="left:540px;right:auto;width:520px;top:600px;font-size:80px;white-space:nowrap"><span id="g5" style="background:#fff;color:var(--ink);border-radius:40px;padding:0 56px 22px">يا زلمة!</span></div>
+<div class="t " style="left:540px;right:auto;width:520px;top:790px;font-size:80px;white-space:nowrap"><span id="g6" style="background:#fff;color:var(--ink);border-radius:40px;padding:0 56px 22px">سامعني؟</span></div>
+<div class="t " style="left:540px;right:auto;width:520px;top:980px;font-size:80px;white-space:nowrap"><span id="g7" style="background:#ff6b5e;color:var(--ink);border-radius:40px;padding:0 56px 22px">ألووو!</span></div>
+<div class="t " style="top:1240px;font-size:104px;white-space:nowrap"><span id="g4" style="background:var(--acc);color:#fff;border-radius:40px;padding:0 56px 22px">ابعته لصاحبك</span></div>
+</div></div>
+<div class="s blue clip" id="s8"><div class="in">
+ <div class="t" style="top:330px;font-size:140px"><span id="y1">كل يوم</span></div>
+ <div class="t" style="top:520px;font-size:120px"><span id="y2">معلومة بتفيدك</span></div>
+ <div class="abs" id="fb" style="left:140px;top:850px;width:800px;height:230px;border-radius:60px;background:#fff;color:var(--acc);font-size:120px;line-height:215px;text-align:center;direction:rtl"><span class="abs" id="y3" style="inset:0">تابعني +</span><span class="abs" id="y4" style="inset:0">تمّت المتابعة</span></div>
+ <svg id="hd" class="abs" style="left:690px;top:1000px" width="190" height="230" viewBox="0 0 19 23"><path d="M6 1.500c1.500 0 2 1 2 2V10l6.500 1.200c1.700.3 2.500 1.300 2.300 3L16 20c-.2 1.200-1 2-2.200 2H8c-1 0-1.800-.4-2.400-1.200L1.500 15c-.8-1.200.7-2.700 2-1.800L4 13.500v-10c0-1 .5-2 2-2z" fill="#15171c" stroke="#fff" stroke-width="1" stroke-linejoin="round"/></svg>
+ <div class="t" style="top:1270px;font-size:106px;direction:ltr"><span id="y5" style="background:var(--ink);border-radius:36px;padding:0 46px">Follow for more</span></div>
+</div></div>
+</div>
+</div>
+<script>
+const W=/*WORDS*/,norm=s=>s.replace(/[.،؟!]/g,""),starts=/*STARTS*/;
+const at=(w,n=1)=>{const m=W.filter(x=>norm(x.w)===w)[n-1];if(!m)throw new Error("no word "+w);return m.s};
+const $=s=>document.querySelector(s),tl=gsap.timeline({paused:true});
+for(let i=1;i<starts.length;i++)tl.fromTo("#s"+i+" .in",{scale:1},{scale:1.055,duration:starts[i]-starts[i-1],ease:"none"},starts[i-1]);
+const circ=(i,x,y)=>tl.fromTo("#s"+i,{clipPath:`circle(0px at ${x}px ${y}px)`},{clipPath:`circle(2300px at ${x}px ${y}px)`,duration:.5,ease:"power2.in"},starts[i-1]);
+const up=i=>tl.fromTo("#s"+i,{y:1920},{y:0,duration:.34,ease:"power4.out"},starts[i-1]);
+const side=(i,d=1)=>tl.fromTo("#s"+i,{x:1080*d},{x:0,duration:.34,ease:"power4.out"},starts[i-1]);
+const pop=(s,t,o={})=>tl.from(s,{scale:.4,opacity:0,duration:.38,ease:"back.out(2.2)",...o},t);
+const rise=(s,t,o={})=>tl.from(s,{y:90,opacity:0,duration:.34,ease:"power3.out",...o},t);
+const type=(el,txt,t,d)=>{const o={n:0};tl.to(o,{n:txt.length,duration:d,ease:"none",onUpdate:()=>{$(el).textContent=txt.slice(0,Math.round(o.n))}},t)};
+const count=(el,to,t,d,f)=>{const o={n:0};$(el).textContent=f(0);tl.to(o,{n:to,duration:d,ease:"power2.out",onUpdate:()=>{$(el).textContent=f(o.n)}},t)};
+const wave=(n,seed,h)=>Array.from({length:n},(_,i)=>`<i style="height:${Math.round(h*(.25+.75*Math.abs(Math.sin(i*1.7+seed)*Math.cos(i*.6+seed*2))))}px"></i>`).join("");
+const $$=s=>document.querySelectorAll(s);const press=(s,t)=>tl.fromTo(s,{scale:1},{scale:.9,duration:.1,yoyo:true,repeat:1,immediateRender:false},t);
+// sine waves: x0..x1 drawn up to a share p, height a (tweened), length l, speed v, phase f
+const SW={};const wav=(id,x0,x1,y,a,l,v,f=0,q=0)=>SW[id]={x0,x1,y,a,l,v,f,q,p:1};
+const paint=T=>{for(const id in SW){const s=SW[id],e=document.getElementById(id);let d="";const n=Math.max(1,Math.round((s.x1-s.x0)*s.p/12));for(let k=0;k<=n;k++){const x=s.x0+(s.x1-s.x0)*s.p*k/n,u=(x-540)/s.l*6.2832-T*s.v+s.f;const y=s.y-s.a*(Math.sin(u)+s.q*Math.sin(2.7*u+1));d+=(k?"L":"M")+x.toFixed(1)+" "+y.toFixed(1)}e.setAttribute("d",d);e.style.opacity=s.p<.01?0:1}};
+
+wav("w2",-20,660,880,90,230,14,0,.35);wav("w3a",-20,1100,690,60,300,9);wav("w3b",-20,1100,1160,60,300,9,Math.PI);
+wav("w4a",40,1040,680,0,1000,0,1.5708);wav("w4b",40,1040,1100,0,1000,0,-1.5708);
+wav("w5a",0,1080,900,150,360,9);wav("w5b",0,1080,900,150,360,9,Math.PI);wav("w5c",40,1040,900,0,500,0);
+// 1
+tl.fromTo(".zz",{y:-14},{y:14,duration:.07,yoyo:true,repeat:Math.round(at("بضجة")/.07),ease:"none"},0);tl.from("#a4",{y:-110,opacity:0,duration:.3,ease:"back.out(1.6)"},at("بتسكّت")-.3);pop("#a2",at("بضجة"),{scale:2.2,rotation:-6});tl.to(".zz",{scale:0,opacity:0,duration:.22,stagger:.03,ease:"power2.in"},at("بضجة")+.02);tl.fromTo("#a3",{y:0},{y:12,duration:.12,yoyo:true,repeat:1,immediateRender:false},at("بضجة"));
+// 2
+side(2);tl.from("#b2",{x:700,duration:.42,ease:"power4.out"},at("جواها"));rise("#b1",at("مايكات"));pop("#b3",at("مايكات"),{scale:0});pop("#b5",at("مايكات")+.15,{scale:0});tl.fromTo(SW.w2,{p:0},{p:1,duration:.6,ease:"none"},at("صغيرة"));tl.fromTo("#b3,#b5",{scale:1},{scale:1.14,duration:.13,yoyo:true,repeat:7,immediateRender:false},at("بتسمع"));pop("#b4",at("بتسمع"));
+// 3
+up(3);pop("#c2",at("بعدين"),{rotation:-20});tl.fromTo(SW.w3a,{p:0},{p:1,duration:.5,ease:"none"},at("بعدين")+.1);rise("#c3",at("بعدين")+.35);rise("#c1",at("صوت"));tl.fromTo(SW.w3b,{p:0},{p:1,duration:.6,ease:"none"},at("صوت"));press("#c2",at("صوت"));rise("#c4",at("معاكس"));
+// 4
+circ(4,540,900);{const u=at("بتطلع"),d=at("بتنزل");tl.to(SW.w4a,{a:120,duration:.4,ease:"back.out(2)"},u);tl.from("#d3",{y:120,duration:.4,ease:"back.out(2)"},u);rise("#d1",u);tl.to(SW.w4b,{a:120,duration:.4,ease:"back.out(2)"},d);tl.from("#d4",{y:-120,duration:.4,ease:"back.out(2)"},d);rise("#d2",d);}
+// 5
+up(5);tl.fromTo(SW.w5a,{x1:0},{x1:1080,duration:.5,ease:"power2.out"},at("بيلتقوا"));tl.fromTo(SW.w5b,{x0:1080},{x0:0,duration:.5,ease:"power2.out"},at("بيلتقوا"));pop("#e3",at("عند"));rise("#e1",at("عند"));tl.set(SW.w5c,{p:0},0);{const t=at("وبيطفّوا");tl.to([SW.w5a,SW.w5b],{a:0,duration:.4,ease:"back.in(1.4)"},t);tl.set(SW.w5c,{p:1},t+.39);tl.set([SW.w5a,SW.w5b],{p:0},t+.39);pop("#e2",t+.35,{scale:2});}
+// 6
+side(6,-1);rise("#f1",at("الأصوات"));tl.from("#f2",{x:-1000,duration:.6,ease:"power3.out"},at("أحسن"));tl.fromTo("#f2",{y:0},{y:-14,duration:.35,yoyo:true,repeat:Math.max(1,Math.floor((at("واحفظه")-at("أحسن")-.6)/.35)),ease:"sine.inOut",immediateRender:false},at("أحسن")+.6);tl.fromTo("#f2",{scale:1},{scale:1.1,duration:.14,yoyo:true,repeat:1,immediateRender:false},at("الطيارة"));pop("#f4",at("وهدير"));tl.fromTo(".air",{y:-6},{y:12,duration:.25,yoyo:true,repeat:5,ease:"sine.inOut"},at("وهدير"));pop("#f3",at("المكيّف"));
+// 7
+circ(7,540,900);rise("#g1",at("واحفظه"));tl.from("#g2,#g3",{x:-600,duration:.4,ease:"power4.out"},at("واحفظه")+.05);pop("#g4",at("وابعته"));pop("#g5",at("لصاحبك"),{rotation:-6});pop("#g6",at("لابس"),{rotation:6});pop("#g7",at("بيسمعك"),{scale:2,rotation:-6});tl.fromTo("#g2,#g3",{rotation:-3},{rotation:3,duration:.3,yoyo:true,repeat:7,ease:"sine.inOut",immediateRender:false},at("وابعته"));
+tl.eventCallback("onUpdate",()=>paint(tl.time()));paint(0);
+// 8
+up(8);tl.from("#fb",{scale:.4,opacity:0,duration:.38,ease:"back.out(2)"},at("وتابعني"));tl.from("#hd",{x:300,y:600,duration:.45,ease:"power3.out"},at("وتابعني")+.1);const K=at("وتابعني")+.65;tl.to("#hd",{scale:.82,duration:.1,yoyo:true,repeat:1,transformOrigin:"30% 0%"},K);tl.to("#fb",{scale:.93,duration:.1,yoyo:true,repeat:1,immediateRender:false},K);tl.set("#y4",{opacity:0},0);tl.set("#y3",{opacity:0},K+.12);tl.set("#y4",{opacity:1},K+.12);tl.set("#fb",{backgroundColor:"#15171c",color:"#fff"},K+.12);tl.to("#hd",{y:500,opacity:0,duration:.3},K+.4);rise("#y1",at("كل"));rise("#y2",at("معلومة"));pop("#y5",at("وتابعني")+.2,{rotation:-6});
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;
+</script></body></html>

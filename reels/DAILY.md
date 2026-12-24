@@ -97,3 +97,4 @@ and make a new artifact. Say what could not be opened. Never promise views.
 | 2026-12-24 | Studio order: three settings for the new year (`newyear-settings`, plan idea 2, Hamad voice). Plan idea 2 is taken: offer another idea on 1 January |
 | 2026-12-24 | Studio order: type by voice (`voice-typing`, plan idea 48). Plan idea 48 is taken: offer another idea on 24 January |
 | 2026-12-24 | Studio order: noise cancelling headphones (`noise-cancel`, plan idea 15). Plan idea 15 is taken: offer another idea on 8 January |
+| 2026-12-24 | Studio order, sent again with a new script and voice: headphones, second version (`noise-cancel-2`). It replaces `noise-cancel` on 28 December; post only one of them |
