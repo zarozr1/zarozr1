@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ar" data-resolution="portrait"><head><meta charset="utf-8"><meta name="viewport" content="width=1080, height=1920">
+<script src="gsap.min.js"></script>
+<style>
+@font-face{font-family:P;font-weight:500;src:url(ibm-plex-sans-arabic-latin-500-normal.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(ibm-plex-sans-arabic-latin-700-normal.woff2)}
+@font-face{font-family:A;font-weight:500;src:url(ibm-plex-sans-arabic-arabic-500-normal.woff2)}
+@font-face{font-family:A;font-weight:700;src:url(ibm-plex-sans-arabic-arabic-700-normal.woff2)}
+:root{--bg:#f3f1ea;--ink:#15171c;--mid:#8d8b84;--line:#d9d5ca;--card:#fff;--acc:#4b3dff;--soft:#dcd9ff}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:P,A,sans-serif;font-weight:700;color:var(--ink)}
+.s{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+.dark{background:var(--ink);color:#fff}.blue{background:var(--acc);color:#fff}
+.in{position:absolute;inset:0}.t{position:absolute;left:60px;width:960px;text-align:center;direction:rtl;line-height:1.32}
+.t span,.w{display:inline-block}.a{color:var(--acc)}.m{color:var(--mid)}.abs{position:absolute}
+.card{position:absolute;background:var(--card);border-radius:36px;box-shadow:0 30px 70px rgba(21,23,28,.16)}
+.ltr{direction:ltr;text-align:left}
+.h{position:absolute;width:26px;height:26px;background:#fff;border:6px solid var(--acc)}
+.ln{height:44px;border-radius:10px;position:absolute}
+.code div{white-space:pre;font-size:38px;line-height:66px;font-weight:500}
+.wv{position:absolute;display:flex;align-items:center;gap:8px}.wv i{width:12px;border-radius:6px;background:currentColor}
+.ph{position:absolute;border-radius:60px;background:#000;padding:16px;box-shadow:0 40px 90px rgba(21,23,28,.3)}.ph>div{position:relative;width:100%;height:100%;border-radius:46px;overflow:hidden}
+.g{position:absolute}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{{END}}" data-width="1080" data-height="1920">
+<audio id="au" src="mix.m4a" data-start="0" data-duration="{{END}}" data-volume="1"></audio>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="sn" viewBox="0 0 24 24"><path d="M3 3l19 9-19 9 3-8 9-1-9-1z" fill="currentColor"/></symbol>
+<symbol id="ck" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#fff" stroke="#15171c" stroke-width="3"/><path d="M20 10v10l7 5" fill="none" stroke="#4b3dff" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="hn" viewBox="0 0 19 23"><path d="M6 1.500c1.500 0 2 1 2 2V10l6.500 1.200c1.700.3 2.500 1.300 2.300 3L16 20c-.2 1.200-1 2-2.200 2H8c-1 0-1.800-.4-2.400-1.200L1.500 15c-.8-1.200.7-2.700 2-1.800L4 13.500v-10c0-1 .5-2 2-2z" fill="#15171c" stroke="#fff" stroke-width="1" stroke-linejoin="round"/></symbol></defs></svg>
+<div class="s clip" id="s1"><div class="in">
+ <div class="t" style="top:330px;font-size:150px"><span id="a1">بتنسى تعايد</span></div><div class="t" style="top:520px;font-size:150px"><span class="a" id="a2">الناس؟</span></div>
+ <div class="card" id="c0" style="left:240px;top:800px;width:600px;height:560px;border-radius:50px"><div class="abs" style="left:0;top:0;width:600px;height:130px;border-radius:50px 50px 0 0;background:var(--acc)"></div><div class="t" style="left:0;width:600px;top:150px;font-size:270px;line-height:1.2">1</div><div class="t m" style="left:0;width:600px;top:440px;font-size:60px">كانون الثاني</div></div>
+</div></div>
+<div class="s blue clip" id="s2"><div class="in">
+ <div class="t" style="top:340px;font-size:170px"><span id="b1">واتساب</span></div><div class="t" style="top:560px;font-size:120px"><span id="b2">صار يبعث عنك</span></div>
+ <div class="abs" id="b3" style="left:160px;top:880px;width:760px;height:270px;border-radius:60px 60px 16px 60px;background:#fff;color:var(--ink);font-size:96px;line-height:255px;text-align:center;direction:rtl">كل عام وإنت بخير</div>
+ <svg id="b4" class="abs" style="left:780px;top:1080px" width="190" height="190"><use href="#ck"/></svg>
+</div></div>
+<div class="s dark clip" id="s3"><div class="in">
+ <div class="t" style="top:340px;font-size:120px"><span id="c1">حتى لو تلفونك</span></div>
+ <div class="ph" id="cp" style="left:350px;top:580px;width:380px;height:660px;border:6px solid #8d8b84"><div id="cs" style="background:#fff"></div></div>
+ <div class="t" style="top:1290px;font-size:160px"><span id="c2" style="background:var(--acc);border-radius:36px;padding:0 70px 30px">مطفي</span></div>
+</div></div>
+<div class="s clip" id="s4"><div class="in">
+ <div class="t" style="top:330px;font-size:130px"><span id="d1">1. اكتب رسالتك</span></div>
+ <div class="card" style="left:70px;top:760px;width:720px;height:200px;border-radius:100px"><div class="abs" id="ty" style="left:40px;width:620px;top:0;font-size:84px;line-height:190px;direction:rtl;text-align:right"></div></div>
+ <div class="abs" id="d3" style="left:815px;top:760px;width:200px;height:200px;border-radius:100px;background:var(--acc);color:#fff"><svg class="abs" style="left:50px;top:45px" width="110" height="110"><use href="#sn"/></svg></div>
+ <div class="t" style="top:1130px;font-size:130px"><span id="d2" style="background:var(--ink);color:#fff;border-radius:36px;padding:0 60px 14px">بس لا تبعثها</span></div>
+</div></div>
+<div class="s blue clip" id="s5"><div class="in">
+ <div class="t" style="top:330px;font-size:130px"><span id="e1">2. كبسة طويلة</span></div>
+ <div class="abs rg" style="left:290px;top:640px;width:500px;height:500px;border-radius:250px;border:14px solid #fff"></div><div class="abs rg" style="left:290px;top:640px;width:500px;height:500px;border-radius:250px;border:14px solid #fff"></div>
+ <div class="abs" id="e3" style="left:340px;top:690px;width:400px;height:400px;border-radius:200px;background:#fff;color:var(--acc)"><svg class="abs" style="left:105px;top:90px" width="220" height="220"><use href="#sn"/></svg></div>
+ <svg id="e4" class="abs" style="left:560px;top:930px" width="240" height="290"><use href="#hn"/></svg>
+ <div class="t" style="top:1270px;font-size:120px"><span id="e2">على زر الإرسال</span></div>
+</div></div>
+<div class="s clip" id="s6"><div class="in">
+ <div class="t" style="top:330px;font-size:96px;white-space:nowrap"><span id="f1">3. اختار اليوم والساعة</span></div>
+ <div class="card" id="f2" style="left:140px;top:600px;width:800px;height:560px;border-radius:50px"><div class="abs" style="left:40px;top:200px;width:720px;height:160px;border-radius:40px;background:var(--soft)"></div><div class="abs" id="w1" style="left:60px;top:40px;width:400px;height:480px;overflow:hidden"><div id="w1i"></div></div><div class="abs" id="w2" style="left:470px;top:40px;width:270px;height:480px;overflow:hidden"><div id="w2i"></div></div></div>
+ <div class="t" style="top:1230px;font-size:160px"><span id="f3" style="background:var(--acc);color:#fff;border-radius:36px;padding:0 70px">وخلص!</span></div>
+</div></div>
+<div class="s dark clip" id="s7"><div class="in">
+ <div class="t" style="top:400px;font-size:90px;color:#a49dff"><span id="g0">من</span></div><div class="t" style="top:510px;font-size:190px"><span id="g1">10 دقايق</span></div>
+ <div class="abs" style="left:120px;top:880px;width:840px;height:36px;border-radius:18px;background:#2b2e37"><div class="abs" id="gb" style="right:0;top:0;width:840px;height:36px;border-radius:18px;background:var(--acc);transform-origin:100% 50%"></div></div>
+ <div class="t" style="top:990px;font-size:90px;color:#a49dff"><span id="g3">لحد</span></div><div class="t" style="top:1100px;font-size:220px"><span id="g2">14 يوم</span></div>
+</div></div>
+<div class="s clip" id="s8"><div class="in">
+ <div class="card h3" style="left:90px;top:340px;width:900px;height:250px"><div class="t" style="left:0;width:900px;top:20px;font-size:140px">نص</div></div>
+ <div class="card h3" style="left:90px;top:630px;width:900px;height:250px;background:var(--acc);color:#fff"><div class="t" style="left:0;width:900px;top:20px;font-size:140px">صورة</div></div>
+ <div class="card h3" style="left:90px;top:920px;width:900px;height:250px;background:var(--ink);color:#fff"><div class="t" style="left:0;width:900px;top:20px;font-size:140px">فيديو</div></div>
+ <div class="t" style="top:1240px;font-size:120px"><span id="h2">وللجروبات كمان</span></div>
+</div></div>
+<div class="s blue clip" id="s9"><div class="in">
+ <div class="t" style="top:340px;font-size:140px"><span id="i1">غيّرت رأيك؟</span></div>
+ <div class="abs" id="i2" style="left:160px;top:660px;width:760px;height:270px;border-radius:60px 60px 16px 60px;background:#fff;color:var(--ink);font-size:96px;line-height:255px;text-align:center;direction:rtl">كل عام وإنت بخير</div>
+ <div class="t" style="top:680px;font-size:170px"><span id="i3">احذفها</span></div>
+ <div class="t" style="top:1130px;font-size:120px"><span id="i4" style="background:var(--ink);border-radius:36px;padding:0 60px">وما حدا بيعرف</span></div>
+</div></div>
+<div class="s dark clip" id="s10"><div class="in">
+ <div class="t" style="top:350px;font-size:130px"><span id="j1">ما طلعت عندك؟</span></div>
+ <svg id="j2" class="abs" style="left:360px;top:620px" width="360" height="360" viewBox="0 0 36 36" fill="none" stroke="#a49dff" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"><path d="M31 18a13 13 0 1 1-4-9.400M28 3v6.500h-6.500"/></svg>
+ <div class="t" style="top:1050px;font-size:130px"><span id="j3" style="background:var(--acc);border-radius:36px;padding:0 60px">حدّث واتساب</span></div>
+ <div class="t" style="top:1290px;font-size:90px"><span id="j4">بتوصل بالتدريج</span></div>
+</div></div>
+<div class="s clip" id="s11"><div class="in">
+ <svg id="z0" class="abs" style="left:415px;top:300px" width="250" height="310" viewBox="0 0 21 26"><path d="M2 1h17v24l-8.500-6.500L2 25z" fill="#4b3dff"/></svg>
+ <div class="t" style="top:640px;font-size:180px"><span id="z1">احفظه</span></div>
+ <div class="t" style="top:910px;font-size:100px"><span id="z2">وجهّز معايدات</span></div><div class="t" style="top:1070px;font-size:220px;line-height:1.2"><span class="a" id="z3">2027</span></div>
+ <div class="t m" style="top:1400px;font-size:44px"><span id="z4">المصدر: مدونة واتساب 25/11/2026</span></div>
+</div></div>
+<div class="s blue clip" id="s12"><div class="in">
+ <div class="t" style="top:330px;font-size:140px"><span id="y1">كل يوم</span></div>
+ <div class="t" style="top:520px;font-size:120px"><span id="y2">معلومة بتفيدك</span></div>
+ <div class="abs" id="fb" style="left:140px;top:850px;width:800px;height:230px;border-radius:60px;background:#fff;color:var(--acc);font-size:120px;line-height:215px;text-align:center;direction:rtl"><span class="abs" id="y3" style="inset:0">تابعني +</span><span class="abs" id="y4" style="inset:0">تمّت المتابعة</span></div>
+ <svg id="hd" class="abs" style="left:690px;top:1000px" width="190" height="230" viewBox="0 0 19 23"><path d="M6 1.500c1.500 0 2 1 2 2V10l6.500 1.200c1.700.3 2.500 1.300 2.300 3L16 20c-.2 1.200-1 2-2.200 2H8c-1 0-1.800-.4-2.400-1.200L1.500 15c-.8-1.200.7-2.700 2-1.800L4 13.500v-10c0-1 .5-2 2-2z" fill="#15171c" stroke="#fff" stroke-width="1" stroke-linejoin="round"/></svg>
+ <div class="t" style="top:1270px;font-size:106px;direction:ltr"><span id="y5" style="background:var(--ink);border-radius:36px;padding:0 46px">Follow for more</span></div>
+</div></div>
+</div>
+</div>
+<script>
+const W=/*WORDS*/,norm=s=>s.replace(/[.،؟!]/g,""),starts=/*STARTS*/;
+const at=(w,n=1)=>{const m=W.filter(x=>norm(x.w)===w)[n-1];if(!m)throw new Error("no word "+w);return m.s};
+const $=s=>document.querySelector(s),tl=gsap.timeline({paused:true});
+for(let i=1;i<starts.length;i++)tl.fromTo("#s"+i+" .in",{scale:1},{scale:1.055,duration:starts[i]-starts[i-1],ease:"none"},starts[i-1]);
+const circ=(i,x,y)=>tl.fromTo("#s"+i,{clipPath:`circle(0px at ${x}px ${y}px)`},{clipPath:`circle(2300px at ${x}px ${y}px)`,duration:.5,ease:"power2.in"},starts[i-1]);
+const up=i=>tl.fromTo("#s"+i,{y:1920},{y:0,duration:.34,ease:"power4.out"},starts[i-1]);
+const side=(i,d=1)=>tl.fromTo("#s"+i,{x:1080*d},{x:0,duration:.34,ease:"power4.out"},starts[i-1]);
+const pop=(s,t,o={})=>tl.from(s,{scale:.4,opacity:0,duration:.38,ease:"back.out(2.2)",...o},t);
+const rise=(s,t,o={})=>tl.from(s,{y:90,opacity:0,duration:.34,ease:"power3.out",...o},t);
+const type=(el,txt,t,d)=>{const o={n:0};tl.to(o,{n:txt.length,duration:d,ease:"none",onUpdate:()=>{$(el).textContent=txt.slice(0,Math.round(o.n))}},t)};
+const count=(el,to,t,d,f)=>{const o={n:0};$(el).textContent=f(0);tl.to(o,{n:to,duration:d,ease:"power2.out",onUpdate:()=>{$(el).textContent=f(o.n)}},t)};
+const wave=(n,seed,h)=>Array.from({length:n},(_,i)=>`<i style="height:${Math.round(h*(.25+.75*Math.abs(Math.sin(i*1.7+seed)*Math.cos(i*.6+seed*2))))}px"></i>`).join("");
+const $$=s=>document.querySelectorAll(s);
+const row=(a,h)=>a.map(x=>`<div style="height:160px;line-height:150px;text-align:center;font-size:${h}px;direction:rtl;white-space:nowrap">${x}</div>`).join("");
+$("#w1i").innerHTML=row(["الاثنين 28/12","الثلاثاء 29/12","الأربعاء 30/12","الخميس 31/12","الجمعة 1/1","السبت 2/1"],58);$("#w2i").innerHTML=row(["9:00","10:00","11:00","12:00","1:00"],88);
+// 1
+tl.fromTo("#c0",{rotation:-2},{rotation:2,transformOrigin:"50% 0%",duration:.35,yoyo:true,repeat:3,ease:"sine.inOut"},0);tl.fromTo("#a2",{scale:1},{scale:1.12,duration:.16,yoyo:true,repeat:1},at("الناس"));
+// 2
+side(2);pop("#b1",at("واتساب",1));rise("#b2",at("صار"));tl.from("#b3",{x:900,duration:.38,ease:"power4.out"},at("صار"));pop("#b4",at("يبعث"),{transformOrigin:"50% 50%"});
+// 3
+circ(3,540,900);rise("#c1",at("حتى"));tl.from("#cp",{y:900,duration:.35,ease:"power3.out"},at("حتى")+.05);tl.to("#cs",{backgroundColor:"#000",duration:.12},at("مطفي"));pop("#c2",at("مطفي"));
+// 4
+up(4);rise("#d1",at("اكتب"));type("#ty","كل عام وإنت بخير",at("اكتب")+.05,.7);pop("#d2",at("لا"),{rotation:-6});tl.fromTo("#d3",{x:0},{x:14,duration:.05,yoyo:true,repeat:7,ease:"none"},at("تبعثها"));
+// 5
+side(5);rise("#e1",at("اكبس"));pop("#e3",at("اكبس")+.05,{transformOrigin:"50% 50%"});tl.from("#e4",{x:400,y:500,duration:.35,ease:"power3.out"},at("كبسة"));tl.to("#e3",{scale:.86,duration:.15},at("طويلة"));tl.fromTo(".rg",{scale:.8,opacity:0},{scale:.8,opacity:.9,duration:.01},at("طويلة"));tl.to(".rg",{scale:1.5,opacity:0,duration:1,stagger:.4,ease:"power1.out"},at("طويلة")+.03);rise("#e2",at("زر"));
+// 6
+up(6);rise("#f1",at("اختار"));tl.from("#f2",{y:700,opacity:0,duration:.35,ease:"power3.out"},at("اختار"));tl.fromTo("#w1i",{y:160},{y:-480,duration:.7,ease:"power3.out"},at("اليوم"));tl.fromTo("#w2i",{y:160},{y:-320,duration:.6,ease:"power3.out"},at("والساعة"));pop("#f3",at("وخلص"));
+// 7
+side(7,-1);rise("#g0",at("من",1));pop("#g1",at("عشر"));tl.from("#gb",{scaleX:.02,duration:.8,ease:"power2.inOut"},at("دقايق")+.1);rise("#g3",at("لأسبوعين")-.05);pop("#g2",at("لأسبوعين"));
+// 8
+up(8);["نص","صورة","أو"].forEach((w,i)=>tl.from($$(".h3")[i],{x:i%2?-1100:1100,duration:.34,ease:"power4.out"},at(w)));pop("#h2",at("للجروبات",1));
+// 9
+side(9);rise("#i1",at("غيّرت"));tl.from("#i2",{x:900,duration:.35,ease:"power4.out"},at("غيّرت"));tl.to("#i2",{scale:.1,opacity:0,rotation:20,duration:.3,ease:"back.in(1.7)"},at("احذفها")-.1);pop("#i3",at("احذفها")+.12);pop("#i4",at("حدا"));
+// 10
+circ(10,540,800);rise("#j1",at("ما",1));pop("#j2",at("طلعت"),{transformOrigin:"50% 50%"});tl.to("#j2",{rotation:360,transformOrigin:"50% 50%",duration:1.1,ease:"power2.inOut"},at("حدّث"));pop("#j3",at("حدّث"));rise("#j4",at("بتوصل"));
+// 11
+up(11);tl.from("#z0",{y:-900,duration:.42,ease:"bounce.out"},at("واحفظه"));pop("#z1",at("واحفظه")+.1);rise("#z2",at("وجهّز"));pop("#z3",at("السنة"),{scale:.2});rise("#z4",at("الجديدة"));
+// 12
+up(12);tl.from("#fb",{scale:.4,opacity:0,duration:.38,ease:"back.out(2)"},at("وتابعني"));tl.from("#hd",{x:300,y:600,duration:.45,ease:"power3.out"},at("وتابعني")+.1);const K=at("وتابعني")+.65;tl.to("#hd",{scale:.82,duration:.1,yoyo:true,repeat:1,transformOrigin:"30% 0%"},K);tl.to("#fb",{scale:.93,duration:.1,yoyo:true,repeat:1,immediateRender:false},K);tl.set("#y4",{opacity:0},0);tl.set("#y3",{opacity:0},K+.12);tl.set("#y4",{opacity:1},K+.12);tl.set("#fb",{backgroundColor:"#15171c",color:"#fff"},K+.12);tl.to("#hd",{y:500,opacity:0,duration:.3},K+.4);rise("#y1",at("كل"));rise("#y2",at("معلومة"));pop("#y5",at("وتابعني")+.2,{rotation:-6});
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;
+</script></body></html>
