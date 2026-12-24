@@ -1,0 +1,34 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//reels//posting//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:reel-20270101T170000Z@reels
+DTSTAMP:20261224T182538Z
+DTSTART:20270101T170000Z
+DTEND:20270101T171500Z
+SUMMARY:⚙️ انشر ريل: ثلاث إعدادات أول السنة
+DESCRIPTION:ثلاث إعدادات بتاخد دقيقة وبتفرق م
+ عك طول السنة ⚙️\n📍 الموقع: خليه "أثناء 
+ الاستخدام"\n🆔 أندرويد: الإعدادات، الخص
+ وصية، الإعلانات، واحذف المعرّف\n🔒 القف
+ ل التلقائي: 30 ثانية\nاحفظ الفيديو وابعته
+  لحدا بيحتاجه. Follow for more 💜\n#إعدادات_الها
+ تف #توفير_البطارية #خصوصية_الموبايل #نصا
+ ئح_تقنية #الأردن
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⚙️ انشر ريل: ثلاث إعدادات أول الس
+ نة
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⚙️ انشر ريل: ثلاث إعدادات أول الس
+ نة
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -55,6 +55,7 @@ They plan a reel there and press "ابعت الطلب", then paste "نفّذ ط�
 - Fields: `scenes` (say, screen, icon, photo wish, `img` = asset id), `voice` (ids are in `VOICES` in `studio/app.js`), `speed`, `music`, `pack` (`PACKS`), `style` (`LOOKS`),
   `pal` (`PALS`), `font` (`FONTS`), `cuts`, `imgMode` (draw, free, mine), `photos` (asset ids: `list_assets`, `read_asset`), `follow`, `when` (Amman time, for the `.ics`), `notes`, `facts` (check every one again), `tags` with `on`, `caption`.
 - `3d`: Three.js 0.160 (`studio/three.min.js`) rendered in a HyperFrames timeline's `onUpdate`; tested 24 Dec 2026 on a two-second clip. Fonts other than IBM Plex must be put in the reel's folder.
+- Another voice than Laloosh: put `وتابعني! كل يوم، معلومة بتفيدك.` at the end of the same take instead of `add_follow.py`, and drop `[tags]` from `words.json`.
 - When any reel is finished, also write it to the `ready` collection (`ready/<folder>`: title, hook, caption, tags, when, order = yyyymmddhhmm as a number), so its caption can be copied there.
 - Each new month: `python3 studio/build.py` puts the newest plan's ideas in (taken ones go in `studio/used.json`), then publish `studio/dist/`.
 
@@ -93,3 +94,4 @@ and make a new artifact. Say what could not be opened. Never promise views.
 | 2026-12-24 | Inside the iPhone and how it is secured (`iphone-inside`). Claude on iPhone and Mac (`claude-apple`) |
 | 2026-12-24 | Chosen: 6, 7, 8. WhatsApp scheduled messages (`whatsapp-schedule`), Antigravity on the phone (`antigravity-phone`), South Korea AI for All (`korea-ai`) |
 | 2026-12-24 | Asked for a few ready reels: the cloned voice call (`mom-voice`, plan idea 9), WhatsApp linked devices (`whatsapp-check`, plan idea 23), the elevator rope (`elevator-rope`, plan idea 43). Plan ideas 9, 23 and 43 are taken: offer another idea on 5, 12 and 22 January |
+| 2026-12-24 | Studio order: three settings for the new year (`newyear-settings`, plan idea 2, Hamad voice). Plan idea 2 is taken: offer another idea on 1 January |
