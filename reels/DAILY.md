@@ -16,6 +16,9 @@ Send 8 numbered ideas, then wait. No choice means no video that day.
   Social Security, deadlines). At least three about Jordan. News from the last 48 hours first; mark anything older with its date.
 - Each idea: a ready hook, one line on what happened and why it is useful, and a source link that was opened and says it.
   Prefer the official page or a known outlet. Leave out what only weak sites say. No repeats from the log or the last week's ideas.
+- From 1 Jan 2027: the first two ideas are that day's from `plan/<year-month>.json` (checked again that morning), the other six are fresh news.
+  If the person sent plan numbers ("بدي أفكار: ..."), those are already chosen: only offer news for the 14:00 slot.
+- In the message, number the ideas 1-8 and call plan ideas by their hook, so plan numbers and daily numbers don't mix.
 - Recommend three and say why in a few words. Ask for three numbers.
 - News is told as reported, with its date on screen. No party politics, no rumours, no advice to buy or sell; prices carry
   the day and hour. For deadlines and entitlements, check the official text before making the reel.
@@ -48,6 +51,17 @@ Send each MP4 with SendUserFile, then one message: per reel the caption with 3-5
 posting times (the first at 20:00, the best one at 21:00, the third next day at 14:00 unless their Insights say otherwise).
 Also send a calendar file with the posting times (asked 24 Dec 2026): `calendar/<date>.json`, then `python3 make_ics.py`.
 Add the topics to the log, commit and push to `claude/loving-brahmagupta-yq3r3b`. Say plainly if fewer than three are done.
+
+## Monthly plan (25th of each month)
+Asked by the person on 24 Dec 2026. Look first at what is going viral now (WebSearch `extended`: short-video trend reports, Arabic
+and Jordanian news, tech and money topics) and at next month's real dates; check that each event has not moved. Use their
+Insights if they sent any. Then write `plan/<year-month>.json`: two ideas a day (day, topic, hook, what is shown, who to send it to),
+the strongest starred, no repeats from the log or earlier plans, all drawable here, no scare claims that can't be shown.
+Copy `plan/page.html` (`/*DATA*/` takes the JSON), change the month, first weekday, dates, findings and storage key, look at it at 390 px,
+and make a new artifact. Say what could not be opened. Never promise views.
+| month | page |
+|---|---|
+| 2027-01 | https://claude.ai/artifact/3Bki5wJRZFv1ZLzNBfK9JG |
 
 ## Log
 | date | reels |
