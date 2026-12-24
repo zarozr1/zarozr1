@@ -54,4 +54,4 @@ Add the topics to the log, commit and push to `claude/loving-brahmagupta-yq3r3b`
 | 2026-12-23 | HyperFrames (`claude-hyperframes`), Ghost Editor (`ghost-editor`) |
 | 2026-12-23 | Gold's two prices (`jordan-gold`), Amazon and Instinct (`amazon-instinct`), Social Security savings (`daman-savings`) |
 | 2026-12-24 | Inside the iPhone and how it is secured (`iphone-inside`). Script ready, no voice yet: Claude on iPhone and Mac |
-| 2026-12-24 | Chosen: 6, 7, 8. WhatsApp scheduled messages (`whatsapp-schedule`) done; Antigravity on the phone and South Korea AI for All waiting for a voice take |
+| 2026-12-24 | Chosen: 6, 7, 8. WhatsApp scheduled messages (`whatsapp-schedule`), Antigravity on the phone (`antigravity-phone`), South Korea AI for All (`korea-ai`) |
