@@ -18,4 +18,4 @@ subprocess.run(['curl','-sSf','-o',out+'/raw.mp3',u],check=True)
 subprocess.run(['ffmpeg','-v','error','-y','-i',out+'/raw.mp3','-af',f'atempo={K}','-b:a','192k',out+'/voice.mp3'],check=True)
 subprocess.run(['rm',out+'/raw.mp3'])
 m=[m for m in j['media'] if m['generation_id']==gid][0]
-json.dump([dict(w=x['text'],s=round(x['start']/K,3),e=round(x['end']/K,3)) for x in m['words'] if x['type']=='word'],open(out+'/words.json','w'),ensure_ascii=False)
+json.dump([dict(w=x['text'],s=round(x['start']/K,3),e=round(x['end']/K,3)) for x in m['words'] if x['type']=='word' and not x['text'].startswith('[')],open(out+'/words.json','w'),ensure_ascii=False)

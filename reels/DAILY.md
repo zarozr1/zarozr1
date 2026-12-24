@@ -95,3 +95,4 @@ and make a new artifact. Say what could not be opened. Never promise views.
 | 2026-12-24 | Chosen: 6, 7, 8. WhatsApp scheduled messages (`whatsapp-schedule`), Antigravity on the phone (`antigravity-phone`), South Korea AI for All (`korea-ai`) |
 | 2026-12-24 | Asked for a few ready reels: the cloned voice call (`mom-voice`, plan idea 9), WhatsApp linked devices (`whatsapp-check`, plan idea 23), the elevator rope (`elevator-rope`, plan idea 43). Plan ideas 9, 23 and 43 are taken: offer another idea on 5, 12 and 22 January |
 | 2026-12-24 | Studio order: three settings for the new year (`newyear-settings`, plan idea 2, Hamad voice). Plan idea 2 is taken: offer another idea on 1 January |
+| 2026-12-24 | Studio order: type by voice (`voice-typing`, plan idea 48). Plan idea 48 is taken: offer another idea on 24 January |

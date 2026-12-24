@@ -1,0 +1,32 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//reels//posting//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:reel-20261227T180000Z@reels
+DTSTAMP:20261224T183244Z
+DTSTART:20261227T180000Z
+DTEND:20261227T181500Z
+SUMMARY:🎙️ انشر ريل: اكتب بصوتك
+DESCRIPTION:بطّل تكتب رسائل طويلة بإيدك 🎙️ ا
+ حكي وخلّي تلفونك يكتب.\n🤖 أندرويد: افتح 
+ الكيبورد واكبس المايك فوق\n📱 آيفون: الإ
+ عدادات، عام، لوحة المفاتيح، وشغّل الإم
+ لاء\nوراجع الكلام قبل ما تبعته.\nابعته لص
+ احبك اللي بيبعت فويسات طويلة. Follow for more 
+ 💜\n#الإملاء_الصوتي #نصائح_تلفون #تقنية_ب
+ العربي #شباب_الأردن #عمان
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🎙️ انشر ريل: اكتب بصوتك
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🎙️ انشر ريل: اكتب بصوتك
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+END:VCALENDAR
