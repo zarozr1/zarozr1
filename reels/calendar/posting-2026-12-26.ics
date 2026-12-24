@@ -1,0 +1,56 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//reels//posting//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:reel-20261226T110000Z@reels
+DTSTAMP:20261224T151404Z
+DTSTART:20261226T110000Z
+DTEND:20261226T111500Z
+SUMMARY:👁️ انشر ريل: مين بيقرأ واتسابك؟
+DESCRIPTION:في حدا بيقرأ واتسابك هلأ؟ 👁️ افح
+ ص بـ10 ثواني:\n📱 آيفون: الإعدادات، وبعده
+ ا الأجهزة المرتبطة\n🤖 أندرويد: الثلاث ن
+ قاط، وبعدها الأجهزة المرتبطة\nفي جهاز م
+ ا بتعرفه؟ اكبس عليه وسجّل خروج.\nابعته ل
+ كل اللي بتحبهم. Follow for more 💜\n#واتساب #خصو
+ صية #تكنولوجيا #الأردن
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👁️ انشر ريل: مين بيقرأ واتسابك؟
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:👁️ انشر ريل: مين بيقرأ واتسابك؟
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:reel-20261226T180000Z@reels
+DTSTAMP:20261224T151404Z
+DTSTART:20261226T180000Z
+DTEND:20261226T181500Z
+SUMMARY:📞 انشر ريل: مش أمك!
+DESCRIPTION:أمك بتتصل وبتبكي وبدها مصاري. بس م
+ ش أمك! 😳\nالذكاء الاصطناعي بينسخ الصوت 
+ من مقطع قصير منشور.\n1️⃣ سكّر الخط\n2️⃣ 
+ اتصل إنت على رقمها المحفوظ\n3️⃣ اسأل عن 
+ كلمة سر العيلة\nابعته لجروب العيلة. Follow f
+ or more 💜\n#احتيال #ذكاء_اصطناعي #توعية #الأ
+ ردن
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📞 انشر ريل: مش أمك!
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📞 انشر ريل: مش أمك!
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+END:VCALENDAR

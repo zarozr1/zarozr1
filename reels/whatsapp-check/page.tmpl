@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ar" data-resolution="portrait"><head><meta charset="utf-8"><meta name="viewport" content="width=1080, height=1920">
+<script src="gsap.min.js"></script>
+<style>
+@font-face{font-family:P;font-weight:500;src:url(ibm-plex-sans-arabic-latin-500-normal.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(ibm-plex-sans-arabic-latin-700-normal.woff2)}
+@font-face{font-family:A;font-weight:500;src:url(ibm-plex-sans-arabic-arabic-500-normal.woff2)}
+@font-face{font-family:A;font-weight:700;src:url(ibm-plex-sans-arabic-arabic-700-normal.woff2)}
+:root{--bg:#f3f1ea;--ink:#15171c;--mid:#8d8b84;--line:#d9d5ca;--card:#fff;--acc:#4b3dff;--soft:#dcd9ff}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:P,A,sans-serif;font-weight:700;color:var(--ink)}
+.s{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+.dark{background:var(--ink);color:#fff}.blue{background:var(--acc);color:#fff}
+.in{position:absolute;inset:0}.t{position:absolute;left:60px;width:960px;text-align:center;direction:rtl;line-height:1.32}
+.t span,.w{display:inline-block}.a{color:var(--acc)}.m{color:var(--mid)}.abs{position:absolute}
+.card{position:absolute;background:var(--card);border-radius:36px;box-shadow:0 30px 70px rgba(21,23,28,.16)}
+.ltr{direction:ltr;text-align:left}
+.h{position:absolute;width:26px;height:26px;background:#fff;border:6px solid var(--acc)}
+.ln{height:44px;border-radius:10px;position:absolute}
+.code div{white-space:pre;font-size:38px;line-height:66px;font-weight:500}
+.wv{position:absolute;display:flex;align-items:center;gap:8px}.wv i{width:12px;border-radius:6px;background:currentColor}
+.ph{position:absolute;border-radius:60px;background:#000;padding:16px;box-shadow:0 40px 90px rgba(21,23,28,.3)}.ph>div{position:relative;width:100%;height:100%;border-radius:46px;overflow:hidden}
+.g{position:absolute}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{{END}}" data-width="1080" data-height="1920">
+<audio id="au" src="mix.m4a" data-start="0" data-duration="{{END}}" data-volume="1"></audio>
+
+<div class="s dark clip" id="s1"><div class="in">
+<div class="t " style="top:300px;font-size:124px;white-space:nowrap"><span id="a1" style="">حدا بيقرأ واتسابك؟</span></div>
+<div class="abs " id="ap" style="left:330px;top:560px;width:420px;height:640px"><div class="ph" style="inset:0;box-shadow:0 0 0 8px #3d414c"><div style="background:#e9e5da"><div class="abs bb" style="left:24px;top:60px;width:220px;height:86px;border-radius:43px;background:#fff"></div><div class="abs bb" style="left:140px;top:175px;width:224px;height:86px;border-radius:43px;background:#a49dff"></div><div class="abs bb" style="left:24px;top:290px;width:260px;height:86px;border-radius:43px;background:#fff"></div><div class="abs bb" style="left:110px;top:405px;width:254px;height:86px;border-radius:43px;background:#a49dff"></div><div class="abs bb" style="left:24px;top:520px;width:180px;height:86px;border-radius:43px;background:#fff"></div></div></div></div>
+<div class="abs " id="ey" style="left:610px;top:480px;width:380px"><svg width="100%" viewBox="0 0 24 14"><path d="M1 7c3-4 7-6 11-6s8 2 11 6c-3 4-7 6-11 6S4 11 1 7z" fill="#fff" stroke="#15171c" stroke-width="1.200"/><g class="iris"><circle cx="12" cy="7" r="4" fill="#ff6b5e"/><circle cx="12" cy="7" r="1.800" fill="#15171c"/></g></svg></div>
+<div class="t " style="top:1250px;font-size:120px;white-space:nowrap"><span id="a2" style="background:#ff6b5e;color:var(--ink);border-radius:40px;padding:0 56px 22px">هلأ؟</span></div>
+</div></div>
+<div class="s blue clip" id="s2"><div class="in">
+<div class="t " style="top:340px;font-size:170px;white-space:nowrap"><span id="b1" style="">افحص</span></div>
+<div class="abs " id="b0" style="left:290px;top:640px;width:500px;height:500px;border-radius:250px;border:26px solid #ffffff44"></div>
+<svg class="abs" style="left:290px;top:640px" width="500" height="500" viewBox="0 0 100 100"><circle id="rn" cx="50" cy="50" r="47.400" fill="none" stroke="#fff" stroke-width="5.200" transform="rotate(-90 50 50)"/></svg><div class="t " style="top:690px;font-size:290px;white-space:nowrap"><span id="b2" style="">10</span></div>
+<div class="t " style="top:1220px;font-size:130px;white-space:nowrap"><span id="b3" style="">ثواني بس</span></div>
+</div></div>
+<div class="s  clip" id="s3"><div class="in">
+<div class="t " style="top:340px;font-size:150px;white-space:nowrap"><span id="c1" style="">افتح واتساب</span></div>
+<div class="abs " id="c2" style="left:340px;top:680px;width:400px;height:400px;border-radius:100px;background:#1f9d5b;padding:60px"><svg viewBox="0 0 20 20" width="100%" height="100%"><path d="M10 2a8 7.500 0 0 1 0 15c-1.200 0-2.500-.3-3.500-.7L2.500 18l1-3.500A7.500 7.500 0 0 1 10 2z" fill="#fff"/><path d="M6.500 8h7M6.500 11h4.500" stroke="#1f9d5b" stroke-width="1.400" stroke-linecap="round"/></svg></div>
+<svg id="c3" class="abs" style="left:620px;top:960px" width="170" height="206" viewBox="0 0 19 23"><path d="M6 1.500c1.500 0 2 1 2 2V10l6.500 1.200c1.700.3 2.500 1.300 2.300 3L16 20c-.2 1.200-1 2-2.200 2H8c-1 0-1.800-.4-2.400-1.200L1.500 15c-.8-1.200.7-2.700 2-1.800L4 13.500v-10c0-1 .5-2 2-2z" fill="#15171c" stroke="#fff" stroke-width="1" stroke-linejoin="round"/></svg>
+</div></div>
+<div class="s dark clip" id="s4"><div class="in">
+<div class="t " style="top:320px;font-size:130px;white-space:nowrap"><span id="d1" style="background:var(--acc);color:#fff;border-radius:40px;padding:0 56px 22px">على الآيفون</span></div>
+<div class="card" id="d2" style="color:var(--ink);left:110px;top:640px;width:860px;height:520px;border-radius:60px"><svg id="gr" class="abs" style="left:300px;top:30px" width="260" height="260" viewBox="0 0 20 20"><rect x="8.700" y="0.500" width="2.600" height="4" rx="1" transform="rotate(0 10 10)" fill="#15171c"/><rect x="8.700" y="0.500" width="2.600" height="4" rx="1" transform="rotate(45 10 10)" fill="#15171c"/><rect x="8.700" y="0.500" width="2.600" height="4" rx="1" transform="rotate(90 10 10)" fill="#15171c"/><rect x="8.700" y="0.500" width="2.600" height="4" rx="1" transform="rotate(135 10 10)" fill="#15171c"/><rect x="8.700" y="0.500" width="2.600" height="4" rx="1" transform="rotate(180 10 10)" fill="#15171c"/><rect x="8.700" y="0.500" width="2.600" height="4" rx="1" transform="rotate(225 10 10)" fill="#15171c"/><rect x="8.700" y="0.500" width="2.600" height="4" rx="1" transform="rotate(270 10 10)" fill="#15171c"/><rect x="8.700" y="0.500" width="2.600" height="4" rx="1" transform="rotate(315 10 10)" fill="#15171c"/><circle cx="10" cy="10" r="6.500" fill="#15171c"/><circle cx="10" cy="10" r="2.600" fill="#fff"/></svg><div class="t" style="left:0;width:860px;top:310px;font-size:120px">الإعدادات</div></div><svg id="d3" class="abs" style="left:640px;top:770px" width="170" height="206" viewBox="0 0 19 23"><path d="M6 1.500c1.500 0 2 1 2 2V10l6.500 1.200c1.700.3 2.500 1.300 2.300 3L16 20c-.2 1.200-1 2-2.200 2H8c-1 0-1.800-.4-2.400-1.200L1.500 15c-.8-1.200.7-2.700 2-1.800L4 13.500v-10c0-1 .5-2 2-2z" fill="#15171c" stroke="#fff" stroke-width="1" stroke-linejoin="round"/></svg>
+</div></div>
+<div class="s blue clip" id="s5"><div class="in">
+<div class="t " style="top:320px;font-size:130px;white-space:nowrap"><span id="e1" style="background:var(--ink);color:#fff;border-radius:40px;padding:0 56px 22px">على الأندرويد</span></div>
+<div class="card" id="e2" style="left:110px;top:640px;width:860px;height:520px;border-radius:60px;color:var(--ink)"><div class="abs dt" style="left:394px;top:50px;width:64px;height:64px;border-radius:32px;background:var(--acc)"></div><div class="abs dt" style="left:394px;top:138px;width:64px;height:64px;border-radius:32px;background:var(--acc)"></div><div class="abs dt" style="left:394px;top:226px;width:64px;height:64px;border-radius:32px;background:var(--acc)"></div><div class="t" style="left:0;width:860px;top:320px;font-size:110px">الثلاث نقاط</div></div><svg id="e3" class="abs" style="left:560px;top:760px" width="170" height="206" viewBox="0 0 19 23"><path d="M6 1.500c1.500 0 2 1 2 2V10l6.500 1.200c1.700.3 2.500 1.300 2.300 3L16 20c-.2 1.200-1 2-2.200 2H8c-1 0-1.800-.4-2.400-1.200L1.500 15c-.8-1.200.7-2.700 2-1.800L4 13.500v-10c0-1 .5-2 2-2z" fill="#15171c" stroke="#fff" stroke-width="1" stroke-linejoin="round"/></svg>
+</div></div>
+<div class="s dark clip" id="s6"><div class="in">
+<div class="t " style="top:330px;font-size:150px;white-space:nowrap"><span id="f1" style="">وافتح</span></div>
+<div class="abs " id="f0" style="left:80px;top:600px;width:920px;height:180px;border-radius:44px;background:#2b2e37"></div>
+<div class="abs " id="f2" style="left:80px;top:810px;width:920px;height:220px;border-radius:50px;background:#fff;color:var(--ink);font-size:104px;line-height:195px;text-align:center;direction:rtl;white-space:nowrap">الأجهزة المرتبطة</div>
+<div class="abs " id="f9" style="left:80px;top:1060px;width:920px;height:180px;border-radius:44px;background:#2b2e37"></div>
+<svg id="f3" class="abs" style="left:110px;top:940px" width="170" height="206" viewBox="0 0 19 23"><path d="M6 1.500c1.500 0 2 1 2 2V10l6.500 1.200c1.700.3 2.500 1.300 2.300 3L16 20c-.2 1.200-1 2-2.200 2H8c-1 0-1.800-.4-2.400-1.200L1.500 15c-.8-1.200.7-2.700 2-1.800L4 13.500v-10c0-1 .5-2 2-2z" fill="#15171c" stroke="#fff" stroke-width="1" stroke-linejoin="round"/></svg>
+</div></div>
+<div class="s  clip" id="s7"><div class="in">
+<div class="t " style="top:310px;font-size:112px;white-space:nowrap"><span id="g1" style="">كل جهاز عليه حسابك</span></div>
+<div class="abs " id="g2" style="left:80px;top:540px;width:920px;height:230px;border-radius:50px;background:#fff;color:var(--ink)"><div class="abs" style="right:40px;top:45px;width:140px;height:140px;border-radius:40px;background:var(--soft);padding:22px"><svg viewBox="0 0 20 20" width="100%" height="100%"><rect x="3" y="4" width="14" height="9" rx="1.500" fill="none" stroke="#4b3dff" stroke-width="1.600"/><path d="M1 16h18" stroke="#4b3dff" stroke-width="1.800" stroke-linecap="round"/></svg></div><div class="t" style="left:40px;width:670px;top:18px;font-size:84px;text-align:right">لابتوب الشغل</div><div class="t" style="left:40px;width:670px;top:130px;font-size:50px;font-weight:500;text-align:right;color:#6f6d67">نشط اليوم</div></div>
+<div class="abs " id="g3" style="left:80px;top:810px;width:920px;height:230px;border-radius:50px;background:#fff;color:var(--ink)"><div class="abs" style="right:40px;top:45px;width:140px;height:140px;border-radius:40px;background:var(--soft);padding:22px"><svg viewBox="0 0 20 20" width="100%" height="100%"><rect x="3" y="4" width="14" height="9" rx="1.500" fill="none" stroke="#4b3dff" stroke-width="1.600"/><path d="M1 16h18" stroke="#4b3dff" stroke-width="1.800" stroke-linecap="round"/></svg></div><div class="t" style="left:40px;width:670px;top:18px;font-size:84px;text-align:right">كمبيوتر البيت</div><div class="t" style="left:40px;width:670px;top:130px;font-size:50px;font-weight:500;text-align:right;color:#6f6d67">نشط مبارح</div></div>
+<div class="abs " id="g4" style="left:80px;top:1080px;width:920px;height:230px;border-radius:50px;background:#fff;color:var(--ink)"><div class="abs" style="right:40px;top:45px;width:140px;height:140px;border-radius:40px;background:#ffe1de;padding:22px"><svg viewBox="0 0 20 20" width="100%" height="100%"><rect x="3" y="4" width="14" height="9" rx="1.500" fill="none" stroke="#ff6b5e" stroke-width="1.600"/><path d="M1 16h18" stroke="#ff6b5e" stroke-width="1.800" stroke-linecap="round"/></svg></div><div class="t" style="left:40px;width:670px;top:18px;font-size:84px;text-align:right">متصفح غريب</div><div class="t" style="left:40px;width:670px;top:130px;font-size:50px;font-weight:500;text-align:right;color:#6f6d67">نشط هلأ</div></div>
+</div></div>
+<div class="s dark clip" id="s8"><div class="in">
+<div class="t " style="top:340px;font-size:140px;white-space:nowrap"><span id="h1" style="">جهاز ما بتعرفه؟</span></div>
+<div class="abs " id="h2" style="left:80px;top:680px;width:920px;height:230px;border-radius:50px;background:#fff;color:var(--ink)"><div class="abs" style="right:40px;top:45px;width:140px;height:140px;border-radius:40px;background:#ffe1de;padding:22px"><svg viewBox="0 0 20 20" width="100%" height="100%"><rect x="3" y="4" width="14" height="9" rx="1.500" fill="none" stroke="#ff6b5e" stroke-width="1.600"/><path d="M1 16h18" stroke="#ff6b5e" stroke-width="1.800" stroke-linecap="round"/></svg></div><div class="t" style="left:40px;width:670px;top:18px;font-size:84px;text-align:right">متصفح غريب</div><div class="t" style="left:40px;width:670px;top:130px;font-size:50px;font-weight:500;text-align:right;color:#6f6d67">نشط هلأ</div></div>
+<div class="t " style="top:940px;font-size:330px;white-space:nowrap"><span id="h3" style="color:#ff6b5e">؟</span></div>
+</div></div>
+<div class="s blue clip" id="s9"><div class="in">
+<div class="abs " id="i1" style="left:80px;top:380px;width:920px;height:230px;border-radius:50px;background:#fff;color:var(--ink)"><div class="abs" style="right:40px;top:45px;width:140px;height:140px;border-radius:40px;background:#ffe1de;padding:22px"><svg viewBox="0 0 20 20" width="100%" height="100%"><rect x="3" y="4" width="14" height="9" rx="1.500" fill="none" stroke="#ff6b5e" stroke-width="1.600"/><path d="M1 16h18" stroke="#ff6b5e" stroke-width="1.800" stroke-linecap="round"/></svg></div><div class="t" style="left:40px;width:670px;top:18px;font-size:84px;text-align:right">متصفح غريب</div><div class="t" style="left:40px;width:670px;top:130px;font-size:50px;font-weight:500;text-align:right;color:#6f6d67">نشط هلأ</div></div>
+<div class="abs " id="i3" style="left:140px;top:760px;width:800px;height:240px;border-radius:60px;background:#ff6b5e;color:var(--ink);font-size:120px;line-height:215px;text-align:center;direction:rtl;white-space:nowrap">تسجيل الخروج</div>
+<svg id="i2" class="abs" style="left:560px;top:500px" width="170" height="206" viewBox="0 0 19 23"><path d="M6 1.500c1.500 0 2 1 2 2V10l6.500 1.200c1.700.3 2.500 1.300 2.300 3L16 20c-.2 1.200-1 2-2.200 2H8c-1 0-1.800-.4-2.400-1.200L1.500 15c-.8-1.200.7-2.700 2-1.800L4 13.500v-10c0-1 .5-2 2-2z" fill="#15171c" stroke="#fff" stroke-width="1" stroke-linejoin="round"/></svg>
+<div class="t " style="top:1130px;font-size:170px;white-space:nowrap"><span id="i4" style="">طلع!</span></div>
+</div></div>
+<div class="s  clip" id="s10"><div class="in">
+<div class="t " style="top:320px;font-size:140px;white-space:nowrap"><span id="j1" style="">ممكن يكونوا 4</span></div>
+<div class="abs qd" style="left:560px;top:570px;width:410px;height:340px;border-radius:56px;background:#fff;padding:40px 105px"><div style="width:200px;height:200px"><svg viewBox="0 0 20 20" width="100%" height="100%"><rect x="3" y="4" width="14" height="9" rx="1.500" fill="none" stroke="#15171c" stroke-width="1.600"/><path d="M1 16h18" stroke="#15171c" stroke-width="1.800" stroke-linecap="round"/></svg></div><svg class="abs qk" style="left:155px;top:210px" width="100" height="100" viewBox="0 0 10 10"><circle cx="5" cy="5" r="5" fill="#1f9d5b"/><path d="M2.700 5.200l1.700 1.700L7.500 3.600" fill="none" stroke="#fff" stroke-width="1.200" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="abs qd" style="left:110px;top:570px;width:410px;height:340px;border-radius:56px;background:#fff;padding:40px 105px"><div style="width:200px;height:200px"><svg viewBox="0 0 20 20" width="100%" height="100%"><rect x="3" y="4" width="14" height="9" rx="1.500" fill="none" stroke="#15171c" stroke-width="1.600"/><path d="M1 16h18" stroke="#15171c" stroke-width="1.800" stroke-linecap="round"/></svg></div><svg class="abs qk" style="left:155px;top:210px" width="100" height="100" viewBox="0 0 10 10"><circle cx="5" cy="5" r="5" fill="#1f9d5b"/><path d="M2.700 5.200l1.700 1.700L7.500 3.600" fill="none" stroke="#fff" stroke-width="1.200" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="abs qd" style="left:560px;top:940px;width:410px;height:340px;border-radius:56px;background:#fff;padding:40px 105px"><div style="width:200px;height:200px"><svg viewBox="0 0 20 20" width="100%" height="100%"><rect x="3" y="4" width="14" height="9" rx="1.500" fill="none" stroke="#15171c" stroke-width="1.600"/><path d="M1 16h18" stroke="#15171c" stroke-width="1.800" stroke-linecap="round"/></svg></div><svg class="abs qk" style="left:155px;top:210px" width="100" height="100" viewBox="0 0 10 10"><circle cx="5" cy="5" r="5" fill="#1f9d5b"/><path d="M2.700 5.200l1.700 1.700L7.500 3.600" fill="none" stroke="#fff" stroke-width="1.200" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="abs qd" style="left:110px;top:940px;width:410px;height:340px;border-radius:56px;background:#fff;padding:40px 105px"><div style="width:200px;height:200px"><svg viewBox="0 0 20 20" width="100%" height="100%"><rect x="3" y="4" width="14" height="9" rx="1.500" fill="none" stroke="#15171c" stroke-width="1.600"/><path d="M1 16h18" stroke="#15171c" stroke-width="1.800" stroke-linecap="round"/></svg></div><svg class="abs qk" style="left:155px;top:210px" width="100" height="100" viewBox="0 0 10 10"><circle cx="5" cy="5" r="5" fill="#1f9d5b"/><path d="M2.700 5.200l1.700 1.700L7.500 3.600" fill="none" stroke="#fff" stroke-width="1.200" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="t " style="top:1310px;font-size:100px;white-space:nowrap"><span id="j2" style="color:var(--acc)">افحصهم كلهم</span></div>
+</div></div>
+<div class="s dark clip" id="s11"><div class="in">
+<div class="t " style="top:330px;font-size:150px;white-space:nowrap"><span id="z1" style="">احفظه</span></div>
+<div class="abs " id="zl0" style="left:80px;top:560px;width:920px;height:160px;border-radius:44px;background:#fff;color:var(--ink);font-size:72px;line-height:142px;text-align:right;direction:rtl;padding-right:170px;white-space:nowrap"><div class="abs" style="right:28px;top:28px;width:104px;height:104px;border-radius:52px;background:var(--acc);color:#fff;font-size:66px;line-height:98px;text-align:center">1</div>آيفون: الإعدادات</div>
+<div class="abs " id="zl1" style="left:80px;top:750px;width:920px;height:160px;border-radius:44px;background:#fff;color:var(--ink);font-size:72px;line-height:142px;text-align:right;direction:rtl;padding-right:170px;white-space:nowrap"><div class="abs" style="right:28px;top:28px;width:104px;height:104px;border-radius:52px;background:var(--acc);color:#fff;font-size:66px;line-height:98px;text-align:center">2</div>أندرويد: الثلاث نقاط</div>
+<div class="abs " id="zl2" style="left:80px;top:940px;width:920px;height:160px;border-radius:44px;background:#fff;color:var(--ink);font-size:72px;line-height:142px;text-align:right;direction:rtl;padding-right:170px;white-space:nowrap"><div class="abs" style="right:28px;top:28px;width:104px;height:104px;border-radius:52px;background:var(--acc);color:#fff;font-size:66px;line-height:98px;text-align:center">3</div>الأجهزة المرتبطة</div>
+<div class="t " style="top:1200px;font-size:104px;white-space:nowrap"><span id="z2" style="background:var(--acc);color:#fff;border-radius:40px;padding:0 56px 22px">ابعته للي بتحبهم</span></div>
+</div></div>
+<div class="s blue clip" id="s12"><div class="in">
+ <div class="t" style="top:330px;font-size:140px"><span id="y1">كل يوم</span></div>
+ <div class="t" style="top:520px;font-size:120px"><span id="y2">معلومة بتفيدك</span></div>
+ <div class="abs" id="fb" style="left:140px;top:850px;width:800px;height:230px;border-radius:60px;background:#fff;color:var(--acc);font-size:120px;line-height:215px;text-align:center;direction:rtl"><span class="abs" id="y3" style="inset:0">تابعني +</span><span class="abs" id="y4" style="inset:0">تمّت المتابعة</span></div>
+ <svg id="hd" class="abs" style="left:690px;top:1000px" width="190" height="230" viewBox="0 0 19 23"><path d="M6 1.500c1.500 0 2 1 2 2V10l6.500 1.200c1.700.3 2.500 1.300 2.300 3L16 20c-.2 1.200-1 2-2.200 2H8c-1 0-1.800-.4-2.400-1.200L1.500 15c-.8-1.200.7-2.700 2-1.800L4 13.500v-10c0-1 .5-2 2-2z" fill="#15171c" stroke="#fff" stroke-width="1" stroke-linejoin="round"/></svg>
+ <div class="t" style="top:1270px;font-size:106px;direction:ltr"><span id="y5" style="background:var(--ink);border-radius:36px;padding:0 46px">Follow for more</span></div>
+</div></div>
+</div>
+</div>
+<script>
+const W=/*WORDS*/,norm=s=>s.replace(/[.،؟!]/g,""),starts=/*STARTS*/;
+const at=(w,n=1)=>{const m=W.filter(x=>norm(x.w)===w)[n-1];if(!m)throw new Error("no word "+w);return m.s};
+const $=s=>document.querySelector(s),tl=gsap.timeline({paused:true});
+for(let i=1;i<starts.length;i++)tl.fromTo("#s"+i+" .in",{scale:1},{scale:1.055,duration:starts[i]-starts[i-1],ease:"none"},starts[i-1]);
+const circ=(i,x,y)=>tl.fromTo("#s"+i,{clipPath:`circle(0px at ${x}px ${y}px)`},{clipPath:`circle(2300px at ${x}px ${y}px)`,duration:.5,ease:"power2.in"},starts[i-1]);
+const up=i=>tl.fromTo("#s"+i,{y:1920},{y:0,duration:.34,ease:"power4.out"},starts[i-1]);
+const side=(i,d=1)=>tl.fromTo("#s"+i,{x:1080*d},{x:0,duration:.34,ease:"power4.out"},starts[i-1]);
+const pop=(s,t,o={})=>tl.from(s,{scale:.4,opacity:0,duration:.38,ease:"back.out(2.2)",...o},t);
+const rise=(s,t,o={})=>tl.from(s,{y:90,opacity:0,duration:.34,ease:"power3.out",...o},t);
+const type=(el,txt,t,d)=>{const o={n:0};tl.to(o,{n:txt.length,duration:d,ease:"none",onUpdate:()=>{$(el).textContent=txt.slice(0,Math.round(o.n))}},t)};
+const count=(el,to,t,d,f)=>{const o={n:0};$(el).textContent=f(0);tl.to(o,{n:to,duration:d,ease:"power2.out",onUpdate:()=>{$(el).textContent=f(o.n)}},t)};
+const wave=(n,seed,h)=>Array.from({length:n},(_,i)=>`<i style="height:${Math.round(h*(.25+.75*Math.abs(Math.sin(i*1.7+seed)*Math.cos(i*.6+seed*2))))}px"></i>`).join("");
+const $$=s=>document.querySelectorAll(s);const press=(s,t)=>tl.fromTo(s,{scale:1},{scale:.88,duration:.1,yoyo:true,repeat:1,immediateRender:false},t);const hand=(s,t)=>tl.from(s,{x:250,y:450,duration:.38,ease:"power3.out"},t-.38);
+// 1
+tl.from(".bb",{scale:.3,opacity:0,duration:.25,stagger:.2,ease:"back.out(2)"},.1);tl.from("#ey",{x:480,duration:.4,ease:"back.out(1.4)"},at("بيقرأ")-.1);tl.fromTo(".iris",{x:3},{x:-4,duration:.3,yoyo:true,repeat:5,ease:"sine.inOut"},at("بيقرأ")+.2);pop("#a2",at("هلأ"),{scale:2});
+// 2
+circ(2,540,890);rise("#b1",at("افحص"));tl.fromTo("#rn",{strokeDasharray:298,strokeDashoffset:0},{strokeDashoffset:298,duration:starts[2]-at("افحص"),ease:"none"},at("افحص"));pop("#b2",at("بعشر"),{scale:1.8});rise("#b3",at("ثواني"));
+// 3
+up(3);rise("#c1",at("افتح"));pop("#c2",at("افتح")+.05);hand("#c3",at("واتساب"));press("#c2",at("واتساب"));tl.to("#c2",{scale:7,duration:.35,ease:"power2.in"},starts[3]-.12);
+// 4
+side(4);pop("#d1",at("على"));pop("#d2",at("الآيفون"));tl.to("#gr",{rotation:180,transformOrigin:"50% 50%",duration:1.4,ease:"power1.inOut"},at("ادخل")-.2);hand("#d3",at("الإعدادات"));press("#d2",at("الإعدادات"));
+// 5
+side(5,-1);pop("#e1",at("وعلى"));pop("#e2",at("الأندرويد"));tl.fromTo(".dt",{scale:1},{scale:1.35,duration:.15,stagger:.14,yoyo:true,repeat:1},at("الثلاث"));hand("#e3",at("نقاط"));press("#e2",at("نقاط"));
+// 6
+up(6);rise("#f1",at("وافتح"));["#f0","#f2","#f9"].forEach((s,i)=>rise(s,at("وافتح")+i*.07));hand("#f3",at("المرتبطة"));press("#f2",at("المرتبطة"));tl.to("#f2",{backgroundColor:"#a49dff",duration:.15},at("المرتبطة")+.05);
+// 7
+side(7);rise("#g1",at("هون"));["بتشوف","جهاز","مفتوح"].forEach((x,i)=>tl.from("#g"+(i+2),{x:1100,duration:.34,ease:"power4.out"},at(x)));
+// 8
+circ(8,540,800);rise("#h1",at("في",2));pop("#h2",at("جهاز",2));pop("#h3",at("بتعرفه"),{scale:2});tl.fromTo("#h2",{rotation:0},{rotation:2,duration:.07,yoyo:true,repeat:5,immediateRender:false},at("بتعرفه"));
+// 9
+side(9,-1);hand("#i2",at("اكبس",2)+.1);press("#i1",at("اكبس",2)+.1);pop("#i3",at("عليه",2));tl.to("#i2",{x:250,y:430,duration:.3,ease:"power2.inOut"},at("وسجّل")-.15);press("#i3",at("خروج"));tl.to("#i1",{x:-1200,rotation:-12,duration:.4,ease:"power3.in"},at("خروج")+.12);pop("#i4",at("خروج")+.35,{scale:2});
+// 10
+up(10);tl.from(".qd",{scale:.3,opacity:0,duration:.32,stagger:.12,ease:"back.out(2)"},at("وانتبه"));rise("#j1",at("ممكن"));tl.from(".qk",{scale:0,transformOrigin:"50% 50%",duration:.25,stagger:.16,ease:"back.out(3)"},at("فافحصهم"));rise("#j2",at("فافحصهم"));
+// 11
+side(11);rise("#z1",at("واحفظه"));[0,1,2].forEach(k=>tl.from("#zl"+k,{x:1100,duration:.32,ease:"power4.out"},at("واحفظه")+.08+k*.13));pop("#z2",at("وابعته"));
+// 12
+up(12);tl.from("#fb",{scale:.4,opacity:0,duration:.38,ease:"back.out(2)"},at("وتابعني"));tl.from("#hd",{x:300,y:600,duration:.45,ease:"power3.out"},at("وتابعني")+.1);const K=at("وتابعني")+.65;tl.to("#hd",{scale:.82,duration:.1,yoyo:true,repeat:1,transformOrigin:"30% 0%"},K);tl.to("#fb",{scale:.93,duration:.1,yoyo:true,repeat:1,immediateRender:false},K);tl.set("#y4",{opacity:0},0);tl.set("#y3",{opacity:0},K+.12);tl.set("#y4",{opacity:1},K+.12);tl.set("#fb",{backgroundColor:"#15171c",color:"#fff"},K+.12);tl.to("#hd",{y:500,opacity:0,duration:.3},K+.4);rise("#y1",at("كل"));rise("#y2",at("معلومة"));pop("#y5",at("وتابعني")+.2,{rotation:-6});
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;
+</script></body></html>
