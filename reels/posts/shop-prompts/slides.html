@@ -1,0 +1,53 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><style>
+@font-face{font-family:P;font-weight:500;src:url(../../ghost-editor/ibm-plex-sans-arabic-latin-500-normal.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(../../ghost-editor/ibm-plex-sans-arabic-latin-700-normal.woff2)}
+@font-face{font-family:A;font-weight:500;src:url(../../ghost-editor/ibm-plex-sans-arabic-arabic-500-normal.woff2)}
+@font-face{font-family:A;font-weight:700;src:url(../../ghost-editor/ibm-plex-sans-arabic-arabic-700-normal.woff2)}
+:root{--bg:#f3f1ea;--ink:#15171c;--mid:#6f6d67;--line:#d3cfc3;--acc:#4b3dff;--soft:#dcd9ff}
+*{margin:0;padding:0;box-sizing:border-box}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--bg);color:var(--ink);font:700 44px/1.5 P,A;padding:100px 90px 90px;display:flex;flex-direction:column}
+.blue{background:var(--acc);color:#fff}
+.top{display:flex;justify-content:space-between;align-items:center}
+.n{font-size:150px;line-height:1;color:var(--acc)}.k{font-weight:500;font-size:36px;color:var(--mid)}
+h1{font-size:88px;line-height:1.3;margin:14px 0 30px}
+.box{background:#fff;border-radius:36px;padding:44px 46px 120px;font-size:45px;line-height:1.75;box-shadow:0 18px 50px rgba(21,23,28,.10);position:relative}
+.box:after{content:"↑";position:absolute;left:40px;bottom:32px;width:72px;height:72px;border-radius:50%;background:var(--acc);color:#fff;font:700 44px/68px P;text-align:center}
+.box.nb{padding-bottom:44px;font-size:54px}.box.nb:after{display:none}
+mark{background:var(--soft);color:var(--acc);border-radius:12px;padding:2px 14px 6px;white-space:nowrap}
+.r{margin-top:auto}.r>.k{margin-bottom:12px}
+.row{border-top:3px solid var(--line);padding:16px 0;font-size:42px;display:flex;gap:26px}.row span{font-weight:500}.row b{color:var(--acc);flex:none}
+.pg{margin-top:34px;display:flex;gap:12px}.pg i{height:10px;flex:1;border-radius:9px;background:var(--line)}.pg i.on{background:var(--acc)}
+.blue .pg i{background:#ffffff44}.blue .pg i.on{background:#fff}
+</style><body></body><script>
+const m = x => `<mark>[${x}]</mark>`;
+const row = (a, b) => `<div class="row"><b>${a}</b><span>${b}</span></div>`;
+const bar = (a, w, z) => `<div style="display:flex;align-items:center;gap:22px;margin:13px 0;font-size:40px"><span style="width:150px;font-weight:500">${a}</span><i style="height:50px;border-radius:12px;width:${w * 5.2}px;background:${z ? "var(--acc)" : "#c9c5b9"}"></i><b style="color:var(--acc)">${z}</b></div>`;
+const P = [
+ ["زبائن", "رد على زبون زعلان", `زبون زعلان كتبلي: ${m("الرسالة")}. اكتب رد قصير ومحترم. اعترف بالمشكلة، واعطي حل واحد واضح. بلا أعذار.`,
+  `<div style="background:var(--soft);border-radius:36px 36px 8px 36px;padding:30px 38px;font-weight:500">معك حق، الطلب تأخر. بيوصلك بكرا قبل الـ12، والتوصيل علينا.</div>`],
+ ["أرقام", "سعّر بدون خسارة", `المنتج بيكلفني ${m("التكلفة")} والتوصيل ${m("المبلغ")}. بدي يضل معي 30% من سعر البيع. احسب السعر ورجيني الحسبة.`,
+  row("التكلفة", "6 دنانير + دينار توصيل") + row("سعر البيع", "10 دنانير") + row("بيضل معك", "3 دنانير، يعني 30%")],
+ ["مبيعات", "وصف بيبيع", `هاي صورة ${m("المنتج")}. اكتب وصف بـ3 أسطر: لمين، شو بيحل، وشو بيميزه. وإذا في معلومة ناقصة، اسألني وما تخترع.`,
+  row("لمين", "للي قهوته بتبرد وهو بيشتغل") + row("شو بيحل", "غطا محكم، ومسكة ما بتحرق") + row("بيسألك", "كم ساعة بيضل سخن؟")],
+ ["مصاري", "وين راحت المصاري؟", `هاي مصاريف الشهر واللي قبله: ${m("الملف")}. رتبهم من الأكبر للأصغر، وقلي شو أكثر إشي زاد.`,
+  bar("بضاعة", 100, "") + bar("إيجار", 62, "") + bar("توصيل", 48, "زاد 40%") + bar("كهربا", 20, "")],
+ ["محتوى", "7 أفكار لأسبوعك", `عندي ${m("نوع المحل")} بـ${m("المدينة")}. اعطيني 7 أفكار فيديو، فكرة لكل يوم، بصورها بالموبايل بأقل من 10 دقايق.`,
+  row("السبت", "فتح أول كرتونة بضاعة") + row("الأحد", "سؤال بينسأل كل يوم") + row("الاثنين", "قبل وبعد ترتيب الرف")]
+];
+const N = 8;
+const pg = i => `<div class="pg">${Array.from({length: N}, (_, j) => `<i class="${j <= i ? "on" : ""}"></i>`).join("")}</div>`;
+const S = [];
+S.push(`<div class="s blue"><div style="font-size:52px">عندك محل أو بتبيع أونلاين؟</div>
+<div style="display:flex;align-items:center;gap:50px;margin-top:20px"><div style="font-size:520px;line-height:1">5</div><div style="font-size:112px;line-height:1.3">أوامر<br>جاهزة<br>لـ Claude</div></div>
+<div style="display:flex;flex-wrap:wrap;gap:18px;margin-top:56px">${P.map(p => `<span style="background:#ffffff26;border-radius:22px;padding:12px 30px 18px;font-size:42px">${p[1]}</span>`).join("")}</div>
+<div class="r" style="font-size:56px">انسخ، بدّل كلمة، وابعت.</div>${pg(0)}</div>`);
+S.push(`<div class="s"><h1 style="font-size:112px;margin-top:20px">بتكتب نفس الطلب من الصفر كل يوم؟</h1>
+<div style="margin:auto 0"><div class="box nb">زبون زعلان كتبلي: ${m("الرسالة")}</div>
+<div style="text-align:center;color:var(--acc);font-size:100px;line-height:1.5">↓</div>
+<div class="box nb">زبون زعلان كتبلي: وين طلبي؟</div></div>
+<div class="r" style="margin-top:0;font-size:52px">بدّل <span style="color:var(--acc)">البنفسجي</span> بكلامك، والباقي جاهز.</div>${pg(1)}</div>`);
+P.forEach((p, i) => S.push(`<div class="s"><div class="top"><div class="n">${i + 1}</div><div class="k">${p[0]}</div></div><h1>${p[1]}</h1><div class="box">${p[2]}</div><div class="r"><div class="k">مثال عن الجواب</div>${p[3]}</div>${pg(i + 2)}</div>`));
+S.push(`<div class="s blue"><h1 style="font-size:112px;margin-top:0">احفظ هالخمسة</h1>${P.map((p, i) => `<div style="border-top:3px solid #ffffff44;padding:20px 0 24px;font-size:54px;display:flex;gap:34px"><b style="width:46px">${i + 1}</b>${p[1]}</div>`).join("")}
+<div class="r"><div style="font-size:50px;margin-bottom:20px">وابعتها لحدا عنده محل.</div><span dir="ltr" style="display:inline-block;background:#fff;color:var(--acc);border-radius:26px;padding:16px 44px;font-size:56px">Follow for more</span></div>${pg(7)}</div>`);
+document.body.innerHTML = S.join("");
+</script></html>

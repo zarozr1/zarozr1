@@ -46,6 +46,10 @@ Send 8 numbered ideas, then wait. No choice means no video that day.
    text, no freeze, about -14 LUFS. Fix and render again until clean.
 7. **Source note**: `<folder>/README.md` with the source links and the date read.
 
+## Picture posts
+Method and tools in `posts/README.md` (learned from the person's link, 24 Dec 2026). Not part of the daily three unless they ask.
+Reels about prompts use its box, coloured changeable word, and a recap before the save line.
+
 ## Deliver
 Send each MP4 with SendUserFile, then one message: per reel the caption with 3-5 hashtags, what could not be checked, and
 posting times (the first at 20:00, the best one at 21:00, the third next day at 14:00 unless their Insights say otherwise).
