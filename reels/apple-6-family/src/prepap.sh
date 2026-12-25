@@ -1,0 +1,1 @@
+cd /home/user/zarozr1/reels; mkdir -p $1; cp voice-typing/{OFL-IBMPlexSansArabic.txt,gsap.min.js,hyperframes.json,.gitignore,*.woff2} $1/; sed -i "s/voice-typing/$1/" $1/hyperframes.json; python3 get_voice.py $2 $1 1.15 && python3 add_follow.py $1

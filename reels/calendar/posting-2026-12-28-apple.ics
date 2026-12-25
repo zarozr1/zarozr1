@@ -1,0 +1,140 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//reels//posting//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:reel-20261228T160000Z@reels
+DTSTAMP:20261225T124420Z
+DTSTART:20261228T160000Z
+DTEND:20261228T161500Z
+SUMMARY:🍎 انشر ريل: حكاية أبل 1: البداية
+DESCRIPTION:أول كمبيوتر من أبل كان لوحة بس! 🖥
+ ️\n💵 سنة 1976 بـ666.66 دولار\n🔨 وبتشرين الأ
+ ول 2026 انباع واحد بمزاد بـ1\,148\,200 دولار\n
+ 💾 أول ماك: 128KB. ماك اليوم: 8GB\nهاد الجزء 1 
+ من 6. احفظه وتابع السلسلة. Follow for more 💜\n#أ
+ بل #ماك #تاريخ_التكنولوجيا #معلومات #الأ
+ ردن
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🍎 انشر ريل: حكاية أبل 1: البداية
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🍎 انشر ريل: حكاية أبل 1: البداية
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:reel-20261229T160000Z@reels
+DTSTAMP:20261225T124420Z
+DTSTART:20261229T160000Z
+DTEND:20261229T161500Z
+SUMMARY:🍎 انشر ريل: حكاية أبل 2: أجهزة ما سمع
+ ت فيها
+DESCRIPTION:أبل عملت جهاز ألعاب، وفشل! 🎮\n1️⃣
+  Pippin: جهاز ألعاب\n2️⃣ QuickTake: كاميرا بـ8 صو
+ ر\n3️⃣ Newton: قبل الآيفون بـ14 سنة\n4️⃣ iPod Hi
+ -Fi: سماعة عاشت سنة ونص\n5️⃣ قماشة تنظيف ب
+ ـ19 دولار!\nأي رقم بتشتريه؟ 👇 الجزء 2 من 6.
+  Follow for more 💜\n#أبل #أجهزة_قديمة #تكنولوجي
+ ا #معلومات #الأردن
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🍎 انشر ريل: حكاية أبل 2: أجهزة ما س
+ معت فيها
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🍎 انشر ريل: حكاية أبل 2: أجهزة ما س
+ معت فيها
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:reel-20261230T160000Z@reels
+DTSTAMP:20261225T124420Z
+DTSTART:20261230T160000Z
+DTEND:20261230T161500Z
+SUMMARY:🍎 انشر ريل: حكاية أبل 3: الآيبود
+DESCRIPTION:ألف أغنية بجيبتك! 🎵 الآيبود غيّر 
+ الموسيقى سنة 2001، وودّعناه سنة 2022.\n🎧 وا
+ ليوم السماعة بتعزل الضجة وبتترجم الحكي 
+ (بلغات محددة)\nلسا عندك آيبود؟ اكتب آه أو
+  لأ 👇\nالجزء 3 من 6. Follow for more 💜\n#آيبود #أب
+ ل #ذكريات #تكنولوجيا #الأردن
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🍎 انشر ريل: حكاية أبل 3: الآيبود
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🍎 انشر ريل: حكاية أبل 3: الآيبود
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:reel-20261231T160000Z@reels
+DTSTAMP:20261225T124420Z
+DTSTART:20261231T160000Z
+DTEND:20261231T161500Z
+SUMMARY:🍎 انشر ريل: حكاية أبل 4: أول آيفون ضد
+  آخر آيفون
+DESCRIPTION:أول آيفون ما كان يصوّر فيديو! 📱\n20
+ 07 ضد iPhone 18 Pro:\n📺 الشاشة: 3.5 إنش، 6.3 إنش\n📷
+  الكاميرا: 2MP، و3 كاميرات 48MP\n🧠 الذاكرة: 1
+ 28MB، 12GB\n⚖️ الوزن: 135 غرام، 211 غرام\nشو كان
+  أول آيفون إلك؟ 👇 الجزء 4 من 6. Follow for more 
+ 💜\n#آيفون #أبل #مقارنة #تكنولوجيا #الأرد
+ ن
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🍎 انشر ريل: حكاية أبل 4: أول آيفون 
+ ضد آخر آيفون
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🍎 انشر ريل: حكاية أبل 4: أول آيفون 
+ ضد آخر آيفون
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:reel-20270101T140000Z@reels
+DTSTAMP:20261225T124420Z
+DTSTART:20270101T140000Z
+DTEND:20270101T141500Z
+SUMMARY:🍎 انشر ريل: حكاية أبل 5: شو جوا الآيف
+ ون
+DESCRIPTION:شو جوا الآيفون؟ فكّيناه قطعة قطعة
+  🔧\n🔋 بطارية جوا علبة معدن بـ13 برغي\n🧠 
+ معالج هو المخ\n💧 غرفة تبريد بتسحب الحرا
+ رة\n👁️ كاميرا بتوسع وبتضيق زي عينك\n📱 
+ والآيفون اللي بينطوي فيه بطاريتين\nالرس
+ م مبسّط، لا تفك تلفونك بالبيت 😅 الجزء 5 
+ من 6. Follow for more 💜\n#آيفون #كيف_بيشتغل #أبل #
+ تكنولوجيا #الأردن
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🍎 انشر ريل: حكاية أبل 5: شو جوا الآ
+ يفون
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🍎 انشر ريل: حكاية أبل 5: شو جوا الآ
+ يفون
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+END:VCALENDAR

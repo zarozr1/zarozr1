@@ -99,3 +99,4 @@ and make a new artifact. Say what could not be opened. Never promise views.
 | 2026-12-24 | Studio order: noise cancelling headphones (`noise-cancel`, plan idea 15). Plan idea 15 is taken: offer another idea on 8 January |
 | 2026-12-24 | Studio order, sent again with a new script and voice: headphones, second version (`noise-cancel-2`). It replaces `noise-cancel` on 28 December; post only one of them |
 | 2026-12-25 | Chosen by Claude at the person's request: 2, 6, 7. The 30 dinar raise (`salary-30`), the fake wedding card (`wedding-apk`), ChatGPT's Egyptian voices (`chatgpt-voice`). Follow up when the Senate votes on the budget |
+| 2026-12-25 | Apple series, asked for by the person, 6 parts: `apple-1-start`, `apple-2-weird`, `apple-3-ipod`, `apple-4-iphones`, `apple-5-inside` done, one a day 28 December to 1 January. `apple-6-family` waits for ElevenLabs credits (voice only), planned 2 January. See its README |
