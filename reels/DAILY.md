@@ -7,7 +7,7 @@ What the daily run does. The person speaks Levantine Arabic; write to them brief
 - **End on the save line, then the follow scene** (step 5).
 - **No "comment a word and I'll send it" scene**, in the voice, on screen or in the caption. End on the save line
   (`واحفظه، ...`). Since nothing is sent by DM, show the tool's name clearly and put its link or name in the caption.
-- Voice: ElevenLabs "Laloosh" `zAHOVUiYXuxggpSljiCQ`, model `eleven_v4`, flow `Ebb7Kc2ihnn0RxVtNTFN`, sped up 1.1x.
+- Voice: ElevenLabs "Laloosh" `zAHOVUiYXuxggpSljiCQ`, model `eleven_v4`, flow `a679UyJLdJooIDLY8dtA` (new since 26 Dec 2026: the old flow no longer opens with the reconnected account), sped up 1.1x.
 - The person chooses the topics from the morning ideas. After that go straight through, no script approval. They post.
 
 ## Morning ideas (10:13 Amman)
@@ -100,3 +100,4 @@ and make a new artifact. Say what could not be opened. Never promise views.
 | 2026-12-24 | Studio order, sent again with a new script and voice: headphones, second version (`noise-cancel-2`). It replaces `noise-cancel` on 28 December; post only one of them |
 | 2026-12-25 | Chosen by Claude at the person's request: 2, 6, 7. The 30 dinar raise (`salary-30`), the fake wedding card (`wedding-apk`), ChatGPT's Egyptian voices (`chatgpt-voice`). Follow up when the Senate votes on the budget |
 | 2026-12-25 | Apple series, asked for by the person, 6 parts: `apple-1-start`, `apple-2-weird`, `apple-3-ipod`, `apple-4-iphones`, `apple-5-inside` done, one a day 28 December to 1 January. `apple-6-family` waits for ElevenLabs credits (voice only), planned 2 January. See its README |
+| 2026-12-26 | Apple series part 6 finished (`apple-6-family`), 2 January 19:00. The series is complete |

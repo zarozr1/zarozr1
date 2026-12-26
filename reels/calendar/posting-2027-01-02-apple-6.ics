@@ -1,0 +1,32 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//reels//posting//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:reel-20270102T160000Z@reels
+DTSTAMP:20261226T185031Z
+DTSTART:20270102T160000Z
+DTEND:20270102T161500Z
+SUMMARY:🍎 انشر ريل: حكاية أبل 6: كل العيلة
+DESCRIPTION:كم جهاز بتعرف من أبل؟ عدّ معي 🍎\n
+ 📱 آيفون، آيباد، ماك، ساعة، سماعات\n🔑 Ai
+ rTag، HomePod، Apple TV\n🥽 ونظارة Vision Pro بأكثر من 
+ 3000 دولار\n50 سنة، من لوحة بدون شاشة لتلفو
+ ن بينطوي!\nشو أول جهاز أبل مسكته بإيدك؟ 
+ 👇 الجزء 6 والأخير. احفظ السلسلة، و Follow fo
+ r more 💜\n#أبل #آيفون #تاريخ_التكنولوجيا #ت
+ كنولوجيا #الأردن
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🍎 انشر ريل: حكاية أبل 6: كل العيلة
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🍎 انشر ريل: حكاية أبل 6: كل العيلة
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+END:VCALENDAR
