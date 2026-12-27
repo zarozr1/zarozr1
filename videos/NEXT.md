@@ -20,3 +20,6 @@
 ليش صورتك بتخرب عالواتساب؟ لأنه بيضغطها، عشان توصل أسرع. الحل؟ قبل ما تبعت، اكبس HD. وإذا بدك الصورة الأصلية، ابعتها كمستند. احفظ الطريقة!
 
 Already done: closing apps (`leish-tech-02-apps.mp4`, planned Tuesday 29/12 at 21:00).
+
+## Working rule (from the account owner)
+When a task needs an official site that the environment blocks, ask to open that site straight away (environment update request) and wait for approval. Do not just report that it cannot be opened.

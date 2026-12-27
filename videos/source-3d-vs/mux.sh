@@ -1,0 +1,3 @@
+# mux.sh dur out frames... : v/voice + mus + sfx
+T=$1;OUT=$2;shift 2
+ffmpeg -v error -y "$@" -framerate 30 -i cap/%04d.png -i v/voice.mp3 -i v/mus.wav -i v/sfx.wav -filter_complex "[0:v]fps=30,scale=1080:1920:flags=lanczos,unsharp=5:5:.5[b];[b][1:v]overlay=0:${CY:-215}:eof_action=pass,format=yuv420p[v];[2:a]aresample=44100,aformat=channel_layouts=stereo,volume=1.5,apad,asplit[vo][k];[3:a]volume=.55[m];[m][k]sidechaincompress=threshold=.03:ratio=5:attack=15:release=260[md];[4:a]volume=.5[s];[vo][md][s]amix=3:normalize=0,loudnorm=I=-14.5:TP=-1.5:LRA=9[a]" -map "[v]" -map "[a]" -t $T -c:v libx264 -crf 17 -preset medium -c:a aac -ar 48000 -b:a 192k -movflags +faststart $OUT
