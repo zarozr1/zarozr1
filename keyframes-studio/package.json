@@ -9,6 +9,9 @@
     "voice": "node scripts/voice.mjs",
     "render": "bash scripts/render.sh",
     "review": "bash scripts/review.sh",
+    "post": "node scripts/instagram.mjs post",
+    "learn": "node scripts/instagram.mjs learn",
+    "test": "node --test scripts/instagram.test.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

@@ -42,6 +42,30 @@ over time.
 
 Preview while it works: `npm run studio` opens a live timeline in your browser.
 
+## The reel team
+
+Start `claude` inside this folder and type `/reel-team`, or just ask in plain
+words. Five assistants do the work:
+
+| Assistant | Job |
+|---|---|
+| `hook-writer` | Researches the topic, writes three hooks and the script |
+| `voice-director` | Records the voice with a timestamp for every word |
+| `frame-builder` | Animates every frame in code and reviews the render |
+| `publisher` | Previews the post, then publishes it after you say yes |
+| `learner` | Ranks your posted reels and proposes the next topics |
+
+Fill in `brand.md` first. It stops for you twice: to pick the hook, and before
+anything is published.
+
+**Instagram setup (for `publisher` and `learner`):** you need a Business or
+Creator account linked to a Facebook Page, and a Meta developer app that uses
+"Instagram API with Facebook Login". Put the token and user ID in `.env`; `.env.example` lists the permissions. Posts go out as trial
+reels, shown to non-followers first, if Instagram has enabled those for your
+account. Share a trial reel with your followers from the Instagram app.
+
+Nothing posts on a schedule: you approve each reel.
+
 ## Doing it by hand
 
 ```bash

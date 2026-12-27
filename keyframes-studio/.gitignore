@@ -2,3 +2,5 @@ node_modules/
 out/
 .env
 .DS_Store
+# Your account's post log and insights stay on this machine
+data/

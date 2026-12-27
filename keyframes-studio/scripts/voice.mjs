@@ -11,6 +11,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { loadEnv } from "./env.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const [slug, mode = "--elevenlabs"] = process.argv.slice(2);
@@ -143,12 +144,4 @@ function report(t) {
   if (firstSentence > 22) warn.push(`Hook sentence is ${firstSentence} words; keep it under 22.`);
   if (t.duration > 75) warn.push(`Runtime ${t.duration.toFixed(0)}s; aim for 30-60s.`);
   console.log(warn.length ? warn.map((s) => "  WARN " + s).join("\n") : "  Timing checks passed.");
-}
-
-function loadEnv(file) {
-  if (!existsSync(file)) return;
-  for (const line of readFileSync(file, "utf8").split("\n")) {
-    const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/);
-    if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^["']|["']$/g, "");
-  }
 }

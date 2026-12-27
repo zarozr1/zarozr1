@@ -8,6 +8,16 @@ notes in plain language; you deliver a finished `out/<slug>.mp4`.
 over your own taste. If a rule and a user request conflict, follow the user
 and say which rule you broke.
 
+## The reel team
+
+Five assistants in `.claude/agents/` split this work: `hook-writer`,
+`voice-director`, `frame-builder`, `publisher`, `learner`. For a new reel, for
+"what should I post", or to post one, use the `reel-team` skill, which runs them
+in order. The pipeline below is what they follow; do it directly for small edits.
+
+**Never publish without the user's yes to that exact reel, caption and audience.**
+`brand.md` says who the account is for; `learnings.md` says what has worked.
+
 ## Pipeline (run every step, in order)
 
 1. **Research** – Find the 3–5 facts the video stands on. Prefer primary
@@ -74,3 +84,6 @@ general lesson (true for every future video), add it to the right file in
 | `npm run typecheck` | TypeScript check |
 | `npm run render <slug>` | Render `out/<slug>.mp4` |
 | `npm run review <slug>` | Render + contact sheets + freeze detection |
+| `npm run post <slug>` | Preview an Instagram post; `-- --confirm` publishes it as a trial reel |
+| `npm run learn` | Rank posted reels by views, skips and comments |
+| `npm test` | Test the Instagram script against a local stand-in |
