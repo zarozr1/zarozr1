@@ -235,7 +235,7 @@ def set7():
     pl=plus1();m=Mascot(X);th,tp,ts,ty=wt('hides'),wt('promises'),wt('seven'),wt('years')
     def pose(t):
         k=ss(P(t,th+.02,th+.3));M['chat'].default_value=lp(.95,.012,k);p.location=(X-.35,-.1,2.55);p.rotation_euler=(0,0,-.1+.05*math.sin(t*1.5))
-        lk.scale=(back(P(t,th+.2,th+.45),2.4) if t>th+.2 else 0,)*3
+        lk.scale=(back(P(t,th+.2,th+.45),2.4)*(1-P(t,ts-.12,ts)) if t>th+.2 else 0,)*3
         t7o.location=(X-.35,-1.2,2.95);pop(t7o,t,ts-.03,.25,2.4)
         for j,o in enumerate(cal):
             pop(o,t,ts+.05+j*.07);o.scale=tuple(.92*q for q in o.scale);o.location=(X-1.62+j*.54,-1.75,.42+.12*abs(math.sin(t*5-j*.6))*(t>ts+.6));o.rotation_euler=(0,0,.15*math.sin(t*3+j))
