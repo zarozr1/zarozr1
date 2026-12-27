@@ -66,6 +66,13 @@ account. Share a trial reel with your followers from the Instagram app.
 
 Nothing posts on a schedule: you approve each reel.
 
+## Arabic videos
+
+Set the language and dialect in `brand.md`, or just ask in Arabic:
+`اعملي ريل عن ...`. Captions run right to left in the Cairo font, and scenes sync
+to Arabic words. Set `ELEVENLABS_VOICE_ID` to a native Arabic voice. The example is
+`src/videos/touchscreen-ar/`.
+
 ## Doing it by hand
 
 ```bash

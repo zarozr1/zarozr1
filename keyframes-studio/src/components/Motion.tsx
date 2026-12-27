@@ -7,6 +7,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
+import { isArabic } from "../lib/text";
 import { theme } from "../lib/theme";
 
 // Every scene sits on this: a slow push-in plus a short entrance, so no
@@ -65,6 +66,33 @@ export const Pop: React.FC<{
     <div style={{ ...style, opacity: Math.min(1, s * 1.4), transform: `${style?.transform ?? ""} ${transform}` }}>
       {children}
     </div>
+  );
+};
+
+// Small caption under an object. Handles Arabic: right-to-left, joined letters.
+export const Label: React.FC<{ at: number; color?: string; children: string; y?: number }> = ({
+  at,
+  color = theme.accent,
+  children,
+  y = 1560,
+}) => {
+  const arabic = isArabic(children);
+  return (
+    <Pop at={at} from="up" style={{ position: "absolute", top: y, width: "100%", textAlign: "center" }}>
+      <span
+        dir={arabic ? "rtl" : "ltr"}
+        style={{
+          fontFamily: theme.mono,
+          fontSize: arabic ? 48 : 40,
+          fontWeight: arabic ? 600 : 400,
+          color,
+          letterSpacing: arabic ? 0 : 4,
+          textTransform: "uppercase",
+        }}
+      >
+        {children}
+      </span>
+    </Pop>
   );
 };
 

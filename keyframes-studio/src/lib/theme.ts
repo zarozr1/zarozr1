@@ -6,6 +6,10 @@ const fonts: [string, string, string][] = [
   ["Inter", "inter-latin-400-normal.woff2", "400"],
   ["Inter", "inter-latin-600-normal.woff2", "600"],
   ["Inter", "inter-latin-800-normal.woff2", "800"],
+  // Arabic letters only; Latin letters and digits keep using Inter / JetBrains Mono.
+  ["Cairo", "cairo-arabic-400-normal.woff2", "400"],
+  ["Cairo", "cairo-arabic-600-normal.woff2", "600"],
+  ["Cairo", "cairo-arabic-800-normal.woff2", "800"],
   ["JetBrains Mono", "jetbrains-mono-latin-400-normal.woff2", "400"],
   ["JetBrains Mono", "jetbrains-mono-latin-700-normal.woff2", "700"],
 ];
@@ -24,8 +28,8 @@ export const theme = {
   accentSoft: "rgba(242,193,78,0.18)",
   highlight: "#5b8cff",
   danger: "#ff6b4a",
-  font: "Inter, sans-serif",
-  mono: "'JetBrains Mono', monospace",
+  font: "Inter, Cairo, sans-serif",
+  mono: "'JetBrains Mono', Cairo, monospace",
   width: 1080,
   height: 1920,
 };

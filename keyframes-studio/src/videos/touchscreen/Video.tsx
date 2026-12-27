@@ -2,7 +2,7 @@
 // script.txt -> words.json (npm run voice) -> scenes anchored to spoken words.
 import React from "react";
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { CountUp, Pop, Scene } from "../../components/Motion";
+import { CountUp, Label, Pop, Scene } from "../../components/Motion";
 import type { VideoDef } from "../../components/VoiceVideo";
 import { theme } from "../../lib/theme";
 import { beat, type SceneProps, type VoiceTrack } from "../../lib/words";
@@ -15,7 +15,7 @@ const CY = 1180;
 // --- shared drawing pieces -------------------------------------------------
 
 // Drawn at full size, then scaled into the Reels safe zone (y 585-1490).
-const Phone: React.FC<{ children?: React.ReactNode }> = ({ children }) => (
+export const Phone: React.FC<{ children?: React.ReactNode }> = ({ children }) => (
   <svg width={1080} height={1920} style={{ position: "absolute" }}>
     <g transform="translate(97 60) scale(0.82)">
     <rect x={250} y={640} width={580} height={1100} rx={80} fill="#0e1422" stroke="#2a3550" strokeWidth={6} />
@@ -25,7 +25,7 @@ const Phone: React.FC<{ children?: React.ReactNode }> = ({ children }) => (
   </svg>
 );
 
-const Grid: React.FC<{ progress: number; glow?: number; dip?: { x: number; y: number; r: number } }> = ({
+export const Grid: React.FC<{ progress: number; glow?: number; dip?: { x: number; y: number; r: number } }> = ({
   progress,
   glow = 0,
   dip,
@@ -48,38 +48,25 @@ const Grid: React.FC<{ progress: number; glow?: number; dip?: { x: number; y: nu
   );
 };
 
-const Finger: React.FC<{ x: number; y: number; scale?: number }> = ({ x, y, scale = 1 }) => (
+export const Finger: React.FC<{ x: number; y: number; scale?: number }> = ({ x, y, scale = 1 }) => (
   <g transform={`translate(${x} ${y}) scale(${scale})`}>
     <rect x={-70} y={-40} width={140} height={520} rx={70} fill="#e8b89a" />
     <ellipse cx={0} cy={10} rx={46} ry={34} fill="#f3d2c1" />
   </g>
 );
 
-const Pen: React.FC<{ x: number; y: number }> = ({ x, y }) => (
+export const Pen: React.FC<{ x: number; y: number }> = ({ x, y }) => (
   <g transform={`translate(${x} ${y}) rotate(-28)`}>
     <polygon points="0,0 -22,-70 22,-70" fill="#d9d9d9" />
     <rect x={-22} y={-560} width={44} height={490} rx={8} fill="#3b5bdb" />
   </g>
 );
 
-const useSpring = (at: number) => {
+export const useSpring = (at: number) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   return spring({ frame: frame - at, fps, config: { damping: 15, mass: 0.6 } });
 };
-
-const Label: React.FC<{ at: number; color?: string; children: React.ReactNode; y?: number }> = ({
-  at,
-  color = theme.accent,
-  children,
-  y = 1560,
-}) => (
-  <Pop at={at} from="up" style={{ position: "absolute", top: y, width: "100%", textAlign: "center" }}>
-    <span style={{ fontFamily: theme.mono, fontSize: 40, color, letterSpacing: 4, textTransform: "uppercase" }}>
-      {children}
-    </span>
-  </Pop>
-);
 
 // --- scenes ----------------------------------------------------------------
 

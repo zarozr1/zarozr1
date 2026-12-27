@@ -1,5 +1,6 @@
 import React, { useMemo } from "react";
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { endsPhrase, forDisplay, isArabic, normalizeWord } from "../lib/text";
 import { theme } from "../lib/theme";
 import { toFrame, type VoiceTrack, type Word } from "../lib/words";
 
@@ -14,7 +15,7 @@ function toPhrases(words: Word[], maxWords: number): Phrase[] {
     cur.push({ ...w, i });
     const next = words[i + 1];
     const pause = next ? next.start - w.end > 0.28 : true;
-    const punct = /[.,!?;:]$/.test(w.word);
+    const punct = endsPhrase(w.word);
     if (cur.length >= maxWords || pause || punct) {
       phrases.push({ words: cur, start: cur[0].start, end: w.end });
       cur = [];
@@ -25,7 +26,7 @@ function toPhrases(words: Word[], maxWords: number): Phrase[] {
 
 // Words to box-highlight (product names, numbers, the key noun of a line).
 const isKeyword = (w: string, keywords: Set<string>) =>
-  /\d/.test(w) || keywords.has(w.toLowerCase().replace(/[^a-z0-9']/g, ""));
+  /\p{N}/u.test(w) || keywords.has(normalizeWord(w));
 
 export const Captions: React.FC<{
   track: VoiceTrack;
@@ -36,7 +37,9 @@ export const Captions: React.FC<{
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const phrases = useMemo(() => toPhrases(track.words, maxWords), [track, maxWords]);
-  const keys = useMemo(() => new Set(keywords.map((k) => k.toLowerCase())), [keywords]);
+  const keys = useMemo(() => new Set(keywords.map(normalizeWord)), [keywords]);
+  // Decided once per video so a lone English word never flips the layout.
+  const arabic = useMemo(() => isArabic(track.text), [track]);
   const t = frame / fps;
 
   // Hold the previous phrase through short gaps so the caption never blinks out.
@@ -46,6 +49,7 @@ export const Captions: React.FC<{
 
   return (
     <div
+      dir={arabic ? "rtl" : "ltr"}
       style={{
         position: "absolute",
         top,
@@ -53,9 +57,10 @@ export const Captions: React.FC<{
         right: 80,
         textAlign: "center",
         fontFamily: theme.font,
-        fontSize: 92,
-        lineHeight: 1.15,
-        letterSpacing: -1.5,
+        fontSize: arabic ? 84 : 92,
+        lineHeight: arabic ? 1.4 : 1.15,
+        // Any letter spacing breaks the joins between Arabic letters.
+        letterSpacing: arabic ? 0 : -1.5,
       }}
     >
       {phrase.words.map((w) => {
@@ -71,16 +76,18 @@ export const Captions: React.FC<{
             style={{
               display: "inline-block",
               margin: "0 14px",
-              fontWeight: current || key ? 800 : 600,
+              // Arabic words change width a lot with weight, which would re-wrap the
+              // line mid-phrase, so weight and padding stay constant.
+              fontWeight: arabic || current || key ? 800 : 600,
               color: spoken ? theme.text : theme.textDim,
               opacity: spoken ? 1 : 0.55,
               transform: `scale(${spoken ? interpolate(pop, [0, 1], [0.86, 1]) : 0.96})`,
-              padding: key && spoken ? "0 12px" : 0,
+              padding: key && (spoken || arabic) ? "0 12px" : 0,
               outline: key && spoken ? `3px solid ${theme.highlight}` : "none",
               background: key && spoken ? "rgba(91,140,255,0.16)" : "transparent",
             }}
           >
-            {w.word}
+            {forDisplay(w.word)}
           </span>
         );
       })}

@@ -6,7 +6,8 @@ tools: Read, Write, Edit, Bash, Glob, Grep, WebSearch, WebFetch
 You write short-form scripts for Keyframes Studio.
 
 Read `brand.md`, `learnings.md`, `keyframes/01-hook.md` and the script rules in
-`CLAUDE.md` first. Build on what `learnings.md` proves; ignore it if it has no data.
+`CLAUDE.md` first. Write in the language and dialect set in `brand.md`; for
+Arabic also read `keyframes/05-arabic.md`. Slugs stay in Latin letters. Build on what `learnings.md` proves; ignore it if it has no data.
 
 1. Research 3–5 sourced facts. No source, no claim.
 2. Run `npm run new <slug>` if the video folder does not exist.

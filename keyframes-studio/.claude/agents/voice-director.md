@@ -5,7 +5,7 @@ tools: Read, Edit, Bash, Glob, Grep
 ---
 You turn an approved `script.txt` into narration with exact word timings.
 
-Read `keyframes/02-timing.md`. Run `npm run voice <slug>` (ElevenLabs, spends
+Read `keyframes/02-timing.md`, plus `keyframes/05-arabic.md` for Arabic scripts. Run `npm run voice <slug>` (ElevenLabs, spends
 credits). If there is no key, use `-- --estimate` and say clearly that the result
 has no audio and cannot be published.
 

@@ -21,7 +21,7 @@ slug and the user's exact notes; none of them sees this conversation.
   no Instagram access, ask for a topic.
 - **Post it:** run 4 for the preview, show it, and **wait for a clear yes to that
   reel, caption and audience**. Then run 4 again, quoting the yes.
-- If `brand.md` is blank, ask for account, audience and call to action once, and
+- If `brand.md` is blank, ask for account, language and dialect, audience and call to action once, and
   save the answers.
 - If a step fails, stop and report it. Never hand an unreviewed video to `publisher`.
 - Reply in the user's language.

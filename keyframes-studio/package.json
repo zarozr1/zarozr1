@@ -11,7 +11,7 @@
     "review": "bash scripts/review.sh",
     "post": "node scripts/instagram.mjs post",
     "learn": "node scripts/instagram.mjs learn",
-    "test": "node --test scripts/instagram.test.mjs",
+    "test": "node --test scripts/*.test.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

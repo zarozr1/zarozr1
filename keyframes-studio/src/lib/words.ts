@@ -1,4 +1,5 @@
 import type React from "react";
+import { normalizeWord } from "./text";
 
 // Word-level timing is the backbone of every video: scenes, captions and
 // visual beats are all placed on the frame where a spoken word starts.
@@ -17,9 +18,7 @@ export const FPS = 60;
 
 export const toFrame = (seconds: number) => Math.round(seconds * FPS);
 
-const clean = (s: string) => s.toLowerCase().replace(/[^a-z0-9']/g, "");
-
-// Finds the n-th spoken occurrence of `needle` (case/punctuation-insensitive),
+// Finds the n-th spoken occurrence of `needle` (ignores case, punctuation, tashkeel),
 // searching from word index `after`. Throws so a typo in a plan never
 // silently drifts a scene onto the wrong word.
 export function findWord(
@@ -27,10 +26,11 @@ export function findWord(
   needle: string,
   opts: { after?: number; occurrence?: number } = {},
 ): number {
-  const target = clean(needle);
+  const target = normalizeWord(needle);
+  if (!target) throw new Error(`Anchor word "${needle}" has no letters or digits`);
   let seen = 0;
   for (let i = opts.after ?? 0; i < track.words.length; i++) {
-    if (clean(track.words[i].word) === target) {
+    if (normalizeWord(track.words[i].word) === target) {
       seen++;
       if (seen === (opts.occurrence ?? 1)) return i;
     }

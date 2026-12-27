@@ -29,8 +29,9 @@ in order. The pipeline below is what they follow; do it directly for small edits
 3. **Plan** – Fill `plan.md`: hook, viewer promise, and the scene table
    (scene id → anchor word → visual → beat words). One idea per scene, a new
    scene every 2–4 seconds. Follow `keyframes/01-hook.md`.
-4. **Script** – Write `script.txt`: spoken English, 30–60 s (about 80–160
-   words), short sentences, no intro, no "in this video". Show the hook and
+4. **Script** – Write `script.txt`: in the language and dialect from
+   `brand.md` (or the one the user asks for), 30–60 s (about 80–160 words in
+   English, 65–130 in Arabic), short sentences, no intro, no "in this video". Show the hook and
    script to the user and wait for an OK before spending voice credits,
    unless they said to go straight through.
 5. **Voice** – `npm run voice <slug>` (ElevenLabs, exact word timings).
@@ -54,6 +55,11 @@ in order. The pipeline below is what they follow; do it directly for small edits
 8. **Deliver** – Report the path `out/<slug>.mp4`, runtime, and a suggested
    caption plus 3–5 hashtags.
 
+## Arabic videos
+
+Fonts, right-to-left captions and word sync are built in. Copy
+`src/videos/touchscreen-ar/`, and read `keyframes/05-arabic.md` first.
+
 ## Taking notes from the user
 
 The user speaks like a director ("the hook talks too much", "scene 3 is
@@ -66,6 +72,7 @@ general lesson (true for every future video), add it to the right file in
 
 - `keyframes/` – the rules (hook, timing, style, review). Edit to evolve the house style.
 - `src/lib/words.ts` – word timing helpers: `placeScenes`, `beat`, `findWord`.
+- `src/lib/text.ts` – Arabic/English matching and display rules.
 - `src/lib/theme.ts` – colors and fonts. Fonts are local in `public/fonts`.
 - `src/components/` – `VoiceVideo` (assembles scenes + captions + audio),
   `Captions`, `Motion` (`Scene`, `Pop`, `CountUp`, `Background`).
