@@ -327,7 +327,11 @@ def set7():
     return pose
 
 for k in SETS:
+    random.seed(20+k)
     if k>1:POSE[k]=globals()[f'set{k}']()
+WALLS=[('#C9DCF8',NB,'#EAF1FC'),('#D6E4FA',NL,'#F2F6FD'),('#EDEDF0','#D5D6DB','#FFFFFF'),('#C9DCF8',NB,'#EAF1FC'),('#D6E4FA',NL,'#F2F6FD'),('#F1F1F2','#737373','#FFFFFF'),('#F1F1F2','#737373','#FFFFFF'),('#C9DCF8',NB,'#EAF1FC')]
+for k in range(8):
+    if k not in SETS and (k-1 in SETS or k+1 in SETS):wallset(k,*WALLS[k])
 # ---------- camera & lights
 cam=bpy.data.cameras.new('c');co=bpy.data.objects.new('cam',cam);col.objects.link(co);sc.camera=co
 cam.sensor_fit='VERTICAL';cam.angle=math.radians(29);co.rotation_euler=(math.radians(90),0,0);anim(co)
@@ -361,7 +365,7 @@ def bake(f0,f1):
         for q in (cab.data.splines[0].points if cab else []):q.keyframe_insert('co',frame=f)
 def setup(w,h,spp):
     sc.render.engine='CYCLES';c=sc.cycles;c.device='CPU';c.samples=spp;c.use_adaptive_sampling=True;c.adaptive_threshold=.05
-    c.use_denoising=True;c.denoiser='OPENIMAGEDENOISE';c.max_bounces=4;c.diffuse_bounces=2;c.glossy_bounces=2;c.transmission_bounces=0;c.caustics_reflective=False;c.caustics_refractive=False
+    c.use_denoising=True;c.denoiser='OPENIMAGEDENOISE';c.denoising_quality=os.environ.get('DQ','FAST');c.denoising_prefilter='FAST';c.max_bounces=4;c.diffuse_bounces=2;c.glossy_bounces=2;c.transmission_bounces=0;c.caustics_reflective=False;c.caustics_refractive=False
     c.use_fast_gi=False;c.sample_clamp_indirect=4
     sc.render.resolution_x=w;sc.render.resolution_y=h;sc.render.resolution_percentage=100;sc.render.use_persistent_data=True;sc.render.fps=FPS
     sc.render.use_motion_blur=os.environ.get('MB','1')=='1';sc.render.motion_blur_shutter=.5
@@ -373,4 +377,5 @@ if __name__=='__main__':
     if len(a)>4:fs=[f for f in range(fs[0],fs[1]) if f%int(a[5])==int(a[4])]
     bake(min(fs),max(fs))
     for f in fs:
+        if os.path.exists(HERE+f'/ff/{f:04d}.jpg'):continue
         T=time.time();sc.frame_set(f);sc.render.filepath=HERE+f'/ff/{f:04d}.jpg';bpy.ops.render.render(write_still=True);print('F',f,round(time.time()-T,2),flush=True)
