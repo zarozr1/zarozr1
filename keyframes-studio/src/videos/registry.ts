@@ -5,6 +5,7 @@ import { video as touchscreenAr } from "./touchscreen-ar/Video";
 import { video as dronePropellers } from "./drone-propellers/Video";
 import { video as wirelessMic } from "./wireless-mic/Video";
 import { video as djiStory } from "./dji-story/Video";
+import { videoRami, videoShami } from "./drone-3d/Video";
 
 export const videos: VideoDef[] = [
   touchscreen,
@@ -12,4 +13,6 @@ export const videos: VideoDef[] = [
   dronePropellers,
   wirelessMic,
   djiStory,
+  videoShami,
+  videoRami,
 ];

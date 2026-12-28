@@ -33,3 +33,10 @@
 - [ ] The voice's dialect matches the script
 
 - Text inside a filled box needs extra room at the bottom (about 0.24em): the dots of a final ي fall below the line and vanish on the dark background. `Badge` does this.
+
+## Voice (user's note: the first voice sounded like AI)
+
+- Use `eleven_v4` with a Levantine voice, never `eleven_multilingual_v2`. Never speed the audio up; cut words instead.
+- Write it as talk, not as text: "طيب ليش؟ شوف..." between facts, and pauses with "...".
+- One tag per change of mood (`[curious]`, `[chuckles]`, `[warmly]`), not on every line. Remove the tags from `words.json`.
+- Have the user hear a 15 second sample before a full read.
