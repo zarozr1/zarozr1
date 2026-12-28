@@ -19,7 +19,7 @@ const Lift: React.FC<SceneProps> = ({ track, sceneStart }) => (
 const Torque: React.FC<SceneProps> = ({ track, sceneStart }) => (
   <>
     <Clip3D src="drone-3d/torque.mp4" />
-    <Badge at={beat(track, "بالعكس", sceneStart)} top={1440} color={theme.highlight}>الجسم بالعكس</Badge>
+    <Badge at={beat(track, "بالعكس", sceneStart)} top={1530} color={theme.highlight}>الجسم بالعكس</Badge>
   </>
 );
 
