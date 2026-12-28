@@ -1,11 +1,11 @@
 // Arabic example. Copy this for Arabic videos; see keyframes/05-arabic.md.
 import React from "react";
 import { interpolate, useCurrentFrame } from "remotion";
-import { Label, Pop, Scene } from "../../components/Motion";
+import { Label, Pop, Scene, useSpring } from "../../components/Motion";
 import type { VideoDef } from "../../components/VoiceVideo";
 import { theme } from "../../lib/theme";
 import { beat, type SceneProps, type VoiceTrack } from "../../lib/words";
-import { Finger, Grid, Pen, Phone, useSpring } from "../touchscreen/Video";
+import { Finger, Grid, Pen, Phone } from "../touchscreen/Video";
 import words from "./words.json";
 
 const track = words as VoiceTrack;

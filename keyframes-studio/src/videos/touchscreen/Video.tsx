@@ -1,8 +1,8 @@
 // Demo video: "How touchscreens work". Copy this pattern for new videos:
 // script.txt -> words.json (npm run voice) -> scenes anchored to spoken words.
 import React from "react";
-import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { CountUp, Label, Pop, Scene } from "../../components/Motion";
+import { interpolate, useCurrentFrame } from "remotion";
+import { CountUp, Label, Pop, Scene, useSpring } from "../../components/Motion";
 import type { VideoDef } from "../../components/VoiceVideo";
 import { theme } from "../../lib/theme";
 import { beat, type SceneProps, type VoiceTrack } from "../../lib/words";
@@ -61,12 +61,6 @@ export const Pen: React.FC<{ x: number; y: number }> = ({ x, y }) => (
     <rect x={-22} y={-560} width={44} height={490} rx={8} fill="#3b5bdb" />
   </g>
 );
-
-export const useSpring = (at: number) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  return spring({ frame: frame - at, fps, config: { damping: 15, mass: 0.6 } });
-};
 
 // --- scenes ----------------------------------------------------------------
 

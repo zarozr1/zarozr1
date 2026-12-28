@@ -10,6 +10,7 @@ export type VideoDef = {
   track: VoiceTrack;
   scenes: SceneSpec<any>[];
   keywords?: string[]; // words that get the highlight box in captions
+  transitionSound?: string; // file in public/, played quietly on each scene change
 };
 
 export const VoiceVideo: React.FC<{ def: VideoDef }> = ({ def }) => {
@@ -27,6 +28,13 @@ export const VoiceVideo: React.FC<{ def: VideoDef }> = ({ def }) => {
         );
       })}
       <Captions track={def.track} keywords={def.keywords} />
+      {def.transitionSound
+        ? placed.slice(1).map((s) => (
+            <Sequence key={`sfx-${s.id}`} name={`sfx-${s.id}`} from={Math.max(0, s.from - 10)}>
+              <Audio src={staticFile(def.transitionSound!)} volume={0.1} />
+            </Sequence>
+          ))
+        : null}
       {def.track.audio ? <Audio src={staticFile(`${def.slug}/${def.track.audio}`)} /> : null}
     </AbsoluteFill>
   );

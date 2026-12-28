@@ -17,7 +17,7 @@ Scores (1-5) are our judgment, not predicted views: understood fast / raises a q
 
 | # | Scene id | Anchor word | Visual | Beat words |
 |---|----------|-------------|--------|------------|
-| 1 | hook | لو | All four props turn one way, then the body spins out | الاتجاه، يلف، البلبل |
+| 1 | hook | لو | Photo of a real drone, then all four props turn one way, then the body spins out | الاتجاه، يلف، البلبل |
 | 2 | why | ليش | Question mark over the spinning drone | |
 | 3 | lift | كل | Side view: air arrows down, drone rises | لتحت، لفوق |
 | 4 | torque | بس | One prop turns, body is pushed the opposite way | بالعكس |
@@ -26,7 +26,7 @@ Scores (1-5) are our judgment, not predicted views: understood fast / raises a q
 | 7 | forward | بدك | Side view: rear props glow, drone tilts and moves | بيسرّعوا، فبيميل |
 | 8 | turn | وبدك | One pair fast, one slow, body turns on purpose | تنتين، التوازن |
 | 9 | payoff | يعني | Hook shot returns, now controlled; rudder and tail crossed out | يخربه، دفّة، ذيل |
-| 10 | cta | تابع | Leesh.tech logo + follow button (logo file needed) | |
+| 10 | cta | تابع | Name as text + follow button (swap in the real logo when supplied) | |
 
 Diagonal props share a direction; neighbours are opposite. Keep this right in every scene.
 

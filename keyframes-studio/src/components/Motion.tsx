@@ -118,3 +118,10 @@ export const CountUp: React.FC<{
     </div>
   );
 };
+
+// 0 -> 1 spring starting on frame `at` of the scene.
+export const useSpring = (at: number) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  return spring({ frame: frame - at, fps, config: { damping: 15, mass: 0.6 } });
+};
