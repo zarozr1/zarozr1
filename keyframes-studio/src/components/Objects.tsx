@@ -114,7 +114,7 @@ export const Badge: React.FC<{ at: number; top: number; children: string; color?
   at, top, children, color = theme.accent, size = 72, left = 0, width = 1080,
 }) => (
   <Pop at={at} style={{ position: "absolute", top, left, width, display: "flex", justifyContent: "center" }}>
-    <div dir={isArabic(children) ? "rtl" : "ltr"} style={{ fontFamily: theme.font, fontWeight: 800, fontSize: size, lineHeight: 1.4, color: theme.bg, background: color, padding: "6px 44px", borderRadius: 28, whiteSpace: "nowrap" }}>
+    <div dir={isArabic(children) ? "rtl" : "ltr"} style={{ fontFamily: theme.font, fontWeight: 800, fontSize: size, lineHeight: 1.4, color: theme.bg, background: color, padding: isArabic(children) ? "0 44px 0.24em" : "6px 44px", borderRadius: 28, whiteSpace: "nowrap" }}>
       {children}
     </div>
   </Pop>

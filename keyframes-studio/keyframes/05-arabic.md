@@ -31,3 +31,5 @@
 - [ ] Letters are joined, and words read right to left on every sheet
 - [ ] Question marks and commas sit at the left end of the phrase
 - [ ] The voice's dialect matches the script
+
+- Text inside a filled box needs extra room at the bottom (about 0.24em): the dots of a final ي fall below the line and vanish on the dark background. `Badge` does this.
