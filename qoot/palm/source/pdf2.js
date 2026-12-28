@@ -1,0 +1,5 @@
+const {chromium}=require('playwright');const fs=require('fs');(async()=>{const b=await chromium.launch();const c=await b.newContext({deviceScaleFactor:3});const p=await c.newPage();
+for(const[n,w,h]of require('./jobs.json').filter(j=>j[0].endsWith('_col')&&j[0]!='pat_col')){const mm={w1_col:100,w2_col:100,w3_col:100,q1_col:130,q2_col:130,q3_col:130,qlid_col:240,qslv_col:180,qbag_col:210,k1_col:180,k2_col:180}[n];const W=mm,H=mm*h/w;await p.goto('file://'+__dirname+'/tex/'+n+'.html');await p.addStyleTag({content:`svg{width:${W}mm!important;height:${H}mm!important;display:block}`});await p.evaluate(()=>document.fonts.ready);
+const nm={w1:'single-dark',w2:'single-milk',w3:'single-pistachio',q1:'pouch-dark',q2:'pouch-milk',q3:'pouch-pistachio',qlid:'gift-box-lid',qslv:'three-piece-box',qbag:'gift-bag',k1:'carry-bag-ramadan',k2:'carry-bag-everyday'}[n.replace('_col','')];
+await p.pdf({path:`out/palm/print/${nm}.pdf`,width:W+'mm',height:H+'mm',printBackground:true,pageRanges:'1'})}
+await b.close()})()
