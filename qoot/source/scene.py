@@ -79,29 +79,30 @@ def grid(nu,nv): return [(j*(nu+1)+i,j*(nu+1)+i+1,(j+1)*(nu+1)+i+1,(j+1)*(nu+1)+
 # ---------- materials
 dark=mat('Chocolate dark','#2a130b',.27,coat=.35,sss=.05,bump=(9,.10,(1,1,1)))
 milk=mat('Chocolate milk','#6a3518',.30,coat=.3,sss=.08,bump=(9,.10,(1,1,1)))
-fruit=mat('Date skin','#5a2408',.26,coat=.5,sss=.25,bump=(16,.9,(.35,1.6,1.6)))
+fruit=mat('Date skin','#74340f',.30,coat=.35,sss=.25,bump=(22,.55,(.3,1.6,1.6)))
 pist=mat('Pistachio','#8f9c3c',.65,sss=.15); nut=mat('Almond','#c98f55',.6)
 goldp=mat('Gold paper','#dfba7c',.3,1,bump=(60,.15,(1,1,1)))
 brownp=mat('Brown paper','#2a150d',.62,bump=(90,.15,(1,1,1)))
 card=mat('Inner card','#3a1d11',.7)
-cap=mat('Calyx','#b98a4a',.7)
+cap=mat('Calyx','#8a5a2a',.75,bump=(30,.5,(1,1,1)))
 # ---------- product
-def ell(L,Wd,Hh,seed,nu=72,nv=40,wr=0.,x0=None,off=0):
-    v=[];f=[];k=[]
+def ell(L,Wd,Hh,seed,nu=128,nv=84,wr=0.,x0=None,off=0,soft=.006):
+    v=[];f=[]; hb=.035*(1 if seed%2 else -1)
     for j in range(nv+1):
         for i in range(nu):
             b=2*math.pi*i/nu; am=math.pi
             if x0 is not None:
                 e=(x0+.12*L*noise.noise(Vector((math.cos(b)*1.5+seed,math.sin(b)*1.5,seed*.7))))/(L/2); am=math.acos(-math.copysign(abs(e)**(1/.9),e))
-            a=am*j/nv; x=-math.copysign(abs(math.cos(a))**.9,math.cos(a)); r=max(0,math.sin(a))**.86*(1-.07*x); p=Vector((x*(L/2+off),r*math.cos(b)*(Wd/2+off),r*math.sin(b)*(Hh/2+off)))
-            d=noise.noise(p*3.2+Vector((seed*7,0,0)))*.018
-            if wr:
-                q=Vector((x*1.3+seed*3,math.cos(b)*3.2,math.sin(b)*3.2)); d-=wr*abs(noise.noise(q))*r*1.6+wr*.6*abs(noise.noise(q*2.3))*r
-            p+=p.normalized()*d; v.append(p)
+            a=am*j/nv; x=-math.copysign(abs(math.cos(a))**.9,math.cos(a)); r=max(0,math.sin(a))**.90*(1-.10*x)
+            p=Vector((x*(L/2+off),r*math.cos(b)*(Wd/2+off),r*math.sin(b)*(Hh/2+off)))
+            d=noise.noise(p*3.6+Vector((seed*7,0,0)))*.020
+            # long skin folds run stem to tip
+            q=Vector((x*.9+seed*3,math.cos(b)*2.6,math.sin(b)*2.6)); fold=max(0,.30-abs(noise.noise(q)))/.30; fold2=max(0,.25-abs(noise.noise(Vector((x*1.6+seed,math.cos(b)*6,math.sin(b)*6)))))/.25
+            d-=(wr*fold**2+wr*.38*fold2**2)*r + soft*(0 if wr else 1)*fold**2*r
+            n=Vector((p.x*.35,p.y,p.z)); p+=(n.normalized() if n.length>1e-6 else n)*d
+            p.y+=hb*((x*x)-.35); v.append(p)
     for j in range(nv):
-        for i in range(nu):
-            q=(j*nu+i,j*nu+(i+1)%nu,(j+1)*nu+(i+1)%nu,(j+1)*nu+i)
-            f.append(q)
+        for i in range(nu): f.append((j*nu+i,j*nu+(i+1)%nu,(j+1)*nu+(i+1)%nu,(j+1)*nu+i))
     return v,f
 def curve(name,pts,r,m,cyc=False):
     c=bpy.data.curves.new(name,'CURVE'); c.dimensions='3D'; c.bevel_depth=r; c.bevel_resolution=4; s=c.splines.new('NURBS'); s.points.add(len(pts)-1)
@@ -109,23 +110,31 @@ def curve(name,pts,r,m,cyc=False):
     s.use_endpoint_u=True; s.order_u=4; c.materials.append(m); o=bpy.data.objects.new(name,c); col.objects.link(o); return o
 def piece(kind,seed,L=.42,Wd=.215,Hh=.20):
     """origin at bottom. kinds: dark, milk, pist, half, date"""
-    os=[]
+    from mathutils.bvhtree import BVHTree
+    os=[]; bvh=[None]; Wd*=.90; Hh*=.92
     def top(x,y,o=.004):
-        X=min(.999,abs(2*x/L)); rr=math.sqrt(max(0,1-X**(2/.9)))**.86*(1-.07*2*x/L); k=min(.98,abs(2*y/Wd)/max(rr,1e-3)); return (rr*math.sqrt(1-k*k))*(Hh/2+.006)+o+.004+noise.noise(Vector((x,y,Hh/2))*3.2+Vector((seed*7,0,0)))*.018
-    if kind in('half','date','bite'):
-        v,f=ell(L,Wd,Hh,seed,wr=.022); os.append(add('Date',v,f,[fruit]))
-        c=[(L/2-.004,0,0)]+[(L/2+.012-.02*(i%2),.036*math.cos(i*math.pi/6)*(1 if i%2 else .72),.036*math.sin(i*math.pi/6)*(1 if i%2 else .72)) for i in range(12)]
-        os.append(add('Calyx',c,[(0,1+i,1+(i+1)%12) for i in range(12)],[cap],smooth=False)); s=os[-1].modifiers.new('s','SOLIDIFY'); s.thickness=.006
+        h=bvh[0].ray_cast(Vector((x,y+(.035*(1 if seed%2 else -1))*((2*x/L)**2-.35),1)),Vector((0,0,-1))); return (h[0].z if h[0] else 0)+o
+    def ty(x,y): return y+(.035*(1 if seed%2 else -1))*((2*x/L)**2-.35)
+    if kind in('half','date'):
+        v,f=ell(L,Wd,Hh,seed,wr=.018); os.append(add('Date',v,f,[fruit]))
+        # button calyx with three lobes and a stem stub
+        yy=.035*(1 if seed%2 else -1)*.65; c=[];q=[];R1,A=8,36
+        for r in range(R1+1):
+            for k in range(A):
+                an=2*math.pi*k/A; rad=.037*(r/R1)*(1+.16*math.cos(3*an)*(r/R1)); c.append((L/2+.020-.034*(r/R1)**2.2,yy+rad*math.cos(an),rad*math.sin(an)))
+        q=[(r*A+k,r*A+(k+1)%A,(r+1)*A+(k+1)%A,(r+1)*A+k) for r in range(R1) for k in range(A)]
+        os.append(add('Calyx',c,q,[cap])); z=os[-1].modifiers.new('s','SOLIDIFY'); z.thickness=.007
+        os.append(curve('Stem',[(L/2+.012,yy,0),(L/2+.03,yy,.002),(L/2+.045,yy+.004,.006),(L/2+.055,yy+.006,.01)],.009,cap)); os[-1].data.use_fill_caps=True
     if kind=='half':
-        v,f=ell(L,Wd,Hh,seed+3,x0=.02,off=.009); o=add('Shell',v,f,[dark]); m=o.modifiers.new('s','SOLIDIFY'); m.thickness=.014; m.offset=-1
+        v,f=ell(L,Wd,Hh,seed,x0=.02,off=.013,wr=.010); o=add('Shell',v,f,[dark]); m=o.modifiers.new('s','SOLIDIFY'); m.thickness=.014; m.offset=-1
         b=o.modifiers.new('b','SUBSURF'); b.levels=b.render_levels=1; os.append(o)
     if kind in('dark','milk','pist'):
-        v,f=ell(L,Wd,Hh,seed,off=.006); os.append(add('Choc',v,f,[milk if kind=='milk' else dark]))
+        v,f=ell(L,Wd,Hh,seed,off=.006,soft=.010); bvh[0]=BVHTree.FromPolygons(v,f); os.append(add('Choc',v,f,[milk if kind=='milk' else dark]))
     if kind in('dark','milk'):
         pts=[];n=R.choice((5,6))
         for i in range(n*2):
             x=-L*.40+L*.8*(i+R.uniform(-.28,.28)*(0<i<n*2-1))/(n*2-1); y=(1 if i%2 else -1)*Wd*R.uniform(.24,.37)*math.sqrt(max(.05,1-(2*x/L)**2)); 
-            for t in(.0,.5): pts.append((x+t*L*.8/(n*2-1),y*(1-2*t),top(x,y*(1-2*t),.005)))
+            for t in(.0,.5): pts.append((x+t*L*.8/(n*2-1),ty(x,y*(1-2*t)),top(x,y*(1-2*t),.004)))
         os.append(curve('Drizzle',pts,.0065,milk if kind=='dark' else dark))
     if kind=='pist':
         bm=bmesh.new()
@@ -133,7 +142,7 @@ def piece(kind,seed,L=.42,Wd=.215,Hh=.20):
             x=R.gauss(0,L*.17); y=R.gauss(0,Wd*.17)
             if (2*x/L)**2+(2*y/Wd)**2>.72: continue
             r=R.uniform(.006,.017); g=bmesh.ops.create_icosphere(bm,subdivisions=1,radius=r)
-            M=Matrix.Translation((x,y,top(x,y,.002)))@Matrix.Rotation(R.random()*6,4,Vector((R.random(),R.random(),R.random()+.1)).normalized())@Matrix.Diagonal((R.uniform(.7,1.6),R.uniform(.6,1),R.uniform(.5,1),1))
+            M=Matrix.Translation((x,ty(x,y),top(x,y,.002)))@Matrix.Rotation(R.random()*6,4,Vector((R.random(),R.random(),R.random()+.1)).normalized())@Matrix.Diagonal((R.uniform(.7,1.6),R.uniform(.6,1),R.uniform(.5,1),1))
             bmesh.ops.transform(bm,matrix=M,verts=g['verts'])
         me=bpy.data.meshes.new('crumb'); bm.to_mesh(me); bm.free(); me.materials.append(pist); o=bpy.data.objects.new('Crumbs',me); col.objects.link(o); os.append(o)
     for o in os: o.location.z+=Hh/2
@@ -227,7 +236,7 @@ def torn(art,loc,rz,metal=0):
         for i in range(nu): f.append((j*(nu+1)+i,j*(nu+1)+i+1,((j+1)%nv)*(nu+1)+i+1,((j+1)%nv)*(nu+1)+i)[::-1])
     inner=mat('Foil inside','#d9c08c',.25,1)
     o=add('Open pack',v,f,[m,inner],uv); s=o.modifiers.new('s','SOLIDIFY'); s.thickness=.005; s.offset=-1; s.material_offset=1; o.location.z=D*.55
-    p=piece('half',5,L=.62,Wd=.30,Hh=.235); p.location=(.46,0,-.0); p.rotation_euler=(0,0,math.pi)
+    p=piece('half',5,L=.62,Wd=.30,Hh=.235); p.location=(.46,0,-.0); p.rotation_euler=(0,0,0)
     return group('Opened single pack',[o,p],loc,(0,0,rz))
 def sleeve(loc,rot=0,slide=.0):
     m=printed('Sleeve print','slv',.36,1,foil=False,grain=.1); gm=mat('Sleeve gold','#c2944a',.36,1,bump=(90,.1,(1,1,1)))
@@ -246,6 +255,63 @@ def bag(loc,rot=0):
         y=s*(d/2-.02)
         os.append(curve('Handle',[(-.42,y,h-.12),(-.42,y,h+.1),(-.36,y,h+.55),(0,y+s*.03,h+.82),(.36,y,h+.55),(.42,y,h+.1),(.42,y,h-.12)],.022,rope))
     return group('Gift bag',os,loc,(0,0,rot))
+def carry(art,loc,rot=0,metal=0,seed=0,w=1.8,h=3.4,D=.34):
+    m=printed('Carry '+art,art,.30,metal,foil=(metal==0),grain=.05)
+    plain=mat('Carry film '+art,'#c2944a' if metal else '#26120b',.30,metal,spec=.35)
+    nu,ns,nv=110,24,190; v=[];uv=[];f=[];fm=[]
+    ss=lambda x:x*x*(3-2*x)
+    N=2*(nu+ns)
+    for j in range(nv+1):
+        t=j/nv; k=ss(min(1,max(0,(.86-t)/.62))); d=max(.014,D*k*(.93+.07*min(1,t/.06))); g=math.sqrt(max(0,D*D-min(d,D)**2))*.96+.03*k
+        full=k**.6*min(1,t/.05+.15)
+        def P(x,y,face):
+            q=Vector((x*1.5+seed*5,t*3.0,face*3)); 
+            dy=(.085*noise.noise(q)+.022*noise.noise(Vector((x*2.6+t*4+seed,t*5-x*2,face*7))))*full
+            ed=abs(2*x/w)**3; dy+=(.022*math.sin((t*9+abs(x)*3.2+noise.noise(q*2)*1.6)*4)*ed*noise.noise(Vector((t*4,seed,face))))*2*full
+            bul=.09*k*(1-(2*x/w)**2)*math.sin(math.pi*min(1,t/.8))
+            sway=.030*math.sin(x*2.4+seed)*max(0,t-.7)/.3
+            return (x*(1-.025*k), y+math.copysign(bul+dy,y) *1+sway, t*h+.02*max(0,t-.8)/.2*math.cos(x*3+seed))
+        for i in range(nu): x=-w/2+w*i/nu; v.append(P(x,-d,1)); uv.append((x/w+.5,t))
+        for i in range(ns): 
+            c=i/ns; y=-d+2*d*c; f_=1-abs(2*c-1); x=w/2-g*f_; y*=(1-.75*min(1,f_*8)) if c else 1; p=P(w/2,1e-6,1); v.append((x*(1-.025*k),y+.030*math.sin(x*2.4+seed)*max(0,t-.7)/.3,p[2])); uv.append((1,t))
+        for i in range(nu): x=w/2-w*i/nu; v.append(P(x,d,2)); uv.append((x/w+.5,t))
+        for i in range(ns): 
+            c=i/ns; y=d-2*d*c; f_=1-abs(2*c-1); x=-w/2+g*f_; y*=(1-.75*min(1,f_*8)) if c else 1; p=P(-w/2,1e-6,1); v.append((x*(1-.025*k),y+.030*math.sin(x*2.4+seed)*max(0,t-.7)/.3,p[2])); uv.append((0,t))
+    for j in range(nv):
+        for i in range(N):
+            # leave the die-cut handle open on front and back
+            f.append((j*N+i,j*N+(i+1)%N,(j+1)*N+(i+1)%N,(j+1)*N+i)); fm.append(0 if i<nu else 1)
+    o=add('Carry bag '+art,v,f,[m,plain],uv,fm=fm)
+    # die-cut slot
+    me=o.data; bm=bmesh.new(); bm.from_mesh(me)
+    cx,cz,rw,rr=0,h*(1-150/1700),.38,.12; pts=[]
+    for q in range(20): a=-math.pi/2+math.pi*q/19; pts.append((cx+rw-rr+rr*math.cos(a),cz+rr*math.sin(a)))
+    for q in range(20): a=math.pi/2+math.pi*q/19; pts.append((cx-rw+rr+rr*math.cos(a),cz+rr*math.sin(a)))
+    for (x1,z1),(x2,z2) in zip(pts,pts[1:]+pts[:1]):
+        dn=Vector((z2-z1,0,-(x2-x1)))
+        if dn.length<1e-6: continue
+        near=[e for e in bm.faces if abs(e.calc_center_median().x)<rw+.05 and abs(e.calc_center_median().z-cz)<rr+.06]
+        ge=set(near)|{x for q in near for x in q.edges}|{x for q in near for x in q.verts}
+        bmesh.ops.bisect_plane(bm,geom=list(ge),plane_co=(x1,0,z1),plane_no=dn.normalized(),dist=1e-5)
+    def inside(c):
+        x=max(0,abs(c.x)-(rw-rr)); return math.hypot(x,c.z-cz)<rr*.999
+    bmesh.ops.delete(bm,geom=[q for q in bm.faces if inside(q.calc_center_median())],context='FACES')
+    bm.to_mesh(me); bm.free()
+    for p in me.polygons: p.use_smooth=True
+    so=o.modifiers.new('s','SOLIDIFY'); so.thickness=.004
+    # heat-seal fin and floor
+    return group('Carry bag',[o,box('Bag floor',w*.95,2*D*.9,.01,plain,(0,0,.004),.002)],loc,(0,0,rot))
+def slab(sx,sy,sz,loc,c,r=.5):
+    r=min(r,sx/2-.01,sy/2-.01); vs=[]
+    for q,(cx,cy) in enumerate(((sx/2-r,sy/2-r),(-sx/2+r,sy/2-r),(-sx/2+r,-sy/2+r),(sx/2-r,-sy/2+r))):
+        for i in range(25): a=q*math.pi/2+i*math.pi/48; vs.append((cx+r*math.cos(a),cy+r*math.sin(a),0))
+    bm=bmesh.new(); fc=bm.faces.new([bm.verts.new(p) for p in vs]); e=bmesh.ops.extrude_face_region(bm,geom=[fc]); bmesh.ops.translate(bm,vec=(0,0,sz),verts=[x for x in e['geom'] if isinstance(x,bmesh.types.BMVert)])
+    bmesh.ops.recalc_face_normals(bm,faces=bm.faces)
+    ed=[x for x in bm.edges if x.verts[0].co.z>sz-1e-4 and x.verts[1].co.z>sz-1e-4]
+    bmesh.ops.bevel(bm,geom=ed,offset=.03,segments=4,affect='EDGES',profile=.5)
+    me=bpy.data.meshes.new('Slab'); bm.to_mesh(me); bm.free(); me.materials.append(mat('Slab',c,.6,spec=.3))
+    for p in me.polygons: p.use_smooth=True
+    o=bpy.data.objects.new('Slab',me); o.location=loc; col.objects.link(o); o.modifiers.new('w','WEIGHTED_NORMAL'); return o
 # ---------- stage
 def stage(c='#b5916a',back=4.2,curveR=1.8):
     pts=[(-9.,0)]+[(back,0)]+[(back+curveR*math.sin(a),curveR-curveR*math.cos(a)) for a in np.linspace(.08,math.pi/2,24)]+[(back+curveR,14)]

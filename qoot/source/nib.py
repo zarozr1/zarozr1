@@ -38,7 +38,7 @@ def path(g):
     gs=[g] if g.geom_type=='Polygon' else list(g.geoms); o=''
     for p in gs:
         for r in [p.exterior,*p.interiors]:
-            o+='M'+'L'.join(f'{x:.1f},{y:.1f}' for x,y in r.simplify(.12).coords[:-1])+'Z'
+            o+='M'+'L'.join(f'{x:.2f},{y:.2f}' for x,y in r.simplify(.015).coords[:-1])+'Z'
     return o
 def build(n,o={}):
     q=ring(846,312,64,66); 
@@ -86,3 +86,51 @@ _f=final
 def final():
     L,T,_=_f()
     return L,T,[date(782,158,-32,122,60),date(886,158,-32,122,60),date(182,274,-32,142,70),date(300,274,-32,142,70)]
+def date(x,y,a,L,W,v=2):
+    """oblong date: long skin wrinkles, small scalloped calyx and stem"""
+    L=L*1.0; W=W*.90
+    t=np.linspace(0,2*np.pi,240); c,s=np.cos(t),np.sin(t)
+    X=L*.46*np.sign(c)*np.abs(c)**.80-L*.03; Y=W/2*np.sign(s)*np.abs(s)**.92*(1-.10*c)
+    Y=Y+W*.07*(X/(L/2))**2            # faint natural bend
+    b=Polygon(np.c_[X,Y]).buffer(0)
+    ex=L*.43
+    cy=W*.06
+    # calyx: 3-lobed cap hugging the stem end
+    lob=[]
+    n=40
+    for i in range(n+1):
+        q=-1+2*i/n; r=L*.150+L*.030*abs(math.cos(q*1.5*math.pi)); lob.append((ex-r*math.cos(q*1.18)*1.0,cy+W*.36*math.sin(q*1.25)/math.sin(1.25)))
+    cap=Polygon(lob+[(ex+L*.012,cy+W*.17),(ex+L*.012,cy-W*.17)]).buffer(0).buffer(L*.012)
+    stem=Polygon([(ex-L*.01,cy-W*.085),(ex+L*.075,cy-W*.115),(ex+L*.075,cy+W*.075),(ex-L*.01,cy+W*.085)]).buffer(L*.008)
+    cap=unary_union([cap,stem])
+    b=b.difference(cap.buffer(W*.075))
+    def wr(p,w):
+        k=bez(p); d=[Point(*q).buffer(W*w*math.sin(math.pi*(i+2)/(len(k)+3))+.5) for i,q in enumerate(k)]
+        return unary_union([unary_union([d[i],d[i+1]]).convex_hull for i in range(len(d)-1)])
+    b=b.difference(wr([(-L*.38,-W*.08),((-L*.24,-W*.29),(L*.02,-W*.25),(L*.20,-W*.23))],.05))
+    b=b.difference(wr([(-L*.30,W*.10),((-L*.14,-W*.02),(L*.02,W*.06),(L*.17,W*.03))],.05))
+    b=b.difference(wr([(-L*.12,W*.29),((-L*.02,W*.22),(L*.08,W*.27),(L*.20,W*.25))],.04))
+    return affinity.translate(affinity.rotate(unary_union([b,cap]),a,origin=(0,0)),x,y)
+def final():
+    L,T,_=_f()
+    return L,T,[date(776,158,-32,132,70),date(884,158,-32,132,70),date(176,276,-32,152,80),date(298,276,-32,152,80)]
+def date(x,y,a,L,W):
+    """plump oblong date: small button calyx, three broken skin wrinkles"""
+    t=np.linspace(0,2*np.pi,240); c,s=np.cos(t),np.sin(t)
+    X=L*.47*np.sign(c)*np.abs(c)**.90-L*.03; Y=W*.45*np.sign(s)*np.abs(s)**.94*(1-.05*c)+W*.06*(X/(L/2))**2-W*.02
+    b=Polygon(np.c_[X,Y]).buffer(0)
+    ex=L*.415; cy=W*.045
+    dome=affinity.translate(affinity.scale(Point(0,0).buffer(1,48),L*.085,W*.235),ex,cy)
+    tip=affinity.translate(affinity.scale(Point(0,0).buffer(1,24),L*.05,W*.075),ex+L*.075,cy)
+    cap=unary_union([dome,tip]).buffer(2).buffer(-2)
+    b=b.difference(cap.buffer(W*.062))
+    def wr(p,w):
+        k=bez(p); d=[Point(*q).buffer(W*w*math.sin(math.pi*(i+2)/(len(k)+3))**.8+.5) for i,q in enumerate(k)]
+        return unary_union([unary_union([d[i],d[i+1]]).convex_hull for i in range(len(d)-1)])
+    b=b.difference(wr([(-L*.33,-W*.10),((-L*.22,-W*.25),(-L*.02,-W*.28),(L*.17,-W*.20))],.045))
+    b=b.difference(wr([(-L*.16,W*.06),((-L*.04,-W*.02),(L*.10,W*.0),(L*.22,W*.05))],.042))
+    b=b.difference(wr([(-L*.30,W*.17),((-L*.20,W*.22),(-L*.08,W*.24),(L*.06,W*.23))],.038))
+    return affinity.translate(affinity.rotate(unary_union([b,cap]),a,origin=(0,0)),x,y)
+def final():
+    L,T,_=_f()
+    return L,T,[date(774,152,-32,132,72),date(884,152,-32,132,72),date(174,272,-32,150,82),date(298,272,-32,150,82)]
