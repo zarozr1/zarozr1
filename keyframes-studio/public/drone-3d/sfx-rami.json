@@ -1,0 +1,74 @@
+[
+ {
+  "sound": "knock-low",
+  "at": 5.366666666666666,
+  "frame": 322,
+  "why": "body is thrown"
+ },
+ {
+  "sound": "whoosh-a",
+  "at": 6.233333333333333,
+  "frame": 374,
+  "why": "half turn of the body"
+ },
+ {
+  "sound": "whoosh-b",
+  "at": 6.6,
+  "frame": 396,
+  "why": "half turn of the body"
+ },
+ {
+  "sound": "whoosh-c",
+  "at": 6.983333333333333,
+  "frame": 419,
+  "why": "half turn of the body"
+ },
+ {
+  "sound": "knock-wood",
+  "at": 7.283333333333333,
+  "frame": 437,
+  "why": "cut to the close-up, motors drop"
+ },
+ {
+  "sound": "swish",
+  "at": 9.4,
+  "frame": 564,
+  "why": "cut"
+ },
+ {
+  "sound": "whoosh-round",
+  "at": 10.416666666666666,
+  "frame": 625,
+  "why": "air starts to fall"
+ },
+ {
+  "sound": "whoosh-round",
+  "at": 12.216666666666667,
+  "frame": 733,
+  "why": "drone climbs"
+ },
+ {
+  "sound": "pop-a",
+  "at": 12.6,
+  "frame": 756,
+  "why": "label"
+ },
+ {
+  "sound": "whoosh-c",
+  "at": 13.433333333333334,
+  "frame": 806,
+  "why": "cut"
+ },
+ {
+  "sound": "whoosh-round",
+  "at": 15.383333333333333,
+  "frame": 923,
+  "why": "body turns the other way"
+ },
+ {
+  "sound": "pop-b",
+  "at": 16.366666666666667,
+  "frame": 982,
+  "why": "label"
+ }
+]

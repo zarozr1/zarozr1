@@ -27,7 +27,7 @@ const make = (id: string, track: VoiceTrack): VideoDef => ({
   id,
   slug: "drone-3d",
   track,
-  transitionSound: "sfx/whoosh.mp3",
+  effects: `sfx-${id.replace("drone-3d-", "")}.wav`,
   keywords: ["الأربعة", "البلبل", "لفوق", "بالعكس"],
   scenes: [
     { id: "hook", anchor: "لو", component: Hook },

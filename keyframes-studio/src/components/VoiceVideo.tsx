@@ -10,6 +10,7 @@ export type VideoDef = {
   track: VoiceTrack;
   scenes: SceneSpec<any>[];
   keywords?: string[]; // words that get the highlight box in captions
+  effects?: string; // sound design made with sound/mix.py, in public/<slug>/
   transitionSound?: string; // file in public/, played quietly on each scene change
 };
 
@@ -35,6 +36,7 @@ export const VoiceVideo: React.FC<{ def: VideoDef }> = ({ def }) => {
             </Sequence>
           ))
         : null}
+      {def.effects ? <Audio src={staticFile(`${def.slug}/${def.effects}`)} /> : null}
       {def.track.audio ? <Audio src={staticFile(`${def.slug}/${def.track.audio}`)} /> : null}
     </AbsoluteFill>
   );

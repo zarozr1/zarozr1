@@ -1,0 +1,11 @@
+{
+ "whoosh-a": 0.025,
+ "whoosh-b": 0.045,
+ "whoosh-c": 0.055,
+ "whoosh-round": 1.205,
+ "swish": 0.04,
+ "knock-low": 0.006,
+ "knock-wood": 0.001,
+ "pop-a": 0.001,
+ "pop-b": 0.001
+}

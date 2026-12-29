@@ -47,6 +47,7 @@ in order. The pipeline below is what they follow; do it directly for small edits
    - captions are automatic; list the words to box-highlight in `keywords`.
    Follow `keyframes/02-timing.md` and `keyframes/03-visual-style.md`.
    Run `npm run typecheck` until clean.
+   Then design the sound: follow `keyframes/06-sound.md`.
 7. **Review** – `npm run review <slug>`. Read `out/<slug>/review/hook.jpg`,
    every `sheet-NN.jpg` and `freezes.txt` with the Read tool, and check
    them against `keyframes/04-review.md`. Fix, re-render, re-review. Do at least
@@ -70,7 +71,7 @@ general lesson (true for every future video), add it to the right file in
 
 ## Project map
 
-- `keyframes/` – the rules (hook, timing, style, review). Edit to evolve the house style.
+- `keyframes/` – the rules (hook, timing, style, review, Arabic, sound). Edit to evolve the house style.
 - `src/lib/words.ts` – word timing helpers: `placeScenes`, `beat`, `findWord`.
 - `src/lib/text.ts` – Arabic/English matching and display rules.
 - `src/lib/theme.ts` – colors and fonts. Fonts are local in `public/fonts`.
@@ -79,6 +80,7 @@ general lesson (true for every future video), add it to the right file in
 - `src/videos/<slug>/` – one folder per video; `registry.ts` lists them all.
 - `public/<slug>/voice.mp3` – narration. Put images/clips for a video in `public/<slug>/`
   and load with `staticFile("<slug>/file.png")`.
+- `sound/` – `mix.py` (real sounds on the frame), `check.py` (sync, loudness), one file per reel. Needs Python with numpy.
 - `scripts/` – `voice.mjs`, `new-video.mjs`, `render.sh`, `review.sh`.
 
 ## Commands
