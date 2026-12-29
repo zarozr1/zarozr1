@@ -252,6 +252,8 @@ def hook(st):
         b.r.location.z = 0.06 + drop(t, T["brick"], 5)
         sq = 0.12 * math.exp(-9 * max(0, t - T["brick"])) if t >= T["brick"] else 0
         b.r.scale = (1 + sq, 1 + sq, 1 - sq)
+        if t < T["brick"] - 0.32:  # still waiting above the frame
+            hide(b.r, True)
         w = ease(t, T["gamer"] - 0.35, T["gamer"] + 0.2)
         shake = 0.09 * math.exp(-7 * (t - T["brick"])) * math.sin((t - T["brick"]) * 60) if t >= T["brick"] else 0
         hide(l.r, t < 2.4)  # its corner would peek into the first frames

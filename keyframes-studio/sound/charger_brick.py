@@ -35,8 +35,8 @@ def design(m, track):
 
     m.hit("whoosh-round", .35, -20, .9, why="camera pulls back")
     m.hit("whoosh-a", said("ولابتوب") - .1, -14, .85, .5, "whip to the gaming laptop")
-    m.hit("knock-low", said("طوبة") + .1, -6, .75, why="the brick lands")
-    m.hit("knock-wood", said("طوبة") + .1, -12, .7, why="the brick lands")
+    m.hit("knock-low", said("طوبة") + .1, -10, .75, why="the brick lands")
+    m.hit("knock-wood", said("طوبة") + .1, -16, .7, why="the brick lands")
     m.hit("pop-b", said("نفتحها"), -13, .8, why="the lid lets go")
     m.hit("whoosh-c", said("نفتحها") + .35, -14, .9, .3, "the lid flies off")
     m.hit("swish", board, -17, .9, why="cut")

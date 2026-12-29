@@ -18,5 +18,5 @@ while read -r s n; do i=0; while [ $i -lt "$n" ]; do j=$((i + 47)); [ $j -ge "$n
 mkdir -p "public/$video"
 while read -r s n; do
   [ "$(ls "$out/$s" | wc -l)" -eq "$n" ] || { echo "$s: frames missing"; exit 1; }
-  ffmpeg -nostdin -v error -y -framerate 30 -i "$out/$s/%04d.png" -vf "scale=1080:1920:flags=lanczos" -c:v libx264 -crf 15 -preset slow -pix_fmt yuv420p "public/$video/$s.mp4"
+  ffmpeg -nostdin -v error -y -framerate 30 -i "$out/$s/%04d.png" -vf "scale=1080:1920:flags=lanczos,hqdn3d=2:2:2:2" -c:v libx264 -crf 20 -preset slow -pix_fmt yuv420p "public/$video/$s.mp4"
 done < "$out.shots"
