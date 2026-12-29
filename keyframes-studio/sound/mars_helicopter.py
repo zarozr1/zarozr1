@@ -1,5 +1,5 @@
 """Mars helicopter reel. The hum in the middle is the real recording from Mars
-(NASA/JPL-Caltech/LANL/CNES/CNRS/ISAE-SUPAERO), three times higher in pitch so a
+(NASA/JPL-Caltech/LANL/CNES/CNRS/ISAE-SUPAERO), four and a half times higher in pitch so a
 phone speaker can play it. It also runs quietly under the other Mars shots."""
 import numpy as np
 
@@ -34,7 +34,7 @@ def design(m, track):
     inside = (n >= 0) & (n < len(hum))
     take = np.zeros(len(t))
     take[inside] = hum[n[inside]]
-    m.bed(take * db(-19) * ramp(t, hear + .5, hear + 2.6) * (1 - ramp(t, five - .25, five + .1)))
+    m.bed(take * (db(-27) * ramp(t, hear + .3, hear + .8) + db(-13.5) * ramp(t, hear + 2.4, hear + 3)) * (1 - ramp(t, five - .25, five + .1)))
     real(five + .1, said("طارت"), -31)
     real(said("طارت"), said("بآخر"), -28)
     real(said("فتحت"), t[-1], -31, .6)
@@ -47,7 +47,7 @@ def design(m, track):
     m.hit("whoosh-round", 1.1, -17, .9, why="it lifts off")
     m.hit("pop-a", said("حقيقية"), -15, why="label")
     m.hit("whoosh-b", said("اسمها"), -16, .8, -.4, "cut")
-    m.hit("knock-low", said("أقل"), -13, why="weight lands")
+    m.hit("knock-low", said("كيلوين") + .5, -17, why="weight lands")
     m.hit("swish", said("طيب"), -17, .85, .4, "cut")
     m.hit("pop-b", said("الهوا"), -17, why="100 dots of air")
     m.hit("whoosh-round", said("واحد") + .35, -14, 1.2, why="the air goes")

@@ -5,12 +5,12 @@ Every picture is NASA footage; graphics only explain a number.
 
 | Scene | Picture | Source |
 |---|---|---|
-| takeoff, five | first flight, 19 Apr 2021, slowed to 0.72x for takeoff | Ingenuity media reel |
+| takeoff, five | first flight, 19 Apr 2021, slowed to 0.56x for takeoff | Ingenuity media reel |
 | name | close-up, 2023 | PIA25881 |
 | air | Valinor Hills panorama, 100 dots to 1 | PIA26237 |
 | blades | blade wiggle test | Ingenuity media reel |
 | rotors, rpm | chamber flight on Earth, 2018 (labelled) | Mars 2020 media reel |
-| hear | flight 4 with the real sound, pitch x3 (labelled) | SuperCam / Mastcam-Z |
+| hear | flight 4 with the real sound, pitch x4.5 (labelled) | SuperCam / Mastcam-Z |
 | seventy-two, years | shadow and aerial views from its own cameras | Ingenuity media reel |
 | broken | shadow of the damaged blade, 2024 | PIA26243 |
 | small | prototype, Dec 2014 | testing reel |

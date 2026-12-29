@@ -65,7 +65,7 @@ const Takeoff: React.FC<SceneProps> = ({ track, sceneStart }) => (
 );
 
 const Name: React.FC<SceneProps> = ({ track, sceneStart }) => (
-  <Frame where="إنجنيويتي على المريخ، 2023" credit="NASA/JPL-Caltech/ASU/MSSS" picture={<Pan src="close" w={2274} ht={1360} from={{ x: 0.2, y: 0.5, h: 1 }} to={{ x: 0.48, y: 0.5, h: 0.92 }} />}>
+  <Frame where="إنجنيويتي على المريخ، 2023" credit="NASA/JPL-Caltech/ASU/MSSS" picture={<Pan src="close" w={2274} ht={1360} from={{ x: 0.36, y: 0.5, h: 1 }} to={{ x: 0.48, y: 0.5, h: 0.92 }} />}>
     <Badge at={beat(track, "أقل", sceneStart)} top={1300} size={96}>1.8 كيلو</Badge>
   </Frame>
 );
