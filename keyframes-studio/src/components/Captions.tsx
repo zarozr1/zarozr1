@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { endsPhrase, forDisplay, isArabic, normalizeWord } from "../lib/text";
-import { theme } from "../lib/theme";
+import { INK, YELLOW, theme } from "../lib/theme";
 import { toFrame, type VoiceTrack, type Word } from "../lib/words";
 
 type Phrase = { words: (Word & { i: number })[]; start: number; end: number };
@@ -24,6 +24,11 @@ function toPhrases(words: Word[], maxWords: number): Phrase[] {
   return phrases;
 }
 
+// A round ink outline made of shadows: a text stroke grows spikes on Arabic letters.
+const OUTLINE = [11, 6]
+  .flatMap((r) => Array.from({ length: 24 }, (_, i) => `${(r * Math.cos((i * Math.PI) / 12)).toFixed(1)}px ${(r * Math.sin((i * Math.PI) / 12)).toFixed(1)}px 0 ${INK}`))
+  .join(", ");
+
 // Words to box-highlight (product names, numbers, the key noun of a line).
 const isKeyword = (w: string, keywords: Set<string>) =>
   /\p{N}/u.test(w) || keywords.has(normalizeWord(w));
@@ -33,7 +38,8 @@ export const Captions: React.FC<{
   keywords?: string[];
   maxWords?: number;
   top?: number;
-}> = ({ track, keywords = [], maxWords = 3, top = 260 }) => {
+  comic?: boolean; // white with a thick black outline, key words yellow
+}> = ({ track, keywords = [], maxWords = 3, top = 260, comic = false }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const phrases = useMemo(() => toPhrases(track.words, maxWords), [track, maxWords]);
@@ -53,8 +59,8 @@ export const Captions: React.FC<{
       style={{
         position: "absolute",
         top,
-        left: 80,
-        right: 80,
+        left: comic ? 40 : 80,
+        right: comic ? 40 : 80,
         textAlign: "center",
         fontFamily: theme.font,
         fontSize: arabic ? 84 : 92,
@@ -70,6 +76,27 @@ export const Captions: React.FC<{
           spoken && (phrase.words.find((x) => x.i === w.i + 1)?.start ?? Infinity) > t;
         const pop = spring({ frame: frame - startF, fps, config: { damping: 14, mass: 0.5 } });
         const key = isKeyword(w.word, keys);
+        if (comic) {
+          // Only spoken words show, each popping in; the rest keep their place.
+          return (
+            <span
+              key={w.i}
+              style={{
+                display: "inline-block",
+                margin: "0 11px",
+                fontWeight: 800,
+                fontSize: 92,
+                lineHeight: 1.35,
+                color: key ? YELLOW : "#fff",
+                textShadow: OUTLINE,
+                opacity: spoken ? 1 : 0,
+                transform: `scale(${interpolate(pop, [0, 1], [0.7, 1])}) rotate(${key ? -2 : 0}deg)`,
+              }}
+            >
+              {forDisplay(w.word)}
+            </span>
+          );
+        }
         return (
           <span
             key={w.i}

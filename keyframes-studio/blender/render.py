@@ -85,11 +85,14 @@ if __name__ == "__main__":
     p.add_argument("--scale", type=float, default=2 / 3), p.add_argument("--samples", type=int, default=10)
     p.add_argument("--threads", type=int, default=0)
     a = p.parse_args()
-    start, end, setup = importlib.import_module(a.video.replace("-", "_")).SHOTS[a.shot]
-    studio = Studio(a.scale, a.samples)
+    video = importlib.import_module(a.video.replace("-", "_"))
+    start, end, setup = video.SHOTS[a.shot]
+    studio = getattr(video, "STUDIO", Studio)(a.scale, a.samples)
     if a.threads:
         studio.scene.render.threads_mode, studio.scene.render.threads = "FIXED", a.threads
     pose = setup(studio)
+    if hasattr(studio, "ready"):
+        studio.ready()
     lo, hi = (int(x) for x in a.frames.split("-")) if a.frames else (0, math.ceil((end - start) * FPS) - 1)
     os.makedirs(a.out, exist_ok=True)
     for f in range(lo, hi + 1, a.step):

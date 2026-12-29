@@ -47,6 +47,7 @@ in order. The pipeline below is what they follow; do it directly for small edits
    - captions are automatic; list the words to box-highlight in `keywords`.
    Follow `keyframes/02-timing.md` and `keyframes/03-visual-style.md`.
    Run `npm run typecheck` until clean.
+   For the comic 3D look (Blender) follow `keyframes/07-comic-3d.md`.
    Then design the sound: follow `keyframes/06-sound.md`.
 7. **Review** – `npm run review <slug>`. Read `out/<slug>/review/hook.jpg`,
    every `sheet-NN.jpg` and `freezes.txt` with the Read tool, and check

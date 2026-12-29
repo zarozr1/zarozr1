@@ -33,3 +33,7 @@ export const theme = {
   width: 1080,
   height: 1920,
 };
+
+// The comic 3D style (keyframes/07-comic-3d.md).
+export const YELLOW = "#ffd21f";
+export const INK = "#17131c";

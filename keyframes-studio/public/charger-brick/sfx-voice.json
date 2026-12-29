@@ -1,0 +1,248 @@
+[
+ {
+  "sound": "whoosh-round",
+  "at": 0.35,
+  "frame": 21,
+  "why": "camera pulls back"
+ },
+ {
+  "sound": "whoosh-a",
+  "at": 2.9,
+  "frame": 174,
+  "why": "whip to the gaming laptop"
+ },
+ {
+  "sound": "knock-low",
+  "at": 4.216666666666667,
+  "frame": 253,
+  "why": "the brick lands"
+ },
+ {
+  "sound": "knock-wood",
+  "at": 4.216666666666667,
+  "frame": 253,
+  "why": "the brick lands"
+ },
+ {
+  "sound": "pop-b",
+  "at": 5.083333333333333,
+  "frame": 305,
+  "why": "the lid lets go"
+ },
+ {
+  "sound": "whoosh-c",
+  "at": 5.433333333333334,
+  "frame": 326,
+  "why": "the lid flies off"
+ },
+ {
+  "sound": "swish",
+  "at": 6.233333333333333,
+  "frame": 374,
+  "why": "cut"
+ },
+ {
+  "sound": "pop-a",
+  "at": 8.833333333333334,
+  "frame": 530,
+  "why": "a part wakes up"
+ },
+ {
+  "sound": "pop-a",
+  "at": 8.983333333333333,
+  "frame": 539,
+  "why": "a part wakes up"
+ },
+ {
+  "sound": "pop-a",
+  "at": 9.133333333333333,
+  "frame": 548,
+  "why": "a part wakes up"
+ },
+ {
+  "sound": "pop-a",
+  "at": 9.283333333333333,
+  "frame": 557,
+  "why": "a part wakes up"
+ },
+ {
+  "sound": "pop-a",
+  "at": 9.433333333333334,
+  "frame": 566,
+  "why": "a part wakes up"
+ },
+ {
+  "sound": "pop-a",
+  "at": 9.583333333333334,
+  "frame": 575,
+  "why": "a part wakes up"
+ },
+ {
+  "sound": "knock-wood",
+  "at": 10.616666666666667,
+  "frame": 637,
+  "why": "transformer"
+ },
+ {
+  "sound": "pop-b",
+  "at": 11.416666666666666,
+  "frame": 685,
+  "why": "capacitors"
+ },
+ {
+  "sound": "swish",
+  "at": 12.433333333333334,
+  "frame": 746,
+  "why": "cut"
+ },
+ {
+  "sound": "pop-a",
+  "at": 14.966666666666667,
+  "frame": 898,
+  "why": "140 W"
+ },
+ {
+  "sound": "whoosh-b",
+  "at": 16.333333333333332,
+  "frame": 980,
+  "why": "camera makes room"
+ },
+ {
+  "sound": "knock-low",
+  "at": 16.533333333333335,
+  "frame": 992,
+  "why": "the brick lands"
+ },
+ {
+  "sound": "pop-a",
+  "at": 17.233333333333334,
+  "frame": 1034,
+  "why": "380 W"
+ },
+ {
+  "sound": "swish",
+  "at": 18.8,
+  "frame": 1128,
+  "why": "cut"
+ },
+ {
+  "sound": "knock-wood",
+  "at": 19.316666666666666,
+  "frame": 1159,
+  "why": "the parts grow"
+ },
+ {
+  "sound": "whoosh-round",
+  "at": 20.216666666666665,
+  "frame": 1213,
+  "why": "heat"
+ },
+ {
+  "sound": "swish",
+  "at": 22.9,
+  "frame": 1374,
+  "why": "cut"
+ },
+ {
+  "sound": "pop-b",
+  "at": 23.1,
+  "frame": 1386,
+  "why": "battery bar"
+ },
+ {
+  "sound": "pop-b",
+  "at": 23.25,
+  "frame": 1395,
+  "why": "battery bar"
+ },
+ {
+  "sound": "pop-b",
+  "at": 23.416666666666668,
+  "frame": 1405,
+  "why": "battery bar"
+ },
+ {
+  "sound": "pop-b",
+  "at": 23.566666666666666,
+  "frame": 1414,
+  "why": "battery bar"
+ },
+ {
+  "sound": "whoosh-round",
+  "at": 25.083333333333332,
+  "frame": 1505,
+  "why": "pull back to the brick"
+ },
+ {
+  "sound": "whoosh-c",
+  "at": 28.383333333333333,
+  "frame": 1703,
+  "why": "the laptop lights up"
+ },
+ {
+  "sound": "whoosh-a",
+  "at": 30.083333333333332,
+  "frame": 1805,
+  "why": "cut, inside the laptop"
+ },
+ {
+  "sound": "pop-a",
+  "at": 31.833333333333332,
+  "frame": 1910,
+  "why": "175 W"
+ },
+ {
+  "sound": "knock-wood",
+  "at": 34.083333333333336,
+  "frame": 2045,
+  "why": "the small charger lands"
+ },
+ {
+  "sound": "pop-b",
+  "at": 35.88333333333333,
+  "frame": 2153,
+  "why": "plug out"
+ },
+ {
+  "sound": "whoosh-b",
+  "at": 36.083333333333336,
+  "frame": 2165,
+  "why": "the cable falls away"
+ },
+ {
+  "sound": "knock-low",
+  "at": 39.11666666666667,
+  "frame": 2347,
+  "why": "a frame is lost"
+ },
+ {
+  "sound": "knock-low",
+  "at": 39.53333333333333,
+  "frame": 2372,
+  "why": "a frame is lost"
+ },
+ {
+  "sound": "swish",
+  "at": 40.31666666666667,
+  "frame": 2419,
+  "why": "cut"
+ },
+ {
+  "sound": "knock-wood",
+  "at": 42.6,
+  "frame": 2556,
+  "why": "the lid shuts"
+ },
+ {
+  "sound": "whoosh-round",
+  "at": 43.8,
+  "frame": 2628,
+  "why": "camera makes room"
+ },
+ {
+  "sound": "pop-a",
+  "at": 44.6,
+  "frame": 2676,
+  "why": "comments sticker"
+ }
+]
