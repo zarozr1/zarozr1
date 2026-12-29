@@ -101,3 +101,4 @@ and make a new artifact. Say what could not be opened. Never promise views.
 | 2026-12-25 | Chosen by Claude at the person's request: 2, 6, 7. The 30 dinar raise (`salary-30`), the fake wedding card (`wedding-apk`), ChatGPT's Egyptian voices (`chatgpt-voice`). Follow up when the Senate votes on the budget |
 | 2026-12-25 | Apple series, asked for by the person, 6 parts: `apple-1-start`, `apple-2-weird`, `apple-3-ipod`, `apple-4-iphones`, `apple-5-inside` done, one a day 28 December to 1 January. `apple-6-family` waits for ElevenLabs credits (voice only), planned 2 January. See its README |
 | 2026-12-26 | Apple series part 6 finished (`apple-6-family`), 2 January 19:00. The series is complete |
+| 2026-12-28 | Chosen: 5, 6, 7 (made 29 December). Fake AI apps that steal Facebook accounts (`fake-ai-apps`), WhatsApp Scam Alert (`wa-scam-alert`), AI tools that ended in 2026 (`ai-gone-2026`) |

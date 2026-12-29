@@ -1,0 +1,88 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//reels//posting//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:reel-20261229T180000Z@reels
+DTSTAMP:20261229T051555Z
+DTSTART:20261229T180000Z
+DTEND:20261229T181500Z
+SUMMARY:انشر ريل: تطبيق AI بيسرق فيسبوكك
+DESCRIPTION:نزّلت تطبيق ذكاء اصطناعي؟ ممكن يس
+ رق فيسبوكك! 😳\n🕵️ باحث كشف 5 تطبيقات مز
+ يفة عاملة حالها من Meta، على متجر أبل نفسه
+ . أبل حذفتهم.\n✅ قبل ما تنزّل: شوف المطوّ
+ ر، لازم يكون Meta Platforms\, Inc.\n🔑 نزّلت واحد 
+ منهم؟ احذفه، سجّل خروج من الأجهزة الغري
+ بة، وغيّر كلمة السر\nابعته لكل حدا عنده 
+ صفحة. Follow for more 💜\n#فيسبوك #احتيال_الكترو
+ ني #ذكاء_اصطناعي #آيفون #الأردن
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:انشر ريل: تطبيق AI بيسرق فيسبوكك
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:انشر ريل: تطبيق AI بيسرق فيسبوكك
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:reel-20261230T110000Z@reels
+DTSTAMP:20261229T051555Z
+DTSTART:20261230T110000Z
+DTEND:20261230T111500Z
+SUMMARY:انشر ريل: واتساب بيحذّرك من الاحتيا
+ ل
+DESCRIPTION:رقم غريب بعتلك: ربحت جايزة! 🎁 وات
+ ساب صار يحذّرك.\n🛡️ الميزة اسمها Scam Alert:
+  بتوقّف المحادثة المشبوهة وبتنبّهك\n⚙️
+  الإعدادات، الحساب، Scam Alert\n🌍 مش طالعة ع
+ ندك؟ بلّشت بالدول اللي بتحكي إنجليزي، و
+ الخطة لغات أكثر بـ2027\nلهلأ: احظر الرقم و
+ بلّغ عنه. ابعته لأهلك. Follow for more 💜\n#واتس
+ اب #احتيال_الكتروني #توعية #تكنولوجيا #ا
+ لأردن
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:انشر ريل: واتساب بيحذّرك من الاحت
+ يال
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:انشر ريل: واتساب بيحذّرك من الاحت
+ يال
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:reel-20261230T180000Z@reels
+DTSTAMP:20261229T051555Z
+DTSTART:20261230T180000Z
+DTEND:20261230T181500Z
+SUMMARY:انشر ريل: أدوات راحت بـ2026
+DESCRIPTION:3 أدوات ذكاء اصطناعي راحوا بـ2026 🪦
+ \n🎬 Sora: التطبيق سكّر بنيسان\n🖼️ DALL-E: نم
+ اذجه وقفت بأيار، ومكانه GPT Image\n💔 GPT-4o: ان
+ شال من ChatGPT بشباط\nالدرس: لا تحط كل شغلك ب
+ أداة وحدة، وخلّي نسخة عندك.\nمين فيهم اش
+ تقتله؟ 👇 Follow for more 💜\n#ذكاء_اصطناعي #ChatGP
+ T #Sora #حصاد_2026 #تكنولوجيا
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:انشر ريل: أدوات راحت بـ2026
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:انشر ريل: أدوات راحت بـ2026
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+END:VCALENDAR
