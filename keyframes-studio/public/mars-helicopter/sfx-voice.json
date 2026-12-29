@@ -1,0 +1,164 @@
+[
+ {
+  "sound": "whoosh-round",
+  "at": 1.9,
+  "frame": 114,
+  "why": "it lifts off"
+ },
+ {
+  "sound": "pop-a",
+  "at": 2.4,
+  "frame": 144,
+  "why": "label"
+ },
+ {
+  "sound": "whoosh-b",
+  "at": 5.033333333333333,
+  "frame": 302,
+  "why": "cut"
+ },
+ {
+  "sound": "knock-low",
+  "at": 7.116666666666666,
+  "frame": 427,
+  "why": "weight lands"
+ },
+ {
+  "sound": "swish",
+  "at": 8.966666666666667,
+  "frame": 538,
+  "why": "cut"
+ },
+ {
+  "sound": "pop-b",
+  "at": 10.633333333333333,
+  "frame": 638,
+  "why": "100 dots of air"
+ },
+ {
+  "sound": "whoosh-round",
+  "at": 13.033333333333333,
+  "frame": 782,
+  "why": "the air goes"
+ },
+ {
+  "sound": "whoosh-a",
+  "at": 15.033333333333333,
+  "frame": 902,
+  "why": "cut"
+ },
+ {
+  "sound": "knock-wood",
+  "at": 18.2,
+  "frame": 1092,
+  "why": "cut"
+ },
+ {
+  "sound": "whoosh-c",
+  "at": 21.2,
+  "frame": 1272,
+  "why": "first rotor"
+ },
+ {
+  "sound": "whoosh-b",
+  "at": 22.116666666666667,
+  "frame": 1327,
+  "why": "second rotor, other way"
+ },
+ {
+  "sound": "swish",
+  "at": 23.083333333333332,
+  "frame": 1385,
+  "why": "cut"
+ },
+ {
+  "sound": "whoosh-c",
+  "at": 25.716666666666665,
+  "frame": 1543,
+  "why": "cut"
+ },
+ {
+  "sound": "whoosh-a",
+  "at": 31.433333333333334,
+  "frame": 1886,
+  "why": "cut"
+ },
+ {
+  "sound": "pop-b",
+  "at": 32.63333333333333,
+  "frame": 1958,
+  "why": "one planned flight"
+ },
+ {
+  "sound": "pop-a",
+  "at": 32.78333333333333,
+  "frame": 1967,
+  "why": "one planned flight"
+ },
+ {
+  "sound": "pop-b",
+  "at": 32.93333333333333,
+  "frame": 1976,
+  "why": "one planned flight"
+ },
+ {
+  "sound": "pop-a",
+  "at": 33.083333333333336,
+  "frame": 1985,
+  "why": "one planned flight"
+ },
+ {
+  "sound": "pop-b",
+  "at": 33.233333333333334,
+  "frame": 1994,
+  "why": "one planned flight"
+ },
+ {
+  "sound": "swish",
+  "at": 35.36666666666667,
+  "frame": 2122,
+  "why": "cut"
+ },
+ {
+  "sound": "knock-low",
+  "at": 36.45,
+  "frame": 2187,
+  "why": "72"
+ },
+ {
+  "sound": "whoosh-round",
+  "at": 37.28333333333333,
+  "frame": 2237,
+  "why": "cut"
+ },
+ {
+  "sound": "whoosh-b",
+  "at": 39.766666666666666,
+  "frame": 2386,
+  "why": "cut"
+ },
+ {
+  "sound": "knock-wood",
+  "at": 40.71666666666667,
+  "frame": 2443,
+  "why": "it breaks"
+ },
+ {
+  "sound": "swish",
+  "at": 45.03333333333333,
+  "frame": 2702,
+  "why": "cut"
+ },
+ {
+  "sound": "whoosh-round",
+  "at": 47.36666666666667,
+  "frame": 2842,
+  "why": "cut, the camera pulls back"
+ },
+ {
+  "sound": "pop-a",
+  "at": 49.833333333333336,
+  "frame": 2990,
+  "why": "the question"
+ }
+]
