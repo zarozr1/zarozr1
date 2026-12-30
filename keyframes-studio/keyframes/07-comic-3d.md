@@ -45,3 +45,11 @@ First reel: `charger-brick`.
 Look at a cheap pass first: `blender/render.py <video> <shot> <dir> --step 6
 --scale 0.22 --samples 3`. The full pass is about 2.2 s per frame on 4 cores
 (50 minutes for 47 s), and it resumes if it is stopped.
+
+## Learned on the power-bank reel
+
+- `blender/power_bank.py` reads its times from `voice.json`, so a new take re-times every shot. Do the same.
+- Never open a shot on an empty desk: the first object lands with the cut.
+- One sticker at a time, centred. Two side by side run off the edge or cover each other.
+- Captions on a white device are hard to read: move them with `comic: { scene: "up" | 1540 }`.
+- For "where does this happen", put a cut-open model on the desk (`Plane`): wide first, then fly in.

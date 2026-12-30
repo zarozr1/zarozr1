@@ -11,7 +11,7 @@ export type VideoDef = {
   scenes: SceneSpec<any>[];
   keywords?: string[]; // words that get the highlight box in captions
   effects?: string; // sound design made with sound/mix.py, in public/<slug>/
-  comic?: Record<string, "up" | "low">; // comic captions, and where they sit in each scene
+  comic?: Record<string, "up" | "low" | number>; // comic captions, and where they sit in each scene
   transitionSound?: string; // file in public/, played quietly on each scene change
 };
 
@@ -34,7 +34,7 @@ export const VoiceVideo: React.FC<{ def: VideoDef }> = ({ def }) => {
       <Captions
         track={def.track}
         keywords={def.keywords}
-        {...(def.comic ? { comic: true, top: def.comic[now] === "up" ? 215 : 1450 } : {})}
+        {...(def.comic ? { comic: true, top: typeof def.comic[now] === "number" ? def.comic[now] : def.comic[now] === "up" ? 215 : 1450 } : {})}
       />
       {def.transitionSound
         ? placed.slice(1).map((s) => (

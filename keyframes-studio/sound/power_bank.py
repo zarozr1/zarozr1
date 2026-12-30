@@ -41,7 +41,7 @@ def design(m, track):
     for i in range(4):
         m.hit("pop-a", cells + .12 + i * .13, -18, .9 + i * .08, -.3 + i * .2, "a cell wakes up")
     m.hit("swish", bad, -17, .9, why="cut")
-    m.hit("knock-low", press, -10, .8, -.3, "squeezed")
+    m.hit("knock-low", press, -15, .8, -.3, "squeezed")
     for i in range(3):
         m.hit("pop-b", short + i * .13, -14 - i * 2, 1.4 + i * .15, -.3, "short circuit")
     m.hit("swish", chain, -17, 1, why="cut")
