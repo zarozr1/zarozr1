@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar" data-resolution="portrait"><head><meta charset="utf-8"><meta name="viewport" content="width=1080, height=1920">
+<script src="gsap.min.js"></script>
+<style>
+@font-face{font-family:P;font-weight:500;src:url(ibm-plex-sans-arabic-latin-500-normal.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(ibm-plex-sans-arabic-latin-700-normal.woff2)}
+@font-face{font-family:A;font-weight:500;src:url(ibm-plex-sans-arabic-arabic-500-normal.woff2)}
+@font-face{font-family:A;font-weight:700;src:url(ibm-plex-sans-arabic-arabic-700-normal.woff2)}
+:root{--bg:#f3f1ea;--ink:#15171c;--mid:#8d8b84;--line:#d9d5ca;--card:#fff;--acc:#4b3dff;--soft:#dcd9ff}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:P,A,sans-serif;font-weight:700;color:var(--ink)}
+.s{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+.dark{background:var(--ink);color:#fff}.blue{background:var(--acc);color:#fff}
+.in{position:absolute;inset:0}.t{position:absolute;left:60px;width:960px;text-align:center;direction:rtl;line-height:1.32}
+.t span,.w{display:inline-block}.a{color:var(--acc)}.m{color:var(--mid)}.abs{position:absolute}
+.card{position:absolute;background:var(--card);border-radius:36px;box-shadow:0 30px 70px rgba(21,23,28,.16)}
+.ltr{direction:ltr;text-align:left}
+.h{position:absolute;width:26px;height:26px;background:#fff;border:6px solid var(--acc)}
+.ln{height:44px;border-radius:10px;position:absolute}
+.code div{white-space:pre;font-size:38px;line-height:66px;font-weight:500}
+.wv{position:absolute;display:flex;align-items:center;gap:8px}.wv i{width:12px;border-radius:6px;background:currentColor}
+.ph{position:absolute;border-radius:60px;background:#000;padding:16px;box-shadow:0 40px 90px rgba(21,23,28,.3)}.ph>div{position:relative;width:100%;height:100%;border-radius:46px;overflow:hidden}
+.g{position:absolute}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{{END}}" data-width="1080" data-height="1920">
+<audio id="au" src="mix.m4a" data-start="0" data-duration="{{END}}" data-volume="1"></audio>
+
+<div class="s  clip" id="s1"><div class="in">
+<div class="t" style="top:310px;font-size:116px;white-space:nowrap"><span id="a1" style="">عندك فكرة تطبيق؟</span></div>
+<div class="abs " id="a2" style="left:330px;top:540px;width:420px;height:550px;"><svg viewBox="0 0 20 26" width="100%" height="100%"><path d="M10 1a8 8 0 0 0-4.800 14.400c1 .8 1.300 1.700 1.300 2.600h7c0-.9.300-1.800 1.300-2.600A8 8 0 0 0 10 1z" fill="#ffb020"/><path d="M7 20h6M7.500 22.500h5" stroke="#15171c" stroke-width="1.700" stroke-linecap="round"/><path d="M7.500 11l2.500 2 2.500-2M10 13v5" stroke="#15171c" stroke-width="1.100" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="t" style="top:1200px;font-size:100px;white-space:nowrap"><span id="a3" style="background:#15171c;color:#fff;border-radius:40px;padding:0 56px 22px">وما بتعرف تبرمج</span></div>
+</div></div>
+<div class="s blue clip" id="s2"><div class="in">
+<div class="t" style="top:310px;font-size:120px;white-space:nowrap"><span id="b1" style="">احكيها لـ</span></div>
+<div class="t" style="top:460px;font-size:190px;white-space:nowrap"><span id="b2" style="direction:ltr;">ChatGPT</span></div>
+<div class="abs " id="b3" style="left:90px;top:820px;width:900px;height:330px;background:#fff;color:#15171c;border-radius:60px 60px 16px 60px"><div class="t" style="left:40px;width:820px;top:44px;font-size:88px;text-align:right;line-height:1.350"><span id="b4">بدي تطبيق لمواعيد<br>الصالون تبعي</span></div></div>
+<div class="abs " id="b5" style="left:820px;top:1200px;width:150px;height:150px;"><svg viewBox="0 0 20 20" width="100%" height="100%"><circle cx="10" cy="10" r="10" fill="#15171c"/><path d="M10 15V5.500M6 9.200L10 5.200l4 4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+</div></div>
+<div class="s  clip" id="s3"><div class="in">
+<div class="t" style="top:310px;font-size:130px;white-space:nowrap"><span id="c1" style="">افتح Codex</span></div>
+<div class="abs " id="c2" style="left:190px;top:520px;width:700px;height:770px;"><div class="ph" style="inset:0;box-shadow:0 0 0 6px #3d414c,0 40px 90px rgba(21,23,28,.3)"><div style="background:#efedf6;color:#15171c"><div class="t" style="left:0px;width:668px;top:40px;font-size:84px;white-space:nowrap;text-align:center;direction:ltr">ChatGPT</div><div class="abs" id="c3" style="left:24px;top:190px;width:620px;height:150px;border-radius:32px;background:#fff;color:#15171c;font-size:72px;line-height:136px;text-align:right;direction:rtl;padding-right:36px;white-space:nowrap">محادثة جديدة</div><div class="abs" id="c4" style="left:24px;top:370px;width:620px;height:150px;border-radius:32px;background:#fff;color:#15171c;font-size:88px;line-height:136px;text-align:right;direction:rtl;padding-right:36px;white-space:nowrap">Codex</div><div class="abs" id="c5" style="left:24px;top:550px;width:620px;height:150px;border-radius:32px;background:#fff;color:#15171c;font-size:72px;line-height:136px;text-align:right;direction:rtl;padding-right:36px;white-space:nowrap">الصور</div></div></div></div>
+<svg id="c6" class="abs" style="left:330px;top:1020px" width="170" height="206" viewBox="0 0 19 23"><path d="M6 1.500c1.500 0 2 1 2 2V10l6.500 1.200c1.700.3 2.500 1.300 2.300 3L16 20c-.2 1.200-1 2-2.200 2H8c-1 0-1.800-.4-2.400-1.200L1.500 15c-.8-1.200.7-2.700 2-1.800L4 13.500v-10c0-1 .5-2 2-2z" fill="#15171c" stroke="#fff" stroke-width="1" stroke-linejoin="round"/></svg>
+<div class="t" style="top:1360px;font-size:80px;white-space:nowrap"><span id="c7" style="">واوصف فكرتك</span></div>
+</div></div>
+<div class="s dark clip" id="s4"><div class="in">
+<div class="t" style="top:310px;font-size:130px;white-space:nowrap"><span id="d1" style="">هو بيكتب الكود</span></div>
+<div class="abs " id="d2" style="left:60px;top:560px;width:960px;height:640px;background:#23262f;border-radius:44px;overflow:hidden"><div class="cl" id="d30" style="position:absolute;left:44px;top:50px;font-size:56px;line-height:80px;white-space:pre;direction:ltr;font-weight:500;color:#fff"><span style="color:#a49dff">struct</span> <bdi>Salon: View {</bdi></div><div class="cl" id="d31" style="position:absolute;left:44px;top:142px;font-size:56px;line-height:80px;white-space:pre;direction:ltr;font-weight:500;color:#fff"><span style="color:#a49dff">  var</span> <bdi>body: some View {</bdi></div><div class="cl" id="d32" style="position:absolute;left:44px;top:234px;font-size:56px;line-height:80px;white-space:pre;direction:ltr;font-weight:500;color:#fff"><span style="color:#a49dff">    Text</span> <bdi>("مواعيد اليوم")</bdi></div><div class="cl" id="d33" style="position:absolute;left:44px;top:326px;font-size:56px;line-height:80px;white-space:pre;direction:ltr;font-weight:500;color:#fff"><span style="color:#a49dff">    Button</span> <bdi>("احجز")</bdi></div><div class="cl" id="d34" style="position:absolute;left:44px;top:418px;font-size:56px;line-height:80px;white-space:pre;direction:ltr;font-weight:500;color:#fff"><span style="color:#a49dff">  }</span> <bdi></bdi></div><div class="cl" id="d35" style="position:absolute;left:44px;top:510px;font-size:56px;line-height:80px;white-space:pre;direction:ltr;font-weight:500;color:#fff"><span style="color:#a49dff">}</span> <bdi></bdi></div></div>
+<div class="t" style="top:1290px;font-size:96px;white-space:nowrap"><span id="d4" style="background:#ffb020;color:#15171c;border-radius:40px;padding:0 56px 22px">مش إنت!</span></div>
+</div></div>
+<div class="s blue clip" id="s5"><div class="in">
+<div class="t" style="top:310px;font-size:120px;white-space:nowrap"><span id="e1" style="">نسخة تجريبية</span></div>
+<div class="abs " id="e2" style="left:220px;top:500px;width:640px;height:710px;"><div class="ph" style="inset:0;box-shadow:0 0 0 6px #3d414c,0 40px 90px rgba(21,23,28,.3)"><div style="background:#efedf6;color:#15171c"><div class="t" style="left:0px;width:608px;top:36px;font-size:84px;white-space:nowrap;text-align:center">صالون لين</div><div class="abs" id="er1" style="left:24px;top:170px;width:560px;height:120px;border-radius:32px;background:#fff;color:#15171c;font-size:62px;line-height:106px;text-align:right;direction:rtl;padding-right:36px;white-space:nowrap">10:00 · سارة</div><div class="abs" id="er2" style="left:24px;top:310px;width:560px;height:120px;border-radius:32px;background:#fff;color:#15171c;font-size:62px;line-height:106px;text-align:right;direction:rtl;padding-right:36px;white-space:nowrap">11:30 · هبة</div><div class="abs" id="eb" style="left:24px;top:480px;width:560px;height:150px;border-radius:40px;background:#4b3dff;color:#fff;font-size:88px;line-height:134px;text-align:center;direction:rtl">احجز</div></div></div></div>
+<svg id="e3" class="abs" style="left:330px;top:1050px" width="170" height="206" viewBox="0 0 19 23"><path d="M6 1.500c1.500 0 2 1 2 2V10l6.500 1.200c1.700.3 2.500 1.300 2.300 3L16 20c-.2 1.200-1 2-2.200 2H8c-1 0-1.800-.4-2.400-1.200L1.500 15c-.8-1.200.7-2.700 2-1.800L4 13.500v-10c0-1 .5-2 2-2z" fill="#15171c" stroke="#fff" stroke-width="1" stroke-linejoin="round"/></svg>
+<div class="t" style="top:1300px;font-size:92px;white-space:nowrap"><span id="e4" style="background:#15171c;color:#fff;border-radius:40px;padding:0 56px 22px">جرّبها من الآيفون</span></div>
+</div></div>
+<div class="s  clip" id="s6"><div class="in">
+<div class="t" style="top:310px;font-size:120px;white-space:nowrap"><span id="f1" style="">زر مش عاجبك؟</span></div>
+<div class="abs " id="f2" style="left:190px;top:560px;width:700px;height:240px;border-radius:10px;background:#8d8b84;color:#d9d5ca;font-size:130px;line-height:215px;text-align:center">احجز</div>
+<div class="abs " id="f3" style="left:190px;top:560px;width:700px;height:240px;border-radius:80px;background:#4b3dff;color:#fff;font-size:130px;line-height:215px;text-align:center;box-shadow:0 30px 60px rgba(75,61,255,.4)">احجز</div>
+<div class="abs " id="f4" style="left:150px;top:920px;width:780px;height:200px;background:#15171c;color:#fff;border-radius:60px 60px 16px 60px"><div class="t" style="left:0px;width:780px;top:28px;font-size:84px;white-space:nowrap;text-align:center">خلّيه بنفسجي ومدوّر</div></div>
+<div class="t" style="top:1230px;font-size:120px;white-space:nowrap"><span id="f5" style="background:#1f9d5b;color:#fff;border-radius:40px;padding:0 56px 22px">وبيغيّره</span></div>
+</div></div>
+<div class="s dark clip" id="s7"><div class="in">
+<div class="t" style="top:310px;font-size:170px;white-space:nowrap"><span id="g1" style="color:#ffb020">بس انتبه!</span></div>
+<div class="t" style="top:560px;font-size:560px;white-space:nowrap"><span id="g2" style="line-height:1.100">3</span></div>
+<div class="t" style="top:1240px;font-size:120px;white-space:nowrap"><span id="g3" style="">شغلات لازم تعرفها</span></div>
+</div></div>
+<div class="s  clip" id="s8"><div class="in">
+<div class="t" style="top:310px;font-size:130px;white-space:nowrap"><span id="h1" style="">1. اشتراك مدفوع</span></div>
+<div class="abs pl" id="h20" style="left:140px;top:560px;width:800px;height:190px;background:#fff;color:#15171c;border-radius:48px"><div class="abs" style="left:0;width:800px;top:0;font-size:110px;line-height:172px;text-align:center;direction:ltr">Plus</div></div>
+<div class="abs pl" id="h21" style="left:140px;top:790px;width:800px;height:190px;background:#15171c;color:#fff;border-radius:48px"><div class="abs" style="left:0;width:800px;top:0;font-size:110px;line-height:172px;text-align:center;direction:ltr">Pro</div></div>
+<div class="abs pl" id="h22" style="left:140px;top:1020px;width:800px;height:190px;background:#4b3dff;color:#fff;border-radius:48px"><div class="abs" style="left:0;width:800px;top:0;font-size:110px;line-height:172px;text-align:center;direction:ltr">Business</div></div>
+<div class="t" style="top:1290px;font-size:84px;white-space:nowrap"><span id="h3" style="color:#c93a2d">الحساب المجاني لأ</span></div>
+</div></div>
+<div class="s blue clip" id="s9"><div class="in">
+<div class="t" style="top:310px;font-size:130px;white-space:nowrap"><span id="i1" style="">2. أول مرة</span></div>
+<div class="abs " id="i2" style="left:140px;top:540px;width:800px;height:620px;"><svg viewBox="0 0 40 31" width="100%" height="100%"><rect x="1" y="1" width="38" height="24" rx="2.500" fill="#15171c"/><rect x="3" y="3" width="34" height="20" rx="1" fill="#fff"/><path d="M15 25h10l1.500 5h-13z" fill="#15171c"/></svg><div class="abs" id="i3" style="left:100px;top:130px;width:600px;height:210px;border-radius:40px;background:#4b3dff;color:#fff;font-size:100px;line-height:188px;text-align:center;direction:rtl">جهّز Codex</div></div>
+<div class="t" style="top:1240px;font-size:110px;white-space:nowrap"><span id="i4" style="background:#15171c;color:#fff;border-radius:40px;padding:0 56px 22px">من الكمبيوتر</span></div>
+</div></div>
+<div class="s dark clip" id="s10"><div class="in">
+<div class="t" style="top:310px;font-size:116px;white-space:nowrap"><span id="j1" style="">3. ينزل عالتلفون؟</span></div>
+<div class="abs " id="j2" style="left:80px;top:620px;width:560px;height:400px;"><svg viewBox="0 0 28 20" width="100%" height="100%"><rect x="4" y="1" width="20" height="14" rx="1.500" fill="#fff"/><rect x="5.200" y="2.200" width="17.600" height="11.600" rx=".6" fill="#4b3dff"/><path d="M1 16h26l-1.500 3h-23z" fill="#d9d5ca"/></svg><div class="abs" style="left:0;width:560px;top:75px;font-size:140px;line-height:1.200;text-align:center;direction:ltr">Mac</div></div>
+<div class="abs " id="j3" style="left:790px;top:600px;width:210px;height:420px;border:12px solid #fff;border-radius:44px"><div class="abs" style="left:25px;top:130px;width:136px;height:136px;border-radius:36px;background:#ffb020"></div></div>
+<div class="abs " id="j4" style="left:655px;top:760px;width:120px;height:90px;"><svg viewBox="0 0 16 10" width="100%" height="100%"><path d="M0 5h12M8 1l5 4-5 4" stroke="#fff" stroke-width="2.200" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="t" style="top:1170px;font-size:130px;white-space:nowrap"><span id="j5" style="background:#ffb020;color:#15171c;border-radius:40px;padding:0 56px 22px">لازم Mac</span></div>
+</div></div>
+<div class="s  clip" id="s11"><div class="in">
+<div class="t" style="top:330px;font-size:150px;white-space:nowrap"><span id="z1" style="">احفظه</span></div>
+<div class="abs" id="zl0" style="left:80px;top:560px;width:920px;height:160px;border-radius:44px;background:#fff;color:#15171c;font-size:72px;line-height:142px;text-align:right;direction:rtl;padding-right:170px;white-space:nowrap"><div class="abs" style="right:28px;top:28px;width:104px;height:104px;border-radius:52px;background:#4b3dff;color:#fff;font-size:66px;line-height:98px;text-align:center">1</div>اوصف فكرتك</div>
+<div class="abs" id="zl1" style="left:80px;top:750px;width:920px;height:160px;border-radius:44px;background:#fff;color:#15171c;font-size:72px;line-height:142px;text-align:right;direction:rtl;padding-right:170px;white-space:nowrap"><div class="abs" style="right:28px;top:28px;width:104px;height:104px;border-radius:52px;background:#4b3dff;color:#fff;font-size:66px;line-height:98px;text-align:center">2</div>جرّب النسخة</div>
+<div class="abs" id="zl2" style="left:80px;top:940px;width:920px;height:160px;border-radius:44px;background:#fff;color:#15171c;font-size:72px;line-height:142px;text-align:right;direction:rtl;padding-right:170px;white-space:nowrap"><div class="abs" style="right:28px;top:28px;width:104px;height:104px;border-radius:52px;background:#4b3dff;color:#fff;font-size:66px;line-height:98px;text-align:center">3</div>غيّر وعيد</div>
+<div class="t" style="top:1200px;font-size:84px;white-space:nowrap"><span id="z2" style="background:#4b3dff;color:#fff;border-radius:40px;padding:0 56px 22px">ابعته لصاحب الفكرة</span></div>
+</div></div>
+<div class="s blue clip" id="s12"><div class="in">
+ <div class="t" style="top:330px;font-size:140px"><span id="y1">كل يوم</span></div>
+ <div class="t" style="top:520px;font-size:120px"><span id="y2">معلومة بتفيدك</span></div>
+ <div class="abs" id="fb" style="left:140px;top:850px;width:800px;height:230px;border-radius:60px;background:#fff;color:var(--acc);font-size:120px;line-height:215px;text-align:center;direction:rtl"><span class="abs" id="y3" style="inset:0">تابعني +</span><span class="abs" id="y4" style="inset:0">تمّت المتابعة</span></div>
+ <svg id="hd" class="abs" style="left:690px;top:1000px" width="190" height="230" viewBox="0 0 19 23"><path d="M6 1.500c1.500 0 2 1 2 2V10l6.500 1.200c1.700.3 2.500 1.300 2.300 3L16 20c-.2 1.200-1 2-2.200 2H8c-1 0-1.800-.4-2.400-1.200L1.500 15c-.8-1.200.7-2.700 2-1.800L4 13.500v-10c0-1 .5-2 2-2z" fill="#15171c" stroke="#fff" stroke-width="1" stroke-linejoin="round"/></svg>
+ <div class="t" style="top:1270px;font-size:106px;direction:ltr"><span id="y5" style="background:var(--ink);border-radius:36px;padding:0 46px">Follow for more</span></div>
+</div></div>
+</div>
+</div>
+<script>
+const W=/*WORDS*/,norm=s=>s.replace(/[.،؟!]/g,""),starts=/*STARTS*/;
+const at=(w,n=1)=>{const m=W.filter(x=>norm(x.w)===w)[n-1];if(!m)throw new Error("no word "+w);return m.s};
+const $=s=>document.querySelector(s),tl=gsap.timeline({paused:true});
+for(let i=1;i<starts.length;i++)tl.fromTo("#s"+i+" .in",{scale:1},{scale:1.055,duration:starts[i]-starts[i-1],ease:"none"},starts[i-1]);
+const circ=(i,x,y)=>tl.fromTo("#s"+i,{clipPath:`circle(0px at ${x}px ${y}px)`},{clipPath:`circle(2300px at ${x}px ${y}px)`,duration:.5,ease:"power2.in"},starts[i-1]);
+const up=i=>tl.fromTo("#s"+i,{y:1920},{y:0,duration:.34,ease:"power4.out"},starts[i-1]);
+const side=(i,d=1)=>tl.fromTo("#s"+i,{x:1080*d},{x:0,duration:.34,ease:"power4.out"},starts[i-1]);
+const pop=(s,t,o={})=>tl.from(s,{scale:.4,opacity:0,duration:.38,ease:"back.out(2.2)",...o},t);
+const rise=(s,t,o={})=>tl.from(s,{y:90,opacity:0,duration:.34,ease:"power3.out",...o},t);
+const type=(el,txt,t,d)=>{const o={n:0};tl.to(o,{n:txt.length,duration:d,ease:"none",onUpdate:()=>{$(el).textContent=txt.slice(0,Math.round(o.n))}},t)};
+const count=(el,to,t,d,f)=>{const o={n:0};$(el).textContent=f(0);tl.to(o,{n:to,duration:d,ease:"power2.out",onUpdate:()=>{$(el).textContent=f(o.n)}},t)};
+const wave=(n,seed,h)=>Array.from({length:n},(_,i)=>`<i style="height:${Math.round(h*(.25+.75*Math.abs(Math.sin(i*1.7+seed)*Math.cos(i*.6+seed*2))))}px"></i>`).join("");
+const $$=s=>document.querySelectorAll(s);const press=(s,t)=>tl.fromTo(s,{scale:1},{scale:.9,duration:.1,yoyo:true,repeat:1,immediateRender:false},t);const hand=(s,t)=>tl.from(s,{x:250,y:1100,duration:.38,ease:"power3.out"},t-.38);const shake=(s,t)=>tl.fromTo(s,{x:0},{x:16,duration:.05,yoyo:true,repeat:7,ease:"none",immediateRender:false},t);const list=t=>[0,1,2].forEach(k=>tl.from("#zl"+k,{x:1100,duration:.32,ease:"power4.out"},t+.08+k*.13));
+
+tl.from("#a2",{y:160,scale:.7,duration:.4,ease:"back.out(1.8)"},0);tl.to("#a2",{rotation:7,duration:.12,yoyo:true,repeat:5},at("فكرة"));pop("#a3",at("تبرمج")-.35);
+circ(2,540,800);rise("#b1",at("احكيها"));pop("#b2",at("ChatGPT"),{scale:1.8});tl.from("#b3",{x:900,duration:.35,ease:"power4.out"},at("احكيها")+.1);pop("#b5",at("ChatGPT")+.2);press("#b5",at("ChatGPT")+.55);
+up(3);rise("#c1",at("بتفتح"));pop("#c2",at("بتفتح")+.03);hand("#c6",at("Codex")+.3);tl.set("#c4",{backgroundColor:"#4b3dff",color:"#fff"},at("Codex")+.3);press("#c4",at("Codex")+.3);rise("#c7",at("وبتوصف"));
+side(4);rise("#d1",at("هو"));pop("#d2",at("هو")+.03);tl.from(".cl",{clipPath:"inset(0% 100% 0% 0%)",duration:.22,stagger:.13,ease:"none"},at("هو")+.15);pop("#d4",at("الكود")+.15);
+up(5);rise("#e1",at("نسخة"));pop("#e2",at("وبيعطيك"));tl.from("#er1,#er2",{x:600,duration:.28,stagger:.12,ease:"power3.out"},at("نسخة"));hand("#e3",at("تكبس")+.2);press("#eb",at("تكبس")+.2);press("#eb",at("تكبس")+.55);pop("#e4",at("الآيفون"));
+side(6,-1);rise("#f1",at("في"));pop("#f2",at("زر"));shake("#f2",at("عاجبك"));tl.from("#f4",{x:900,duration:.32,ease:"power4.out"},at("احكيله"));tl.from("#f3",{opacity:0,scale:.7,duration:.35,ease:"back.out(2)"},at("وبيغيّره"));tl.to("#f2",{opacity:0,duration:.1,immediateRender:false},at("وبيغيّره"));pop("#f5",at("وبيغيّره")+.1);
+circ(7,540,860);rise("#g1",at("بس"));pop("#g2",at("لثلاث"),{scale:2.4});rise("#g3",at("شغلات"));
+side(8);rise("#h1",at("بده"));tl.from(".pl",{x:1100,duration:.3,stagger:.1,ease:"power4.out"},at("بده")+.1);rise("#h3",at("مدفوع")+.1);
+up(9);rise("#i1",at("أول"));pop("#i2",at("أول")+.05);pop("#i3",at("بتجهّزه"));press("#i3",at("بتجهّزه")+.5);pop("#i4",at("الكمبيوتر"));
+side(10,-1);rise("#j1",at("وعشان"));pop("#j3",at("ينزل"));pop("#j2",at("عالتلفون"));tl.fromTo("#j4",{x:-40,opacity:0},{x:10,opacity:1,duration:.22,yoyo:true,repeat:4},at("لازم"));pop("#j5",at("Mac"),{scale:1.8});
+up(11);rise("#z1",at("احفظه"));list(at("احفظه"));pop("#z2",at("وابعته"));
+up(12);tl.from("#fb",{scale:.4,opacity:0,duration:.38,ease:"back.out(2)"},at("وتابعني"));tl.from("#hd",{x:300,y:600,duration:.45,ease:"power3.out"},at("وتابعني")+.1);const K=at("وتابعني")+.65;tl.to("#hd",{scale:.82,duration:.1,yoyo:true,repeat:1,transformOrigin:"30% 0%"},K);tl.to("#fb",{scale:.93,duration:.1,yoyo:true,repeat:1,immediateRender:false},K);tl.set("#y4",{opacity:0},0);tl.set("#y3",{opacity:0},K+.12);tl.set("#y4",{opacity:1},K+.12);tl.set("#fb",{backgroundColor:"#15171c",color:"#fff"},K+.12);tl.to("#hd",{y:500,opacity:0,duration:.3},K+.4);rise("#y1",at("كل"));rise("#y2",at("معلومة"));pop("#y5",at("وتابعني")+.2,{rotation:-6});
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;
+</script></body></html>

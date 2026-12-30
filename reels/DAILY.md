@@ -70,7 +70,7 @@ numbers were chosen, look at every picture, and send the pictures with a caption
 Reels about prompts use its box, coloured changeable word, and a recap before the save line.
 
 ## Deliver
-Send each MP4 with SendUserFile, then one message: per reel the caption with 3-5 hashtags, what could not be checked, and
+Copy each MP4 to `/mnt/project-files/reels/<date>/` and attach it to one `post_message`: per reel the caption with 3-5 hashtags, what could not be checked, and
 posting times (the first at 20:00, the best one at 21:00, the third next day at 14:00 unless their Insights say otherwise).
 Also send a calendar file with the posting times (asked 24 Dec 2026): `calendar/<date>.json`, then `python3 make_ics.py`.
 Add the topics to the log, commit and push to `claude/loving-brahmagupta-yq3r3b`. Say plainly if fewer than three are done.
@@ -102,3 +102,4 @@ and make a new artifact. Say what could not be opened. Never promise views.
 | 2026-12-25 | Apple series, asked for by the person, 6 parts: `apple-1-start`, `apple-2-weird`, `apple-3-ipod`, `apple-4-iphones`, `apple-5-inside` done, one a day 28 December to 1 January. `apple-6-family` waits for ElevenLabs credits (voice only), planned 2 January. See its README |
 | 2026-12-26 | Apple series part 6 finished (`apple-6-family`), 2 January 19:00. The series is complete |
 | 2026-12-28 | Chosen: 5, 6, 7 (made 29 December). Fake AI apps that steal Facebook accounts (`fake-ai-apps`), WhatsApp Scam Alert (`wa-scam-alert`), AI tools that ended in 2026 (`ai-gone-2026`) |
+| 2026-12-30 | Chosen: 4, 6, 8. SMEHub for small businesses (`sme-hub`), iOS 27.3.1 update (`ios-update`), iPhone apps from ChatGPT (`chatgpt-iphone-app`) |

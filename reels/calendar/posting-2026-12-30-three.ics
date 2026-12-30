@@ -1,0 +1,89 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//reels//posting//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:reel-20261231T110000Z@reels
+DTSTAMP:20261230T091244Z
+DTSTART:20261231T110000Z
+DTEND:20261231T111500Z
+SUMMARY:انشر ريل: حدّث آيفونك اليوم
+DESCRIPTION:معك آيفون؟ حدّثه اليوم 📱\n🔒 أبل 
+ سكّرت ثغرة بالنسخ الاحتياطي، وبتقول إن
+ ها ممكن استُعملت بهجوم على أشخاص محددين
+ \n⚙️ الإعدادات، عام، تحديث البرامج\n✅ ل
+ ازم تشوف iOS 27.3.1 أو أحدث (آيفون 11 وأحدث). XS 
+ و XR إلهم 18.7.13\n💾 اعمل نسخة احتياطية قبل 
+ ما تبلّش\nابعته لكل حدا معه آيفون. Follow for 
+ more 💜\n#آيفون #أبل #أمن_المعلومات #تكنولو
+ جيا #الأردن
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:انشر ريل: حدّث آيفونك اليوم
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:انشر ريل: حدّث آيفونك اليوم
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:reel-20270102T110000Z@reels
+DTSTAMP:20261230T091244Z
+DTSTART:20270102T110000Z
+DTEND:20270102T111500Z
+SUMMARY:انشر ريل: تطبيق آيفون من ChatGPT
+DESCRIPTION:عندك فكرة تطبيق وما بتعرف تبرمج؟ 
+ 💡\n1️⃣ افتح Codex جوا ChatGPT\n2️⃣ اوصف فكرتك
+  وهو بيكتب الكود\n3️⃣ جرّب النسخة من الآ
+ يفون وغيّر اللي مش عاجبك\n⚠️ بده اشتراك
+  مدفوع (Plus أو Pro أو Business)، وأول تجهيز من ا
+ لكمبيوتر، ولتنزّله عالتلفون لازم Mac\nشو 
+ التطبيق اللي نفسك تعمله؟ 👇 Follow for more 💜\
+ n#ChatGPT #ذكاء_اصطناعي #برمجة #آيفون #تكنولو
+ جيا
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:انشر ريل: تطبيق آيفون من ChatGPT
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:انشر ريل: تطبيق آيفون من ChatGPT
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:reel-20270103T170000Z@reels
+DTSTAMP:20261230T091244Z
+DTSTART:20270103T170000Z
+DTEND:20270103T171500Z
+SUMMARY:انشر ريل: منصة SMEHub للمشاريع الصغيرة
+DESCRIPTION:عندك مشروع صغير؟ ممكن تبيع للحكوم
+ ة! 🏪\nجيدكو أطلقت المنصة الوطنية SMEHub:\n
+ 📊 بتعرف تصنيف مشروعك وبتاخد شهادة إلكت
+ رونية\n🤝 بتشوف برامج الدعم المالي والف
+ ني\n📄 وبتقرّب من فرص العطاءات الحكومية\
+ n⚠️ التسجيل لحاله ما بيضمن عطاء ولا تمو
+ يل\n🔗 smehub.jo\nابعته لكل صاحب مشروع. Follow for 
+ more 💜\n#مشاريع_صغيرة #ريادة_أعمال #جيدكو #
+ الأردن #تجارة
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:انشر ريل: منصة SMEHub للمشاريع الصغي
+ رة
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:انشر ريل: منصة SMEHub للمشاريع الصغي
+ رة
+TRIGGER:PT0S
+END:VALARM
+END:VEVENT
+END:VCALENDAR
