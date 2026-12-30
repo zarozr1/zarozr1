@@ -11,7 +11,7 @@ const RED = "#ff6a5c";
 
 const Hook: React.FC<SceneProps> = ({ track, sceneStart }) => (
   <Shot src={clip("hook")}>
-    <Sticker at={beat(track, "مسموح", sceneStart)} until={beat(track, "ممنوع", sceneStart) - 6} x={540} y={1290} size={96} color={GREEN}>مسموح ✓</Sticker>
+    <Sticker at={beat(track, "مسموح", sceneStart)} until={beat(track, "ممنوع", sceneStart) - 6} x={540} y={330} size={104} color={GREEN}>مسموح ✓</Sticker>
     <Sticker at={beat(track, "ممنوع", sceneStart)} x={540} y={330} size={110} color={RED} tilt={3}>ممنوع ✕</Sticker>
   </Shot>
 );
@@ -37,7 +37,7 @@ const Mah: React.FC<SceneProps> = ({ track, sceneStart }) => (
 
 const End: React.FC<SceneProps> = ({ track, sceneStart }) => (
   <Shot src={clip("end")}>
-    <Sticker at={beat(track, "وإنت", sceneStart)} x={540} y={420} size={78} tilt={-2}>جاوبنا بالتعليقات</Sticker>
+    <Sticker at={beat(track, "وإنت", sceneStart)} x={540} y={330} size={78} tilt={-2}>جاوبنا بالتعليقات</Sticker>
   </Shot>
 );
 

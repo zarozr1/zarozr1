@@ -274,17 +274,18 @@ def hook(st):
         lift = ease(t, -0.4, 0.35) * (1 - ease(t, T["no"] - 0.75, T["no"] - 0.4))
         go = ease(t, T["no"] - 0.75, T["no"] - 0.25)
         out = ease(t, T["no"], T["no"] + 0.42)
-        x, y = 0.12 * go * (1 - out), -1.9 + 2.65 * go - 2.65 * out
-        z = 0.06 + 0.75 * lift + 1.5 * math.sin(math.pi * go) * (go < 1) + 0.42 * (go >= 1) * (1 - out) + 1.7 * math.sin(math.pi * out) * (0 < out < 1)
+        inn = go * (1 - out)  # smaller while it lies in the case, so it fits
+        x, y = 0.12 * inn, -1.9 + 2.9 * inn
+        z = 0.06 + (0.75 + 0.07 * math.sin(t * 5)) * lift + 1.5 * math.sin(math.pi * go) * (go < 1) + 0.42 * (go >= 1) * (1 - out) + 1.7 * math.sin(math.pi * out) * (0 < out < 1)
         b.r.location = (x, y, z)
-        b.r.rotation_euler = (0.5 * lift - math.tau * out, 0.05 * math.sin(t * 3) * lift, math.radians(14 - 20 * go + 16 * out))
-        b.r.scale = (0.94,) * 3
+        b.r.rotation_euler = (0.5 * lift - math.tau * out, 0.16 * math.sin(t * 3.4) * lift, math.radians(14 - 20 * go + 16 * out))
+        b.r.scale = (0.94 - 0.18 * inn,) * 3
         sq = 0.1 * math.exp(-9 * (t - T["no"])) if t >= T["no"] else 0
         c.r.scale = (1 + sq, 1 + sq, 1 - sq)
         c.angle(105 - 14 * math.sin(math.pi * min(1, max(0, (t - T["no"]) / 0.3))))
         w = ease(t, T["no"] - 1.0, T["no"] - 0.2)
         near = ease(t, T["why"] - 0.15, T["why"] + 0.4)
-        st.orbit(-18 + 3.4 * t, 8.4 + 2.0 * w - 2.2 * near, 4.6 + 1.0 * w, (0.22 * (1 - w), -1.2 + 1.0 * w - 1.0 * near, 0.6 + 0.3 * w - 0.3 * near))
+        st.orbit(-18 + 3.4 * t, 8.4 + 2.0 * w - 1.7 * near, 4.6 + 1.0 * w, (0.22 * (1 - w), -1.35 + 1.0 * w - 0.95 * near, 0.25 + 0.35 * w - 0.35 * near))
     return pose
 
 
@@ -456,9 +457,10 @@ def rule(st):
 
     def pose(t):
         for i, o in enumerate(b):
-            o.r.location.z = 0.06 + drop(t, T["two"] - 0.05 + i * 0.22, 5)
-            hide(o.r, t < T["two"] - 0.37 + i * 0.22)
-            if t >= T["two"] - 0.37 + i * 0.22:
+            at = (T["rule"] + 0.2, T["two"])[i]
+            o.r.location.z = 0.06 + drop(t, at, 5)
+            hide(o.r, t < at - 0.32)
+            if t >= at - 0.32:
                 k = 1 + 0.07 * math.sin(math.pi * min(1, max(0, (t - T["wh"] - i * 0.1) / 0.35)))
                 o.r.scale = (k, k, k)
         near = ease(t, T["wh"] - 0.4, T["wh"] + 0.4)
@@ -476,7 +478,7 @@ def mah(st):
         j = max(0, t - T["fine"])
         b.r.location.z = 0.06 + (0.7 * math.sin(math.pi * min(1, j / 0.45)) if j else 0)
         b.r.rotation_euler.z = math.radians(-12) + math.tau * ease(t, T["fine"], T["fine"] + 0.45)
-        st.orbit(10 - (t - T["mah"]) * 5, 6.4 - 0.5 * ease(t, T["mah"], T["fine"]), 6.0, (0, 0.05, 0.25))
+        st.orbit(10 - (t - T["mah"]) * 5, 7.6 - 0.8 * ease(t, T["mah"], T["fine"]) + 0.7 * ease(t, T["fine"] - 0.1, T["fine"] + 0.15), 6.0, (0, 0.05, 0.25))
     return pose
 
 
@@ -512,16 +514,16 @@ def end(st):
     def pose(t):
         # Lonely in the case, then it jumps out to you and the case shuts.
         out = ease(t, T["alone"] + 0.35, T["alone"] + 0.95)
-        b.r.location = (0.35 - 0.45 * out, 0.95 - 2.55 * out, 0.5 - 0.44 * out + 1.6 * math.sin(math.pi * out))
+        b.r.location = (0.35 - 0.45 * out, 1.42 - 3.02 * out, 0.5 - 0.44 * out + 1.6 * math.sin(math.pi * out))
         b.r.rotation_euler = (math.tau * out if out < 1 else 0, 0, math.radians(-5 + 17 * out))
-        b.r.scale = (0.94,) * 3
+        b.r.scale = (0.76 + 0.18 * out,) * 3
         shut = ease(t, T["alone"] + 1.0, T["alone"] + 1.3)
         c.angle(105 * (1 - shut))
         j = 0.07 * math.exp(-8 * (t - T["alone"] - 1.3)) if t > T["alone"] + 1.3 else 0
         c.r.scale = (1 + j, 1 + j, 1 - j)
         wide = ease(t, T["alone"] - 0.1, T["alone"] + 0.8)
         near = ease(t, T["you"] - 0.2, T["you"] + 0.6)
-        st.orbit(14 - (t - T["end"]) * 3.4, 7.0 + 2.9 * wide - 1.6 * near, 5.4 + 0.3 * wide, (0.2 - 0.15 * wide, 1.0 - 1.1 * wide - 0.6 * near, 0.6))
+        st.orbit(14 - (t - T["end"]) * 3.4, 7.0 + 3.2 * wide - 0.7 * near, 5.4 + 0.3 * wide, (0.25 - 0.1 * wide, 1.0 - 1.25 * wide - 0.4 * near, 0.4 - 0.3 * wide))
     return pose
 
 

@@ -1,0 +1,236 @@
+[
+ {
+  "sound": "pop-a",
+  "at": 0.8,
+  "frame": 48,
+  "why": "allowed"
+ },
+ {
+  "sound": "whoosh-round",
+  "at": 2.4166666666666665,
+  "frame": 145,
+  "why": "into the case"
+ },
+ {
+  "sound": "knock-wood",
+  "at": 2.9166666666666665,
+  "frame": 175,
+  "why": "forbidden"
+ },
+ {
+  "sound": "whoosh-b",
+  "at": 3.1166666666666667,
+  "frame": 187,
+  "why": "thrown out"
+ },
+ {
+  "sound": "knock-low",
+  "at": 3.3333333333333335,
+  "frame": 200,
+  "why": "lands on the desk"
+ },
+ {
+  "sound": "pop-b",
+  "at": 5.6,
+  "frame": 336,
+  "why": "the lid lets go"
+ },
+ {
+  "sound": "whoosh-c",
+  "at": 5.95,
+  "frame": 357,
+  "why": "the lid flies off"
+ },
+ {
+  "sound": "pop-a",
+  "at": 6.6,
+  "frame": 396,
+  "why": "a cell wakes up"
+ },
+ {
+  "sound": "pop-a",
+  "at": 6.733333333333333,
+  "frame": 404,
+  "why": "a cell wakes up"
+ },
+ {
+  "sound": "pop-a",
+  "at": 6.866666666666666,
+  "frame": 412,
+  "why": "a cell wakes up"
+ },
+ {
+  "sound": "pop-a",
+  "at": 6.983333333333333,
+  "frame": 419,
+  "why": "a cell wakes up"
+ },
+ {
+  "sound": "swish",
+  "at": 9.633333333333333,
+  "frame": 578,
+  "why": "cut"
+ },
+ {
+  "sound": "knock-low",
+  "at": 9.883333333333333,
+  "frame": 593,
+  "why": "squeezed"
+ },
+ {
+  "sound": "pop-b",
+  "at": 11.283333333333333,
+  "frame": 677,
+  "why": "short circuit"
+ },
+ {
+  "sound": "pop-b",
+  "at": 11.416666666666666,
+  "frame": 685,
+  "why": "short circuit"
+ },
+ {
+  "sound": "pop-b",
+  "at": 11.533333333333333,
+  "frame": 692,
+  "why": "short circuit"
+ },
+ {
+  "sound": "swish",
+  "at": 13.233333333333333,
+  "frame": 794,
+  "why": "cut"
+ },
+ {
+  "sound": "whoosh-a",
+  "at": 14.183333333333334,
+  "frame": 851,
+  "why": "second cell"
+ },
+ {
+  "sound": "whoosh-c",
+  "at": 15.466666666666667,
+  "frame": 928,
+  "why": "third cell"
+ },
+ {
+  "sound": "whoosh-b",
+  "at": 15.783333333333333,
+  "frame": 947,
+  "why": "fourth cell"
+ },
+ {
+  "sound": "whoosh-round",
+  "at": 16.666666666666668,
+  "frame": 1000,
+  "why": "camera flies into the plane"
+ },
+ {
+  "sound": "whoosh-a",
+  "at": 20.916666666666668,
+  "frame": 1255,
+  "why": "camera drops into the hold"
+ },
+ {
+  "sound": "swish",
+  "at": 23.183333333333334,
+  "frame": 1391,
+  "why": "gas"
+ },
+ {
+  "sound": "whoosh-round",
+  "at": 25.816666666666666,
+  "frame": 1549,
+  "why": "the fire is back"
+ },
+ {
+  "sound": "swish",
+  "at": 26.8,
+  "frame": 1608,
+  "why": "cut"
+ },
+ {
+  "sound": "knock-low",
+  "at": 27.0,
+  "frame": 1620,
+  "why": "first bank"
+ },
+ {
+  "sound": "knock-wood",
+  "at": 27.916666666666668,
+  "frame": 1675,
+  "why": "second bank"
+ },
+ {
+  "sound": "pop-a",
+  "at": 30.166666666666668,
+  "frame": 1810,
+  "why": "100 Wh"
+ },
+ {
+  "sound": "swish",
+  "at": 31.433333333333334,
+  "frame": 1886,
+  "why": "cut"
+ },
+ {
+  "sound": "pop-b",
+  "at": 33.4,
+  "frame": 2004,
+  "why": "allowed"
+ },
+ {
+  "sound": "whoosh-c",
+  "at": 33.6,
+  "frame": 2016,
+  "why": "spin"
+ },
+ {
+  "sound": "swish",
+  "at": 34.233333333333334,
+  "frame": 2054,
+  "why": "cut"
+ },
+ {
+  "sound": "knock-wood",
+  "at": 34.733333333333334,
+  "frame": 2084,
+  "why": "tape on the ports"
+ },
+ {
+  "sound": "knock-low",
+  "at": 35.88333333333333,
+  "frame": 2153,
+  "why": "the plug bounces off"
+ },
+ {
+  "sound": "swish",
+  "at": 37.016666666666666,
+  "frame": 2221,
+  "why": "cut"
+ },
+ {
+  "sound": "whoosh-round",
+  "at": 39.516666666666666,
+  "frame": 2371,
+  "why": "jumps out"
+ },
+ {
+  "sound": "knock-low",
+  "at": 39.86666666666667,
+  "frame": 2392,
+  "why": "lands"
+ },
+ {
+  "sound": "knock-wood",
+  "at": 40.21666666666667,
+  "frame": 2413,
+  "why": "the case shuts"
+ },
+ {
+  "sound": "pop-a",
+  "at": 40.53333333333333,
+  "frame": 2432,
+  "why": "comments sticker"
+ }
+]

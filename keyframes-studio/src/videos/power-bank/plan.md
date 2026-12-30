@@ -3,9 +3,7 @@
 One idea: nobody fears the power bank, they fear it alone in the hold where no one can cool it.
 Look: comic 3D (keyframes/07-comic-3d.md). Shots: `blender/power_bank.py`, timed from `voice.json`.
 
-**Not finished.** `voice.json` holds estimated word times (`"estimated": true`). Still to do: record the voice
-(`script.txt`, Rami `Ughw9ouHSYmmbRa0am9u`, eleven_v4: the user asked for a voice that is not the Damascene one),
-put the real times in `voice.json`, render, mix, register in `registry.ts`, review.
+Voice: Rami (`Ughw9ouHSYmmbRa0am9u`, eleven_v4); the user asked for a voice that is not the Damascene one.
 
 Facts (read through search results of the official sites; the pages themselves are blocked from this environment):
 - Power banks go in the cabin only, never in a checked bag; cabin crew and passengers can deal with smoke or fire there:
