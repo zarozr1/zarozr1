@@ -67,6 +67,7 @@ numbers were chosen, look at every picture, and send the pictures with a caption
 |---|---|
 | 2026-12-24 | 5 Claude prompts for shop owners (`shop-prompts`) |
 | 2026-12-31 | Calendar of 2027's big household costs, amount divided by weeks left (`year-costs`) |
+| 2026-12-31 | Extra, asked for: who is behind each AI app (`ai-owners`) |
 
 Reels about prompts use its box, coloured changeable word, and a recap before the save line.
 
