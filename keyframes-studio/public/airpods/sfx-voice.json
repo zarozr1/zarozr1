@@ -1,0 +1,176 @@
+[
+ {
+  "sound": "knock-low",
+  "at": 0.26666666666666666,
+  "frame": 16,
+  "why": "both cases land"
+ },
+ {
+  "sound": "pop-a",
+  "at": 1.5666666666666667,
+  "frame": 94,
+  "why": "the chip"
+ },
+ {
+  "sound": "whoosh-c",
+  "at": 2.7666666666666666,
+  "frame": 166,
+  "why": "lights go down"
+ },
+ {
+  "sound": "whoosh-a",
+  "at": 5.433333333333334,
+  "frame": 326,
+  "why": "cut"
+ },
+ {
+  "sound": "swish",
+  "at": 7.166666666666667,
+  "frame": 430,
+  "why": "cut, the new one rises"
+ },
+ {
+  "sound": "whoosh-round",
+  "at": 8.433333333333334,
+  "frame": 506,
+  "why": "cut, the pair turns"
+ },
+ {
+  "sound": "knock-wood",
+  "at": 10.916666666666666,
+  "frame": 655,
+  "why": "first tile"
+ },
+ {
+  "sound": "pop-b",
+  "at": 12.683333333333334,
+  "frame": 761,
+  "why": "second tile"
+ },
+ {
+  "sound": "swish",
+  "at": 14.8,
+  "frame": 888,
+  "why": "cut"
+ },
+ {
+  "sound": "knock-low",
+  "at": 16.716666666666665,
+  "frame": 1003,
+  "why": "silence, 3x"
+ },
+ {
+  "sound": "whoosh-b",
+  "at": 17.883333333333333,
+  "frame": 1073,
+  "why": "cut"
+ },
+ {
+  "sound": "whoosh-c",
+  "at": 19.566666666666666,
+  "frame": 1174,
+  "why": "first bar grows"
+ },
+ {
+  "sound": "whoosh-round",
+  "at": 21.433333333333334,
+  "frame": 1286,
+  "why": "second bar grows"
+ },
+ {
+  "sound": "swish",
+  "at": 22.566666666666666,
+  "frame": 1354,
+  "why": "cut"
+ },
+ {
+  "sound": "pop-b",
+  "at": 23.433333333333334,
+  "frame": 1406,
+  "why": "one tip size"
+ },
+ {
+  "sound": "pop-a",
+  "at": 23.55,
+  "frame": 1413,
+  "why": "one tip size"
+ },
+ {
+  "sound": "pop-b",
+  "at": 23.666666666666668,
+  "frame": 1420,
+  "why": "one tip size"
+ },
+ {
+  "sound": "pop-a",
+  "at": 23.783333333333335,
+  "frame": 1427,
+  "why": "one tip size"
+ },
+ {
+  "sound": "pop-b",
+  "at": 23.9,
+  "frame": 1434,
+  "why": "one tip size"
+ },
+ {
+  "sound": "whoosh-a",
+  "at": 25.033333333333335,
+  "frame": 1502,
+  "why": "cut"
+ },
+ {
+  "sound": "pop-b",
+  "at": 26.766666666666666,
+  "frame": 1606,
+  "why": "weights"
+ },
+ {
+  "sound": "whoosh-c",
+  "at": 28.066666666666666,
+  "frame": 1684,
+  "why": "lights go down"
+ },
+ {
+  "sound": "whoosh-b",
+  "at": 29.883333333333333,
+  "frame": 1793,
+  "why": "cut, the answer"
+ },
+ {
+  "sound": "pop-a",
+  "at": 31.116666666666667,
+  "frame": 1867,
+  "why": "the pill"
+ },
+ {
+  "sound": "swish",
+  "at": 32.63333333333333,
+  "frame": 1958,
+  "why": "cut"
+ },
+ {
+  "sound": "knock-wood",
+  "at": 34.45,
+  "frame": 2067,
+  "why": "first choice"
+ },
+ {
+  "sound": "knock-wood",
+  "at": 37.083333333333336,
+  "frame": 2225,
+  "why": "second choice"
+ },
+ {
+  "sound": "whoosh-round",
+  "at": 39.766666666666666,
+  "frame": 2386,
+  "why": "cut"
+ },
+ {
+  "sound": "pop-a",
+  "at": 40.1,
+  "frame": 2406,
+  "why": "the question"
+ }
+]

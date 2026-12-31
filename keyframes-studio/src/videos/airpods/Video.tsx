@@ -317,6 +317,7 @@ export const video: VideoDef = {
   id: "airpods",
   slug: "airpods",
   track: voice as VoiceTrack,
+  effects: "sfx-voice.wav",
   clean: { new: "dark", pro: "dark", quiet: "dark", battery: "mint", tips: "dark", pulse: "dark", hearing: "dark", end: "dark" },
   keywords: ["الشريحة", "قلبك", "إلك", "ضجة", "المي", "أقوى", "تلات", "البطارية", "خمس", "تمانية", "سيليكون", "وأخف", "نبضك", "سمع", "خفيف", "هدوء", "البرو", "بتختار"],
   scenes: [
