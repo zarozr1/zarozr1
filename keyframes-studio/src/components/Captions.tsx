@@ -39,7 +39,8 @@ export const Captions: React.FC<{
   maxWords?: number;
   top?: number;
   comic?: boolean; // white with a thick black outline, key words yellow
-}> = ({ track, keywords = [], maxWords = 3, top = 260, comic = false }) => {
+  clean?: "dark" | "light" | "mint"; // plain letters: dark ones for a light scene, light ones for a dark scene
+}> = ({ track, keywords = [], maxWords = 3, top = 260, comic = false, clean }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const phrases = useMemo(() => toPhrases(track.words, maxWords), [track, maxWords]);
@@ -91,6 +92,26 @@ export const Captions: React.FC<{
                 textShadow: OUTLINE,
                 opacity: spoken ? 1 : 0,
                 transform: `scale(${interpolate(pop, [0, 1], [0.7, 1])}) rotate(${key ? -2 : 0}deg)`,
+              }}
+            >
+              {forDisplay(w.word)}
+            </span>
+          );
+        }
+        if (clean) {
+          return (
+            <span
+              key={w.i}
+              style={{
+                display: "inline-block",
+                margin: "0 11px",
+                fontWeight: 800,
+                fontSize: 88,
+                lineHeight: 1.35,
+                whiteSpace: "nowrap",
+                color: key ? { dark: "#0071e3", light: "#2997ff", mint: "#7dffb8" }[clean] : clean === "dark" ? "#1d1d1f" : "#f5f5f7",
+                opacity: spoken ? Math.min(1, pop * 1.5) : 0,
+                transform: `translateY(${(1 - pop) * 26}px)`,
               }}
             >
               {forDisplay(w.word)}

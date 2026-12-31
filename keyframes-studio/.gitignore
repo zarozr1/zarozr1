@@ -5,3 +5,8 @@ out/
 # Your account's post log and insights stay on this machine
 data/
 __pycache__/
+
+# Apple's pictures and clips stay out of this public repo; scripts/airpods-media.sh downloads them.
+public/airpods/*
+!public/airpods/voice.mp3
+!public/airpods/sfx-voice.*

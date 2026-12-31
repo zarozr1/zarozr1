@@ -9,6 +9,7 @@ import { videoRami, videoShami } from "./drone-3d/Video";
 import { video as marsHelicopter } from "./mars-helicopter/Video";
 import { video as chargerBrick } from "./charger-brick/Video";
 import { video as powerBank } from "./power-bank/Video";
+import { video as airpods } from "./airpods/Video";
 
 export const videos: VideoDef[] = [
   touchscreen,
@@ -21,4 +22,5 @@ export const videos: VideoDef[] = [
   marsHelicopter,
   chargerBrick,
   powerBank,
+  airpods,
 ];
