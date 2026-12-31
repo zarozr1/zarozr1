@@ -306,7 +306,7 @@ const Cards: React.FC<{ cards: Card[]; color: string }> = ({ cards, color }) => 
         y += h + 24;
         const inn = ramp(frame, i * 5, 20 + i * 5);
         return (
-          <div key={c.label} style={{ ...abs, left: 70 + (1 - inn) * (i % 2 ? 900 : -900), top, width: 940, height: h, borderRadius: 56, overflow: "hidden", background: c.bg ?? "#fff", boxShadow: `0 0 0 ${4 * grow[i]}px ${color}, 0 0 ${100 * grow[i]}px ${color}` }}>
+          <div key={c.label} style={{ ...abs, left: 70 + (1 - inn) * (i % 2 ? 420 : -420), top, width: 940, height: h, borderRadius: 56, overflow: "hidden", background: c.bg ?? "#fff", boxShadow: `0 0 0 ${4 * grow[i]}px ${color}, 0 0 ${100 * grow[i]}px ${color}` }}>
             {c.art}
             <div style={{ ...abs, inset: 0, background: "#000", opacity: 0.62 * (1 - grow[i]) }} />
             <div dir="rtl" style={{ ...abs, right: 34, bottom: 26, padding: "8px 34px", borderRadius: 50, background: "rgba(0,0,0,.72)", fontFamily: theme.font, fontWeight: 800, fontSize: 46 + 12 * grow[i], lineHeight: 1.4, color: "#fff" }}>{c.label}</div>
