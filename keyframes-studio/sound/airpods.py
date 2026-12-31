@@ -37,12 +37,12 @@ def design(m, track):
     m.hit("whoosh-a", said("طيب"), -14, .8, -.3, "cut")
     m.hit("swish", said("AirPods 5"), -15, 1, .5, "cut, the new one rises")
     m.hit("whoosh-round", said("ولا"), -15, 1.1, -.4, "cut, the pair turns")
-    m.hit("knock-wood", said("التنتين"), -16, 1.1, why="first tile")
+    m.hit("knock-wood", said("شوف") + 4 / FPS, -17, 1.1, why="first tile")
     m.hit("pop-b", said("ونفس"), -15, .9, why="second tile")
     m.hit("swish", quiet, -17, .8, .3, "cut")
     # Street: rumble, hiss and slow waves. It stops dead on the word.
     street = noise(len(t), 90, 420, 3) * 1.2 + noise(len(t), 500, 3800, 5) * .5
-    m.bed(street * (.75 + .25 * np.sin(2 * np.pi * 1.7 * t)) * db(-19) * ramp(t, quiet, quiet + .25) * (1 - ramp(t, cut - .03, cut + .02)))
+    m.bed(street * (.75 + .25 * np.sin(2 * np.pi * 1.7 * t)) * db(-23) * ramp(t, quiet, quiet + .25) * (1 - ramp(t, cut - .03, cut + .02)))
     m.hit("knock-low", cut, -16, .8, why="silence, 3x")
     m.hit("whoosh-b", said("البطارية"), -15, .8, -.4, "cut")
     m.hit("whoosh-c", said("خمس"), -18, 1.1, .3, "first bar grows")
@@ -53,8 +53,8 @@ def design(m, track):
     m.hit("whoosh-a", said("و‏AirPods 5"), -16, .75, -.3, "cut")
     m.hit("pop-b", said("وأخف"), -16, 1.1, .3, "weights")
     who, pro = said("طيب", 2), said("البرو", 3)
-    m.hit("whoosh-c", who, -18, .7, why="lights go down")
-    heart(who, pro, -9)
+    m.hit("whoosh-c", who, -26, .7, why="lights go down")
+    heart(said("ومين"), pro, -14)  # quieter: it runs under a question
     m.hit("whoosh-b", pro, -14, .9, .4, "cut, the answer")
     m.hit("pop-a", said("نبضك"), -15, .9, why="the pill")
     m.hit("swish", said("وفيها"), -16, .85, -.4, "cut")

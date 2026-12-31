@@ -147,7 +147,7 @@ const Same: React.FC<SceneProps> = ({ track, sceneStart }) => {
   const frame = useCurrentFrame();
   return (
     <Page bg="#000">
-      <Tile at={beat(track, "التنتين", sceneStart)} y={540} h={500}>
+      <Tile at={4} y={540} h={500}>
         <Img src={f("anc.jpg")} style={{ ...abs, height: 500 * 1.1, left: -30 - frame * 0.25, top: -20 }} />
         <div style={{ ...abs, right: 60, top: 170, fontFamily: theme.font, fontWeight: 800, fontSize: 82, lineHeight: 1.4, color: "#fff", direction: "rtl" }}>عزل ضجة</div>
       </Tile>
@@ -238,12 +238,12 @@ const Weight: React.FC<{ at: number; x: number; value: number; digits: number; n
   </>
 );
 
-const Who: React.FC<SceneProps> = () => (
+const Who: React.FC<SceneProps> = ({ track, sceneStart }) => (
   <Page bg="#000">
     <Img src={f("five-case.png")} style={{ ...abs, width: 410, right: 60, top: 600, opacity: 0.32 }} />
     <Img src={f("pro-case.png")} style={{ ...abs, width: 470, left: 50, top: 560, opacity: 0.32 }} />
-    <Trace at={0} y={1290} />
-    <Heart at={0} x={540} y={830} size={330} />
+    <Trace at={beat(track, "ومين", sceneStart)} y={1290} />
+    <Heart at={beat(track, "ومين", sceneStart)} x={540} y={830} size={330} />
   </Page>
 );
 
