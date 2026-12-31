@@ -1,0 +1,50 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><style>
+@font-face{font-family:P;font-weight:500;src:url(../../ghost-editor/ibm-plex-sans-arabic-latin-500-normal.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(../../ghost-editor/ibm-plex-sans-arabic-latin-700-normal.woff2)}
+@font-face{font-family:A;font-weight:500;src:url(../../ghost-editor/ibm-plex-sans-arabic-arabic-500-normal.woff2)}
+@font-face{font-family:A;font-weight:700;src:url(../../ghost-editor/ibm-plex-sans-arabic-arabic-700-normal.woff2)}
+:root{--bg:#f3f1ea;--ink:#15171c;--mid:#6f6d67;--line:#d3cfc3;--acc:#4b3dff;--soft:#dcd9ff}
+*{margin:0;padding:0;box-sizing:border-box}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--bg);color:var(--ink);font:700 44px/1.5 P,A;padding:100px 90px 90px;display:flex;flex-direction:column}
+.blue{background:var(--acc);color:#fff}
+.top{display:flex;justify-content:space-between;align-items:center}
+.n{font-size:150px;line-height:1;color:var(--acc)}.k{font-weight:500;font-size:36px;color:var(--mid)}
+h1{font-size:88px;line-height:1.3;margin:14px 0 30px}
+.box{background:#fff;border-radius:36px;padding:44px 46px 120px;font-size:45px;line-height:1.75;box-shadow:0 18px 50px rgba(21,23,28,.10);position:relative}
+.box:after{content:"↑";position:absolute;left:40px;bottom:32px;width:72px;height:72px;border-radius:50%;background:var(--acc);color:#fff;font:700 44px/68px P;text-align:center}
+.box.nb{padding-bottom:44px;font-size:54px}.box.nb:after{display:none}
+mark{background:var(--soft);color:var(--acc);border-radius:12px;padding:2px 14px 6px;white-space:nowrap}
+.r{margin-top:auto}.r>.k{margin-bottom:12px}
+.row{border-top:3px solid var(--line);padding:16px 0;font-size:42px;display:flex;gap:26px}.row span{font-weight:500}.row b{color:var(--acc);flex:none}
+.pg{margin-top:34px;display:flex;gap:12px}.pg i{height:10px;flex:1;border-radius:9px;background:var(--line)}.pg i.on{background:var(--acc)}
+.blue .pg i{background:#ffffff44}.blue .pg i.on{background:#fff}
+.big{font-size:255px;line-height:1.05;color:var(--acc)}.eq{display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:36px;padding:34px 40px;box-shadow:0 18px 50px rgba(21,23,28,.10);text-align:center}
+.eq b{display:block;font-size:76px;line-height:1.25}.eq span{font-weight:500;font-size:36px;color:var(--mid)}.eq i{font-style:normal;font-size:70px;color:var(--mid)}.eq .a b{color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:18px}.chips span{background:var(--soft);color:var(--acc);border-radius:22px;padding:10px 30px 16px;font-size:44px}
+</style><body></body><script>
+const P=[
+["رمضان","حوالي 8 شباط",5,100,20,["تموين","تمر","عزايم"],"فلكيًا، والموعد الرسمي بعد رؤية الهلال"],
+["عيد الفطر","حوالي 10 آذار",9,90,10,["أواعي الأولاد","عيديات","حلو العيد"],"فلكيًا، وممكن يكون 9 آذار"],
+["عيد الأضحى","حوالي 16 أيار",19,190,10,["أضحية","عيديات","عزومة العيلة"],"تقدير فلكي، والرسمي بيتحدد قبله"],
+["المدارس","آخر آب",33,165,5,["شنط وقرطاسية","زي المدرسة","مواصلات"],"تقدير حسب موعد 2026، واستنى الموعد الرسمي"],
+["الشتا","أول تشرين الثاني",43,215,5,["غاز وكاز","صيانة الصوبة","جواكيت"],"موعد تقريبي، حسب الجو عندك"]];
+const N=8,pg=i=>`<div class="pg">${Array.from({length:N},(_,j)=>`<i class="${j<=i?"on":""}"></i>`).join("")}</div>`;
+const w=n=>n<11?"أسابيع":"أسبوع";
+const eq=(a,b,c)=>`<div class="eq"><div><b>${a}</b><span>دينار</span></div><i>÷</i><div><b>${b}</b><span>${w(b)}</span></div><i>=</i><div class="a"><b>${c}</b><span>بالأسبوع</span></div></div>`;
+const S=[];
+S.push(`<div class="s blue"><div style="font-size:52px">رزنامة مصاريف</div><div style="font-size:370px;line-height:1.05" dir="ltr">2027</div>
+<div style="font-size:92px;line-height:1.35;margin-top:10px">5 مواعيد بتفضّي الجيبة</div>
+<div style="display:flex;flex-wrap:wrap;gap:18px;margin-top:44px">${P.map(p=>`<span style="background:#ffffff26;border-radius:22px;padding:12px 30px 18px;font-size:46px">${p[0]}</span>`).join("")}</div>
+<div class="r" style="font-size:56px">جهّزلهم من هلأ، شوي شوي.</div>${pg(0)}</div>`);
+S.push(`<div class="s"><h1 style="font-size:108px;margin-top:10px">المصروف بيجي بموعده، وإنت بتتفاجأ؟</h1>
+<div style="margin:auto 0"><div style="font-size:54px;margin-bottom:26px">الحل قسمة وحدة:</div>${eq(100,5,20)}
+<div style="margin-top:44px;font-weight:500;font-size:48px">المبلغ اللي بدك إياه، على الأسابيع اللي ضايلة.</div></div>
+<div class="r" style="margin-top:0;font-size:48px">المبالغ هون <span style="color:var(--acc)">أمثلة</span>. حط رقمك إنت.</div>${pg(1)}</div>`);
+P.forEach((p,i)=>S.push(`<div class="s"><div class="top"><div class="n">${i+1}</div><div class="k" style="font-size:44px;color:var(--ink)">${p[1]}</div></div><h1 style="font-size:104px;margin:0">${p[0]}</h1>
+<div style="display:flex;align-items:center;gap:36px"><div class="big">${p[2]}</div><div style="font-size:58px;line-height:1.4">${w(p[2])}<br>من أول السنة</div></div>
+<div class="chips" style="margin-top:24px">${p[5].map(x=>`<span>${x}</span>`).join("")}</div>
+<div class="r"><div class="k">مثال</div>${eq(p[3],p[2],p[4])}<div class="k" style="margin-top:26px;font-size:34px">${p[6]}</div></div>${pg(i+2)}</div>`));
+S.push(`<div class="s blue"><h1 style="font-size:112px;margin-top:0">احفظ الرزنامة</h1>${P.map(p=>`<div style="border-top:3px solid #ffffff44;padding:20px 0 24px;font-size:50px;display:flex;justify-content:space-between"><b>${p[0]}</b><span style="font-weight:500">${p[1]}</span></div>`).join("")}
+<div class="r"><div style="font-size:50px;margin-bottom:20px">وابعتها للي بيمسك مصروف البيت.</div><span dir="ltr" style="display:inline-block;background:#fff;color:var(--acc);border-radius:26px;padding:16px 44px;font-size:56px">Follow for more</span></div>${pg(7)}</div>`);
+document.body.innerHTML=S.join("");
+</script></html>

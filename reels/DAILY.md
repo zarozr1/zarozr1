@@ -61,11 +61,12 @@ They plan a reel there and press "ابعت الطلب", then paste "نفّذ ط�
 
 ## Picture posts
 Method and tools in `posts/README.md` (learned from the person's link, 24 Dec 2026). **One every Thursday, on top of the three reels** (the person agreed on 24 Dec 2026;
-`shop-prompts` was the first, next is 31 Dec 2026). In the Thursday morning run, pick a useful topic yourself, make it even if no reel
+`shop-prompts` was the first, next is 7 Jan 2027). In the Thursday morning run, pick a useful topic yourself, make it even if no reel
 numbers were chosen, look at every picture, and send the pictures with a caption. No repeats from the table.
 | date | post |
 |---|---|
 | 2026-12-24 | 5 Claude prompts for shop owners (`shop-prompts`) |
+| 2026-12-31 | Calendar of 2027's big household costs, amount divided by weeks left (`year-costs`) |
 
 Reels about prompts use its box, coloured changeable word, and a recap before the save line.
 
