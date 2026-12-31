@@ -1,0 +1,212 @@
+[
+ {
+  "sound": "whoosh-round",
+  "at": 2.9,
+  "frame": 174,
+  "why": "the line turns into an iPad"
+ },
+ {
+  "sound": "swish",
+  "at": 3.966666666666667,
+  "frame": 238,
+  "why": "cut"
+ },
+ {
+  "sound": "knock-low",
+  "at": 4.5,
+  "frame": 270,
+  "why": "the two lines close on the edge"
+ },
+ {
+  "sound": "whoosh-a",
+  "at": 5.8,
+  "frame": 348,
+  "why": "cut, the hand comes in"
+ },
+ {
+  "sound": "whoosh-c",
+  "at": 7.516666666666667,
+  "frame": 451,
+  "why": "it floats up"
+ },
+ {
+  "sound": "swish",
+  "at": 9.4,
+  "frame": 564,
+  "why": "cut"
+ },
+ {
+  "sound": "whoosh-b",
+  "at": 10.033333333333333,
+  "frame": 602,
+  "why": "the diagonal draws"
+ },
+ {
+  "sound": "pop-a",
+  "at": 12.683333333333334,
+  "frame": 761,
+  "why": "colors switch on"
+ },
+ {
+  "sound": "whoosh-round",
+  "at": 13.466666666666667,
+  "frame": 808,
+  "why": "cut, streaks"
+ },
+ {
+  "sound": "knock-wood",
+  "at": 14.183333333333334,
+  "frame": 851,
+  "why": "+60%"
+ },
+ {
+  "sound": "whoosh-b",
+  "at": 14.483333333333333,
+  "frame": 869,
+  "why": "the bars race"
+ },
+ {
+  "sound": "swish",
+  "at": 16.433333333333334,
+  "frame": 986,
+  "why": "cut"
+ },
+ {
+  "sound": "pop-b",
+  "at": 16.716666666666665,
+  "frame": 1003,
+  "why": "counter starts"
+ },
+ {
+  "sound": "whoosh-c",
+  "at": 19.516666666666666,
+  "frame": 1171,
+  "why": "it fills to the top"
+ },
+ {
+  "sound": "whoosh-a",
+  "at": 20.633333333333333,
+  "frame": 1238,
+  "why": "cut"
+ },
+ {
+  "sound": "knock-low",
+  "at": 21.5,
+  "frame": 1290,
+  "why": "splash"
+ },
+ {
+  "sound": "whoosh-round",
+  "at": 22.733333333333334,
+  "frame": 1364,
+  "why": "two iPads slide in"
+ },
+ {
+  "sound": "pop-a",
+  "at": 23.25,
+  "frame": 1395,
+  "why": "question mark"
+ },
+ {
+  "sound": "swish",
+  "at": 24.433333333333334,
+  "frame": 1466,
+  "why": "cut"
+ },
+ {
+  "sound": "knock-wood",
+  "at": 25.433333333333334,
+  "frame": 1526,
+  "why": "a card opens"
+ },
+ {
+  "sound": "pop-b",
+  "at": 26.066666666666666,
+  "frame": 1564,
+  "why": "a card opens"
+ },
+ {
+  "sound": "pop-a",
+  "at": 26.716666666666665,
+  "frame": 1603,
+  "why": "a card opens"
+ },
+ {
+  "sound": "whoosh-b",
+  "at": 28.1,
+  "frame": 1686,
+  "why": "cut"
+ },
+ {
+  "sound": "knock-wood",
+  "at": 29.166666666666668,
+  "frame": 1750,
+  "why": "a card opens"
+ },
+ {
+  "sound": "pop-b",
+  "at": 31.483333333333334,
+  "frame": 1889,
+  "why": "windows open"
+ },
+ {
+  "sound": "swish",
+  "at": 33.36666666666667,
+  "frame": 2002,
+  "why": "cut"
+ },
+ {
+  "sound": "knock-low",
+  "at": 35.416666666666664,
+  "frame": 2125,
+  "why": "the stamp"
+ },
+ {
+  "sound": "whoosh-a",
+  "at": 36.2,
+  "frame": 2172,
+  "why": "cut"
+ },
+ {
+  "sound": "knock-wood",
+  "at": 38.333333333333336,
+  "frame": 2300,
+  "why": "the price stops"
+ },
+ {
+  "sound": "whoosh-round",
+  "at": 40.46666666666667,
+  "frame": 2428,
+  "why": "cut"
+ },
+ {
+  "sound": "pop-a",
+  "at": 41.2,
+  "frame": 2472,
+  "why": "work lights up"
+ },
+ {
+  "sound": "pop-b",
+  "at": 42.38333333333333,
+  "frame": 2543,
+  "why": "fun lights up"
+ },
+ {
+  "sound": "swish",
+  "at": 43.28333333333333,
+  "frame": 2597,
+  "why": "cut"
+ },
+ {
+  "sound": "pop-a",
+  "at": 43.983333333333334,
+  "frame": 2639,
+  "why": "the follow button"
+ },
+ {
+  "sound": "whoosh-c",
+  "at": 44.18333333333333,
+  "frame": 2651,
+  "why": "confetti"
+ }
+]

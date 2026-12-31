@@ -6,7 +6,10 @@ out/
 data/
 __pycache__/
 
-# Apple's pictures and clips stay out of this public repo; scripts/airpods-media.sh downloads them.
+# Apple's pictures and clips stay out of this public repo; scripts/airpods-media.sh and scripts/ipad-media.py download them.
 public/airpods/*
 !public/airpods/voice.mp3
 !public/airpods/sfx-voice.*
+public/ipad-mini/*
+!public/ipad-mini/voice.mp3
+!public/ipad-mini/sfx-voice.*
