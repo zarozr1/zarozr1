@@ -13,5 +13,5 @@ public/airpods/*
 public/ipad-mini/*
 !public/ipad-mini/voice.mp3
 !public/ipad-mini/sfx-voice.*
-brand/profile-apple.html
 brand/leesh-tech-profile-apple.png
+public/brand/apple.svg

@@ -63,7 +63,7 @@ def design(m, track):
     scratch = noise(len(t), 1500, 6000, 31) * (.5 + .5 * np.sin(2 * np.pi * 7 * t)) * ramp(t, pen, pen + .05) * (1 - ramp(t, pen + .55, pen + .75))
     m.bed(scratch * db(-30))
     m.hit("swish", said("بس"), -17, .85, .3, "cut")
-    m.hit("knock-low", said("لحاله"), -13, .9, why="the stamp")
+    m.hit("knock-low", said("لحاله"), -18, .9, why="the stamp")
     m.hit("whoosh-a", said("والسعر"), -17, .9, -.4, "cut")
     m.hit("knock-wood", said("ستمية") + 34 / FPS, -17, .8, why="the price stops")
     press = said("فولو") + 16 / FPS
