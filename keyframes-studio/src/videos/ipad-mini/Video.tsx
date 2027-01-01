@@ -158,7 +158,7 @@ const Weight: React.FC<SceneProps> = (p) => {
 
 const Screen: React.FC<SceneProps> = (p) => {
   const frame = useCurrentFrame();
-  const eight = beat(p.track, "تمانية", p.sceneStart);
+  const eight = beat(p.track, "لأول", p.sceneStart) - 8;
   const oled = beat(p.track, "OLED", p.sceneStart);
   const s = useSpring(0);
   const on = ramp(frame, oled, oled + 10);
@@ -218,10 +218,9 @@ const Speed: React.FC<SceneProps> = (p) => {
 const Charge: React.FC<SceneProps> = (p) => {
   const frame = useCurrentFrame();
   const at = beat(p.track, "البطارية", p.sceneStart);
-  const ten = beat(p.track, "عشر", p.sceneStart);
   const s = useSpring(0);
   const half = interpolate(frame, [at, beat(p.track, "ساعة", p.sceneStart) + 10], [0, 50], { ...clamp, easing: Easing.inOut(Easing.quad) });
-  const level = half + 50 * ramp(frame, ten - 6, ten + 26);
+  const level = half;
   const top = 1010 - (1000 * level) / 100;
   const wave = (k: number, a: number) => Array.from({ length: 36 }, (_, i) => `${i * 20},${(top + Math.sin(i / 3.4 + frame / k) * a).toFixed(1)}`).join(" ");
   return (
@@ -240,9 +239,9 @@ const Charge: React.FC<SceneProps> = (p) => {
           </svg>
         </div>
       </div>
-      {frame < ten ? <Shine at={at} y={880} size={230} colors="#ffffff, #d9ffe8, #ffffff">{`${Math.round(half)}%`}</Shine> : <Shine at={ten} y={860} size={300} colors="#ffffff, #d9ffe8, #ffffff">10</Shine>}
-      {frame < ten ? <Text at={at + 6} y={1170} size={64} color="#fff" weight={800}>حوالي 30 دقيقة</Text> : <Text at={ten} y={1220} size={64} color="#fff" weight={800}>ساعات</Text>}
-      <Text at={at + 10} y={1575} size={34} color="#c9d6ce">{frame < ten ? "بده شاحن 35 واط، بينباع لحاله" : "تصفح Wi‑Fi أو فيديو، حسب Apple"}</Text>
+      <Shine at={at} y={880} size={230} colors="#ffffff, #d9ffe8, #ffffff">{`${Math.round(half)}%`}</Shine>
+      <Text at={at + 6} y={1170} size={64} color="#fff" weight={800}>حوالي 30 دقيقة</Text>
+      <Text at={at + 10} y={1575} size={34} color="#c9d6ce">بشاحن 35 واط (بينباع لحاله) · لحد 10 ساعات استخدام</Text>
     </Stage>
   );
 };
@@ -272,24 +271,7 @@ const Water: React.FC<SceneProps> = (p) => {
   );
 };
 
-const Who: React.FC<SceneProps> = (p) => {
-  const frame = useCurrentFrame();
-  const at = beat(p.track, "مين", p.sceneStart);
-  const s = useSpring(0);
-  const q = useSpring(at);
-  return (
-    <Stage {...p} color={WARM} color2={BLUE}>
-      <div style={{ ...abs, left: 0, top: 0, width: 1080, height: 1920, perspective: 1400 }}>
-        <Img src={f("starlight.png")} style={{ ...abs, width: 700, left: -60 - (1 - s) * 700, top: 760, transform: `rotateY(${24 - 6 * Math.sin(frame / 20)}deg)` }} />
-        <Img src={f("midnight.png")} style={{ ...abs, width: 700, left: 480 + (1 - s) * 700, top: 860, transform: `rotateY(${-20 + 6 * Math.sin(frame / 20)}deg)` }} />
-      </div>
-      <div style={{ ...abs, inset: 0, background: "linear-gradient(transparent 62%, #000 78%)" }} />
-      <div style={{ ...abs, left: 0, right: 0, top: 640, textAlign: "center", fontFamily: theme.font, fontWeight: 800, fontSize: 560, lineHeight: 1.3, color: "#fff", opacity: q, transform: `scale(${0.4 + 0.6 * q}) rotate(${Math.sin(frame / 9) * 7}deg)`, textShadow: `0 0 90px ${BLUE}` }}>؟</div>
-    </Stage>
-  );
-};
-
-// Three cards. The one being named grows and lights up, the others wait in the dark.
+// Cards. The one being named grows and lights up, the others wait in the dark.
 type Card = { at: number; label: string; art: React.ReactNode; bg?: string };
 const Cards: React.FC<{ cards: Card[]; color: string }> = ({ cards, color }) => {
   const frame = useCurrentFrame();
@@ -301,7 +283,7 @@ const Cards: React.FC<{ cards: Card[]; color: string }> = ({ cards, color }) => 
   return (
     <>
       {cards.map((c, i) => {
-        const h = 215 + 375 * grow[i];
+        const h = 325 + 395 * grow[i];
         const top = y;
         y += h + 24;
         const inn = ramp(frame, i * 5, 20 + i * 5);
@@ -325,8 +307,7 @@ const Home: React.FC<SceneProps> = (p) => {
     <Stage {...p} color={WARM} color2="#ffb03a">
       <Cards color={WARM} cards={[
         { at: at("قراءة"), label: "قراءة", bg: "#2a2220", art: <Img src={f("read.jpg")} style={{ ...abs, width: 940, top: -150, transform: `scale(${z})` }} /> },
-        { at: at("ألعاب"), label: "ألعاب", art: <Img src={f("game.jpg")} style={{ ...abs, width: 880, left: 40, top: -30, transform: `scale(${z}) rotate(${Math.sin(frame / 14) * 2}deg)` }} /> },
-        { at: at("ومكالمات"), label: "مكالمات فيديو", bg: "#eef0ee", art: <Img src={f("call.png")} style={{ ...abs, width: 1040, left: -50, top: 70, transform: `scale(${z})` }} /> },
+        { at: at("وألعاب"), label: "ألعاب", art: <Img src={f("game.jpg")} style={{ ...abs, width: 880, left: 40, top: -30, transform: `scale(${z}) rotate(${Math.sin(frame / 14) * 2}deg)` }} /> },
       ]} />
     </Stage>
   );
@@ -353,9 +334,8 @@ const Work: React.FC<SceneProps> = (p) => {
   return (
     <Stage {...p} color={BLUE} color2={VIOLET}>
       <Cards color={BLUE} cards={[
-        { at: at("ملاحظات"), label: "ملاحظات بالقلم", art: <Img src={f("notes.jpg")} style={{ ...abs, width: 960, left: -10, top: -30 - ramp(frame, at("ملاحظات"), at("ملاحظات") + 70) * 130, transform: `scale(${z})` }} /> },
-        { at: at("توقيع"), label: "توقيع أوراق", art: <Signature at={at("توقيع")} /> },
-        { at: at("وأكتر"), label: "أكتر من برنامج سوا", bg: "#dfe3ea", art: <Img src={f("windows.png")} style={{ ...abs, width: 960, left: 60, top: 40, transform: `scale(${z})` }} /> },
+        { at: at("ملاحظات"), label: "ملاحظات", art: <Img src={f("notes.jpg")} style={{ ...abs, width: 960, left: -10, top: -30 - ramp(frame, at("ملاحظات"), at("ملاحظات") + 70) * 130, transform: `scale(${z})` }} /> },
+        { at: at("وتوقيع"), label: "توقيع", art: <Signature at={at("وتوقيع")} /> },
       ]} />
     </Stage>
   );
@@ -389,27 +369,6 @@ const Price: React.FC<SceneProps> = (p) => {
       </div>
       <Shine at={at} y={1240} size={250} colors="#ffcf70, #ffffff, #e9a43a">{`$${Math.round(ramp(frame, at, at + 34, 0, 699))}`}</Shine>
       <Text at={at + 8} y={1540} size={38}>بيبلّش من · أمريكا، قبل الضريبة · 128GB</Text>
-    </Stage>
-  );
-};
-
-const Choice: React.FC<SceneProps> = (p) => {
-  const frame = useCurrentFrame();
-  const a = beat(p.track, "للشغل", p.sceneStart);
-  const b = beat(p.track, "للتسلية", p.sceneStart);
-  const s = useSpring(0);
-  const half = (y: number, img: string, label: string, color: string, on: number, dir: number) => (
-    <div style={{ ...abs, left: 70 + dir * (1 - s) * 900, top: y, width: 940, height: 500, borderRadius: 60, overflow: "hidden", background: "#111114", transform: `scale(${0.95 + 0.05 * on})`, boxShadow: `0 0 0 ${6 * on}px ${color}, 0 0 ${120 * on}px ${color}` }}>
-      <Img src={f(img)} style={{ ...abs, width: 620, left: 20, top: 30 + Math.sin(frame / 18 + dir) * 8 }} />
-      <div style={{ ...abs, inset: 0, background: "linear-gradient(90deg, transparent 25%, rgba(0,0,0,.88) 72%)" }} />
-      <div style={{ ...abs, inset: 0, background: "#000", opacity: 0.55 * (1 - on) }} />
-      <div dir="rtl" style={{ ...abs, right: 60, top: 175, fontFamily: theme.font, fontWeight: 800, fontSize: 100, lineHeight: 1.4, color: "#fff" }}>{label}</div>
-    </div>
-  );
-  return (
-    <Stage {...p} color={BLUE} color2={WARM}>
-      {half(540, "midnight.png", "شغل", BLUE, ramp(frame, a, a + 10) * (1 - ramp(frame, b - 4, b + 6)), 1)}
-      {half(1070, "starlight.png", "تسلية", WARM, ramp(frame, b, b + 10), -1)}
     </Stage>
   );
 };
@@ -453,7 +412,7 @@ export const video: VideoDef = {
   track: voice as VoiceTrack,
   effects: "sfx-voice.wav",
   clean: { pencil: "dark", charge: "mint" },
-  keywords: ["الخط", "كامل", "وأنحف", "iPhone Air", "iPad mini", "أخف", "تمانية", "OLED", "أسرع", "ستين", "البطارية", "عشر", "المي", "بيلزمه", "بالبيت", "بالشغل", "القلم", "لحاله", "ستمية", "وتسعة", "وتسعين", "للشغل", "للتسلية", "فولو", "تك", "الجاي"],
+  keywords: ["الخط", "كامل", "وأنحف", "iPhone Air", "iPad mini", "أخف", "لأول", "OLED", "أسرع", "ستين", "البطارية", "ساعة", "المي", "بالبيت", "بالشغل", "القلم", "لحاله", "ستمية", "وتسعة", "وتسعين", "فولو", "تك", "الجاي"],
   scenes: [
     { id: "line", anchor: "شو", component: Line },
     { id: "thin", anchor: "وأنحف", component: Thin },
@@ -462,12 +421,10 @@ export const video: VideoDef = {
     { id: "speed", anchor: "أسرع", component: Speed },
     { id: "charge", anchor: "نص", component: Charge },
     { id: "water", anchor: "وكمان", component: Water },
-    { id: "who", anchor: "طيب", component: Who },
     { id: "home", anchor: "إلك", component: Home },
     { id: "work", anchor: "وإلك", component: Work },
     { id: "pencil", anchor: "بس", component: Pencil },
     { id: "price", anchor: "والسعر", component: Price },
-    { id: "choice", anchor: "وإنت", component: Choice },
     { id: "follow", anchor: "واعمل", component: Follow },
   ],
 };
