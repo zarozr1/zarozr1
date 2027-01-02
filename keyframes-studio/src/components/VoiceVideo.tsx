@@ -13,6 +13,7 @@ export type VideoDef = {
   effects?: string; // sound design made with sound/mix.py, in public/<slug>/
   comic?: Record<string, "up" | "low" | number>; // comic captions, and where they sit in each scene
   clean?: Record<string, "dark" | "light" | "mint">; // plain captions, letter color per scene ("light" when not listed)
+  host?: React.FC<{ track: VoiceTrack }>; // a presenter in front of the scenes, behind the captions
   transitionSound?: string; // file in public/, played quietly on each scene change
 };
 
@@ -32,6 +33,7 @@ export const VoiceVideo: React.FC<{ def: VideoDef }> = ({ def }) => {
           </Sequence>
         );
       })}
+      {def.host ? <def.host track={def.track} /> : null}
       <Captions
         track={def.track}
         keywords={def.keywords}

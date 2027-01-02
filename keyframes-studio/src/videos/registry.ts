@@ -11,6 +11,7 @@ import { video as chargerBrick } from "./charger-brick/Video";
 import { video as powerBank } from "./power-bank/Video";
 import { video as airpods } from "./airpods/Video";
 import { video as ipadMini } from "./ipad-mini/Video";
+import { video as ipadMiniHost } from "./ipad-mini-host/Video";
 
 export const videos: VideoDef[] = [
   touchscreen,
@@ -25,4 +26,5 @@ export const videos: VideoDef[] = [
   powerBank,
   airpods,
   ipadMini,
+  ipadMiniHost,
 ];

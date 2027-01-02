@@ -1,4 +1,4 @@
-import React from "react";
+import React, { createContext, useContext } from "react";
 import { AbsoluteFill, Easing, Img, OffthreadVideo, interpolate, random, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { useSpring } from "../../components/Motion";
 import type { VideoDef } from "../../components/VoiceVideo";
@@ -18,6 +18,10 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const out = Easing.out(Easing.cubic);
 const abs: React.CSSProperties = { position: "absolute" };
 const ramp = (frame: number, a: number, b: number, from = 0, to = 1) => interpolate(frame, [a, b], [from, to], { ...clamp, easing: out });
+
+// True when the talking host shares the frame: the product moves up into the top part.
+export const Hosted = createContext(false);
+const SHRINK = 0.61;
 
 // 1 when a word starts, then it dies away: this is what ties the light to the voice.
 const usePulse = (track: VoiceTrack, sceneStart: number) => {
@@ -45,12 +49,13 @@ const Stage: React.FC<SceneProps & { color?: string; color2?: string; flash?: bo
   const { durationInFrames } = useVideoConfig();
   const pulse = usePulse(track, sceneStart);
   const drift = Math.sin(frame / 40) * 90;
+  const hosted = useContext(Hosted);
   return (
     <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
       <div style={{ ...abs, left: -160 + drift, top: 520, width: 1000, height: 1000, borderRadius: "50%", background: `radial-gradient(circle, ${color}, transparent 66%)`, opacity: 0.2 + 0.24 * pulse, transform: `scale(${1 + 0.1 * pulse})` }} />
       <div style={{ ...abs, left: 330 - drift, top: 860, width: 900, height: 900, borderRadius: "50%", background: `radial-gradient(circle, ${color2}, transparent 66%)`, opacity: 0.16 + 0.18 * pulse }} />
       <Dust color={color} />
-      <AbsoluteFill style={{ transform: `scale(${ramp(frame, 0, 18, 1.12, 1) * interpolate(frame, [0, durationInFrames], [1, 1.04])})` }}>{children}</AbsoluteFill>
+      <AbsoluteFill style={{ transform: `scale(${ramp(frame, 0, 18, 1.12, 1) * interpolate(frame, [0, durationInFrames], [1, 1.04]) * (hosted ? SHRINK : 1)})`, transformOrigin: hosted ? "540px 520px" : undefined }}>{children}</AbsoluteFill>
       <div style={{ ...abs, inset: 0, background: "#fff", opacity: flash ? ramp(frame, 0, 9, 0.22, 0) : 0 }} />
       <div dir="rtl" style={{ ...abs, left: 60, top: 1640, fontFamily: theme.font, fontWeight: 600, fontSize: 26, color: "#77777c" }}>الصور: Apple</div>
     </AbsoluteFill>
@@ -59,8 +64,9 @@ const Stage: React.FC<SceneProps & { color?: string; color2?: string; flash?: bo
 
 const Text: React.FC<{ at?: number; x?: number; y: number; w?: number; size?: number; color?: string; weight?: number; children: React.ReactNode; ltr?: boolean }> = ({ at = -60, x = 540, y, w = 960, size = 44, color = GREY, weight = 600, children, ltr }) => {
   const s = useSpring(at);
+  const small = useContext(Hosted) && size < 50; // fine print stays readable when the picture shrinks
   return (
-    <div dir={ltr || (typeof children === "string" && !isArabic(children)) ? "ltr" : "rtl"} style={{ ...abs, left: x - w / 2, width: w, top: y, textAlign: "center", fontFamily: theme.font, fontWeight: weight, fontSize: size, lineHeight: 1.4, color, opacity: Math.min(1, s * 1.3), transform: `translateY(${(1 - s) * 50}px)` }}>
+    <div dir={ltr || (typeof children === "string" && !isArabic(children)) ? "ltr" : "rtl"} style={{ ...abs, left: x - w / 2, width: w, top: y, textAlign: "center", fontFamily: theme.font, fontWeight: weight, fontSize: small ? size * 1.25 : size, whiteSpace: small ? "nowrap" : undefined, lineHeight: 1.4, color, opacity: Math.min(1, s * 1.3), transform: `translateY(${(1 - s) * 50}px)` }}>
       {children}
     </div>
   );
@@ -98,7 +104,7 @@ const Line: React.FC<SceneProps> = (p) => {
     <Stage {...p} flash={false}>
       <div style={{ ...abs, inset: 0, transform: `translateX(${shake}px) scale(${1 + 0.05 * turned})`, transformOrigin: "50% 55%" }}>
         <div style={{ ...abs, left: 150, top: 560, width: 800, height: 900, borderRadius: "50%", background: "radial-gradient(circle, rgba(47,141,255,.75), transparent 65%)", opacity: turned }} />
-        <Img src={f(`hero/${String(n).padStart(3, "0")}.jpg`)} style={{ ...abs, left: 0, top: 420, width: 1080, mixBlendMode: "lighten" }} />
+        <Img src={f(`hero/${String(n).padStart(3, "0")}.jpg`)} style={{ ...abs, left: 0, top: 420, width: 1080, mixBlendMode: "lighten", ...(useContext(Hosted) ? { maskImage: "linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent), linear-gradient(#000 62%, transparent 92%)", maskComposite: "intersect" } : {}) }} />
         {frame < flip ? (
           <>
             <div style={{ ...abs, left: 545, top: 470, width: 8, height: 1060, background: "#cfe4ff", filter: "blur(14px)", opacity: 0.55 + 0.45 * Math.sin(frame / 7) }} />
@@ -118,10 +124,11 @@ const Thin: React.FC<SceneProps> = (p) => {
   const close = ramp(frame, 4, 34);
   const inn = ramp(frame, 0, 26);
   const gap = 26 + (1 - close) * 260;
-  const bar = (y: number): React.CSSProperties => ({ ...abs, left: 0, width: 760, top: y, height: 4, background: `linear-gradient(90deg, transparent, ${BLUE} 12%, #fff 55%, ${BLUE})`, boxShadow: `0 0 26px ${BLUE}` });
+  const hosted = useContext(Hosted);
+  const bar = (y: number): React.CSSProperties => ({ ...abs, left: hosted ? -310 : 0, width: hosted ? 1160 : 760, top: y, height: 4, background: `linear-gradient(90deg, transparent, ${BLUE} 12%, #fff 55%, ${BLUE})`, boxShadow: `0 0 26px ${BLUE}` });
   return (
     <Stage {...p}>
-      <Img src={f("edge.png")} style={{ ...abs, width: 1500, left: -60 + (1 - inn) * 700, top: 600 }} />
+      <Img src={f("edge.png")} style={{ ...abs, width: hosted ? 1720 : 1500, left: (hosted ? -315 : -60) + (1 - inn) * 700, top: hosted ? 563 : 600 }} />
       <div style={bar(846 - gap)} />
       <div style={bar(846 + gap)} />
       <Shine at={14} y={1060} size={200}>5.4 mm</Shine>
@@ -139,11 +146,11 @@ const Weight: React.FC<SceneProps> = (p) => {
   return (
     <Stage {...p} color={VIOLET} color2={BLUE}>
       <div style={{ ...abs, left: 0, top: 0, width: 1080, height: 1920, perspective: 1600 }}>
-        <Img src={f("hand.png")} style={{ ...abs, width: 1270, left: -230 - (1 - inn) * 800, top: 640 - 70 * lift + Math.sin(frame / 20) * 9, transform: `rotateY(${(1 - inn) * -50 + Math.sin(frame / 34) * 5}deg) rotateZ(${-5 * lift}deg)` }} />
+        <Img src={f("hand.png")} style={{ ...abs, width: 1270, left: (useContext(Hosted) ? -335 : -230) - (1 - inn) * 800, top: 640 - 70 * lift + Math.sin(frame / 20) * 9, transform: `rotateY(${(1 - inn) * -50 + Math.sin(frame / 34) * 5}deg) rotateZ(${-5 * lift}deg)` }} />
       </div>
       {frame >= at ? (
         <>
-          <div style={{ ...abs, inset: 0, background: "linear-gradient(transparent 60%, #000 74%)" }} />
+          <div style={{ ...abs, left: -600, right: -600, top: 0, height: 3000, background: "linear-gradient(transparent 1152px, #000 1420px)" }} />
           <Shine at={at} y={1300} size={190} rtl>{`${grams} غرام`}</Shine>
           <Text at={at + 40} y={1540} size={42}>اللي قبله: 293 غرام</Text>
         </>
@@ -345,14 +352,15 @@ const Pencil: React.FC<SceneProps> = (p) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   const at = beat(p.track, "لحاله", p.sceneStart);
+  const hosted = useContext(Hosted);
   const s = useSpring(at);
   return (
     <AbsoluteFill style={{ background: "#f5f5f7", overflow: "hidden" }}>
       <AbsoluteFill style={{ transform: `scale(${ramp(frame, 0, 18, 1.14, 1) + frame / 3000})` }}>
-        <OffthreadVideo muted src={f("pencil.mp4")} playbackRate={Math.min(1, 1.8 / (durationInFrames / 60))} style={{ ...abs, left: -160, top: 330, width: 1400 }} />
+        <OffthreadVideo muted src={f("pencil.mp4")} playbackRate={Math.min(1, 1.8 / (durationInFrames / 60))} style={{ ...abs, left: hosted ? -230 : -160, top: hosted ? 150 : 330, width: hosted ? 1560 : 1400 }} />
       </AbsoluteFill>
       <div style={{ ...abs, inset: 0, background: "linear-gradient(#f5f5f7 18%, transparent 30%)" }} />
-      <div dir="rtl" style={{ ...abs, left: 190, top: 1300, width: 700, height: 190, borderRadius: 95, background: "#ff2d46", boxShadow: "0 30px 80px rgba(255,45,70,.5)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: theme.font, fontWeight: 800, fontSize: 78, color: "#fff", opacity: Math.min(1, s * 2), transform: `scale(${2 - s}) rotate(-6deg)` }}>مش بالعلبة!</div>
+      <div dir="rtl" style={{ ...abs, left: 190, top: hosted ? 880 : 1300, width: 700, height: 190, borderRadius: 95, background: "#ff2d46", boxShadow: "0 30px 80px rgba(255,45,70,.5)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: theme.font, fontWeight: 800, fontSize: 78, color: "#fff", opacity: Math.min(1, s * 2), transform: `scale(${2 - s}) rotate(-6deg)` }}>مش بالعلبة!</div>
       <div dir="rtl" style={{ ...abs, left: 60, top: 1640, fontFamily: theme.font, fontWeight: 600, fontSize: 26, color: "#fff", textShadow: "0 0 8px #000" }}>الصور: Apple</div>
     </AbsoluteFill>
   );
@@ -384,7 +392,7 @@ const Follow: React.FC<SceneProps> = (p) => {
   const last = beat(p.track, "الجاي", p.sceneStart);
   return (
     <Stage {...p} color={done ? VIOLET : BLUE} color2={done ? "#ff3d8b" : VIOLET}>
-      <Img src={f("held.png")} style={{ ...abs, width: 900, left: 90, top: 1000 + (1 - s) * 400, opacity: 0.22 }} />
+      {useContext(Hosted) ? null : <Img src={f("held.png")} style={{ ...abs, width: 900, left: 90, top: 1000 + (1 - s) * 400, opacity: 0.22 }} />}
       <div style={{ ...abs, left: 0, right: 0, top: 560, textAlign: "center", fontFamily: theme.font, transform: `scale(${s})` }}>
         <div dir="rtl" style={{ fontWeight: 800, fontSize: 210, lineHeight: 1.35, color: "#fff", textShadow: `0 0 90px ${done ? VIOLET : BLUE}` }}>ليش تك</div>
         <div style={{ fontWeight: 600, fontSize: 56, color: GREY }}>Leesh.tech</div>
@@ -398,7 +406,7 @@ const Follow: React.FC<SceneProps> = (p) => {
         const d = 260 + 620 * q * (0.4 + 0.6 * random(`d${i}`));
         return q > 0 && q < 1 ? <div key={i} style={{ ...abs, left: 540 + Math.cos(a) * d, top: 1155 + Math.sin(a) * d * 0.8 + 200 * q * q, width: 18, height: 18, borderRadius: i % 2 ? 9 : 3, background: [BLUE, "#ff3d8b", "#ffcf70", "#fff"][i % 4], opacity: 1 - q, transform: `rotate(${frame * 9 + i * 40}deg)` }} /> : null;
       })}
-      <svg viewBox="0 0 60 80" width={180} height={240} style={{ ...abs, left: 600 + 260 * (1 - finger) + 300 * away, top: 1180 + 420 * (1 - finger) + 900 * away, transform: `scale(${dip})`, transformOrigin: "30% 0", filter: "drop-shadow(0 14px 20px rgba(0,0,0,.6))" }}>
+      <svg viewBox="0 0 60 80" width={180} height={240} style={{ ...abs, left: 600 + 260 * (1 - finger) + 300 * away, top: 1180 + 420 * (1 - finger) + 900 * away, transform: `scale(${dip})`, transformOrigin: "30% 0", opacity: 1 - ramp(frame, press + 18, press + 32), filter: "drop-shadow(0 14px 20px rgba(0,0,0,.6))" }}>
         <path d="M18 6c0-4 9-4 9 0v26l1-6c1-3 8-2 8 2l1 3c1-3 8-2 8 2l1 3c1-3 8-1 8 3v18c0 14-7 20-19 20-10 0-14-4-18-12L7 47c-2-4 4-8 8-3l3 4z" fill="#fff" stroke="#111" strokeWidth={2.4} strokeLinejoin="round" />
       </svg>
       <Text at={last - 14} y={1330} size={56} color="#fff" weight={800}>لا يفوتك الجهاز الجاي</Text>
